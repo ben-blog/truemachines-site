@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>true machines</title>
+<meta name="description" content="true machines. Machine intelligence, held to account.">
+<meta property="og:title" content="true machines">
+<meta property="og:description" content="true machines. Machine intelligence, held to account.">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0A0B0D}
+a{color:#ECEBE6}a:hover{color:#FF6A2B}
+::selection{background:#FF6A2B;color:#0A0B0D}
+</style>
+<script src="assets/three.min.js"></script>
+</head>
+<body>
+<div style="background: #0A0B0D; color: #ECEBE6; font-family: Inter, system-ui, -apple-system, sans-serif; overflow-x: clip; position: relative">
+
+<header style="position: absolute; top: 0; left: 0; right: 0; z-index: 5">
+<nav aria-label="Primary" style="max-width: 1360px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="./" aria-label="true machines, home" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: #ECEBE6; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 19px; font-weight: 500; letter-spacing: -0.01em">
+<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><line x1="0" y1="11" x2="22" y2="11" stroke="#FF6A2B" stroke-width="1.5"></line></svg>
+<span>true machines</span>
+</a>
+<div style="display: flex; align-items: center; gap: 28px; font-size: 15px">
+<a href="about.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">About</a>
+<a href="contact.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid rgba(236,235,230,0.28); border-radius: 999px; text-decoration: none">Start a conversation</a>
+</div>
+</nav>
+</header>
+
+<section style="position: relative; min-height: max(640px, 100svh); display: flex; flex-direction: column; justify-content: flex-end">
+<canvas data-tm="hero" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
+<div style="position: relative; z-index: 2; width: 100%; max-width: 1360px; margin: 0 auto; padding: 0 40px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #9A9B95">Machine intelligence, held to account</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(56px, 8.6vw, 144px); line-height: 0.92; letter-spacing: -0.045em; max-width: 9.5em; text-wrap: balance">Make the machine true.</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
+<p style="margin: 0; max-width: 540px; font-size: 19px; line-height: 1.55; color: #C9CAC4; text-wrap: pretty">We work where intelligence meets consequence. From the first question, to the thing that answers it, to the system that keeps answering long after.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="contact.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #FF6A2B; color: #0A0B0D; text-decoration: none; font-weight: 500; font-size: 16px">Start a conversation<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
+<a href="#movements" style="display: inline-flex; align-items: center; min-height: 44px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: #9A9B95">Scroll</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="movements" data-tm="section" style="position: relative; height: 2800px">
+<div data-tm="sticky" style="position: sticky; top: 0; height: min(100svh, 920px); min-height: 600px; overflow: hidden">
+<canvas data-tm="morph" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
+<div style="position: relative; z-index: 2; height: 100%; max-width: 1360px; margin: 0 auto; padding: 96px 40px 80px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+<div style="display: flex; justify-content: space-between; gap: 24px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #9A9B95">
+<p style="margin: 0">Three movements</p>
+<p data-bind="counter" style="margin: 0">01 / 03</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 40px; max-width: 460px">
+<div style="display: flex; flex-direction: column; gap: 10px; transition: opacity 0.6s ease; opacity: 1" data-bind="op0">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">01</span><h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 40px; letter-spacing: -0.03em">Clarity</h3></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9CAC4">Before anything is built, the question is made precise. Noise settles into a plane you can stand on.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; transition: opacity 0.6s ease; opacity: 0.26" data-bind="op1">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">02</span><h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 40px; letter-spacing: -0.03em">Form</h3></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9CAC4">Ideas take on mass. What was a sketch becomes something with edges, weight and a use.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; transition: opacity 0.6s ease; opacity: 0.26" data-bind="op2">
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">03</span><h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 40px; letter-spacing: -0.03em">Continuity</h3></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #C9CAC4">What we make keeps moving: learning, correcting, running. A launch is the middle, not the end.</p>
+</div>
+</div>
+<div aria-hidden="true" style="display: flex; gap: 8px; width: 240px">
+<div style="flex: 1; height: 2px; transition: background 0.6s ease; background: #FF6A2B" data-bind="seg0"></div>
+<div style="flex: 1; height: 2px; transition: background 0.6s ease; background: rgba(236,235,230,0.18)" data-bind="seg1"></div>
+<div style="flex: 1; height: 2px; transition: background 0.6s ease; background: rgba(236,235,230,0.18)" data-bind="seg2"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="position: relative; min-height: 820px; display: flex; align-items: center">
+<canvas data-tm="field" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
+<div style="position: relative; z-index: 2; width: 100%; max-width: 1360px; margin: 0 auto; padding: 120px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 36px">
+<h2 style="margin: 0; max-width: 1100px; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(40px, 5.6vw, 88px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance"><span style="display: block; color: #8E8F89">Machines that think are easy to demo.</span><span style="display: block">Machines that hold true are rare.</span></h2>
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #9A9B95">We work on the second kind.</p>
+</div>
+</section>
+
+<section style="border-top: 1px solid rgba(236,235,230,0.12)">
+<div style="max-width: 1360px; margin: 0 auto; padding: 160px 40px 140px; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; gap: 40px">
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #9A9B95">Begin</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(44px, 6.4vw, 104px); line-height: 0.98; letter-spacing: -0.04em; max-width: 12em; text-wrap: balance">Bring us the question you can't put down.</h2>
+<a href="contact.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #FF6A2B; color: #0A0B0D; text-decoration: none; font-weight: 500; font-size: 16px">Start a conversation<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg></a>
+</div>
+</section>
+
+<footer style="border-top: 1px solid rgba(236,235,230,0.12)">
+<div style="max-width: 1360px; margin: 0 auto; padding: 36px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<a href="./" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: #ECEBE6; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 17px; font-weight: 500">
+<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><line x1="0" y1="11" x2="22" y2="11" stroke="#FF6A2B" stroke-width="1.5"></line></svg>
+<span>true machines</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 14px">
+<a href="about.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">About</a>
+<a href="contact.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Contact</a>
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9A9B95">© 2026 True Machines · [CITY]</span>
+</div>
+</div>
+</footer>
+
+</div>
+<script>
+class DCLogic {
+  constructor() { this.props = { accent: '#FF6A2B', motion: 1 }; this.state = {}; }
+  setState(s) { Object.assign(this.state, s); if (window.__tmApply) window.__tmApply(); }
+}
+</script>
+<script>
+
+class Component extends DCLogic {
+  renderVals() {
+    if (!this._tm) this._setup();
+    const active = (this.state && this.state.active) || 0;
+    const accent = this.props.accent ?? '#FF6A2B';
+    const off = 'rgba(236,235,230,0.18)';
+    return {
+      accent: accent,
+      heroRef: this._tm.refs.hero,
+      morphRef: this._tm.refs.morph,
+      fieldRef: this._tm.refs.field,
+      sectionRef: this._tm.refs.section,
+      counter: '0' + (active + 1) + ' / 03',
+      op0: active === 0 ? 1 : 0.26,
+      op1: active === 1 ? 1 : 0.26,
+      op2: active === 2 ? 1 : 0.26,
+      seg0: active === 0 ? accent : off,
+      seg1: active === 1 ? accent : off,
+      seg2: active === 2 ? accent : off
+    };
+  }
+
+  _setup() {
+    const tm = { els: {}, scenes: [], raf: 0, dead: false, active: 0, px: -9999, py: -9999, time: 0 };
+    tm.refs = {
+      hero: (el) => { if (el) tm.els.hero = el; },
+      morph: (el) => { if (el) tm.els.morph = el; },
+      field: (el) => { if (el) tm.els.field = el; },
+      section: (el) => { if (el) tm.els.section = el; }
+    };
+    this._tm = tm;
+  }
+
+  componentDidMount() {
+    if (!this._tm) this._setup();
+    this._tries = 0;
+    this._boot();
+  }
+
+  componentWillUnmount() {
+    const tm = this._tm;
+    if (!tm) return;
+    tm.dead = true;
+    clearTimeout(tm.bootTimer);
+    cancelAnimationFrame(tm.raf);
+    if (tm.onMove) window.removeEventListener('pointermove', tm.onMove);
+    if (tm.io) tm.io.disconnect();
+    tm.scenes.forEach((s) => { try { s.dispose && s.dispose(); s.renderer.dispose(); s.renderer.forceContextLoss(); } catch (e) {} });
+  }
+
+  _q(k) {
+    return this._tm.els[k] || document.querySelector('[data-tm="' + k + '"]');
+  }
+
+  _rgb(hex) {
+    const h = String(hex || '#FF6A2B').replace('#', '');
+    const f = h.length === 3 ? h.split('').map((c) => c + c).join('') : h.slice(0, 6);
+    const n = parseInt(f, 16) || 0;
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  }
+
+  _noise() {
+    return `
+vec3 mod289(vec3 x){ return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec4 mod289(vec4 x){ return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec4 permute(vec4 x){ return mod289(((x * 34.0) + 1.0) * x); }
+vec4 taylorInvSqrt(vec4 r){ return 1.79284291400159 - 0.85373472095314 * r; }
+float snoise(vec3 v){
+  const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
+  const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+  vec3 i = floor(v + dot(v, C.yyy));
+  vec3 x0 = v - i + dot(i, C.xxx);
+  vec3 g = step(x0.yzx, x0.xyz);
+  vec3 l = 1.0 - g;
+  vec3 i1 = min(g.xyz, l.zxy);
+  vec3 i2 = max(g.xyz, l.zxy);
+  vec3 x1 = x0 - i1 + C.xxx;
+  vec3 x2 = x0 - i2 + C.yyy;
+  vec3 x3 = x0 - D.yyy;
+  i = mod289(i);
+  vec4 p = permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+  float n_ = 0.142857142857;
+  vec3 ns = n_ * D.wyz - D.xzx;
+  vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+  vec4 x_ = floor(j * ns.z);
+  vec4 y_ = floor(j - 7.0 * x_);
+  vec4 x = x_ * ns.x + ns.yyyy;
+  vec4 y = y_ * ns.x + ns.yyyy;
+  vec4 h = 1.0 - abs(x) - abs(y);
+  vec4 b0 = vec4(x.xy, y.xy);
+  vec4 b1 = vec4(x.zw, y.zw);
+  vec4 s0 = floor(b0) * 2.0 + 1.0;
+  vec4 s1 = floor(b1) * 2.0 + 1.0;
+  vec4 sh = -step(h, vec4(0.0));
+  vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+  vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+  vec3 p0 = vec3(a0.xy, h.x);
+  vec3 p1 = vec3(a0.zw, h.y);
+  vec3 p2 = vec3(a1.xy, h.z);
+  vec3 p3 = vec3(a1.zw, h.w);
+  vec4 norm = taylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
+  p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+  vec4 m = max(0.6 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
+  m = m * m;
+  return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
+}
+`;
+  }
+
+  _boot() {
+    const tm = this._tm;
+    if (!tm || tm.dead) return;
+    const hero = this._q('hero'), morph = this._q('morph'), field = this._q('field'), section = this._q('section'), sticky = this._q('sticky');
+    if (!window.THREE || !hero || !morph || !field || !section) {
+      if (this._tries++ < 120) tm.bootTimer = setTimeout(() => this._boot(), 80);
+      return;
+    }
+    tm.section = section;
+    tm.sticky = sticky;
+    tm.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      tm.scenes.push(this._heroScene(hero));
+      tm.scenes.push(this._morphScene(morph));
+      tm.scenes.push(this._fieldScene(field));
+    } catch (e) {
+      console.warn('[truemachines] WebGL unavailable', e);
+      return;
+    }
+    tm.onMove = (e) => { tm.px = e.clientX; tm.py = e.clientY; tm.moved = performance.now(); };
+    window.addEventListener('pointermove', tm.onMove, { passive: true });
+    if ('IntersectionObserver' in window) {
+      tm.io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { const s = tm.scenes.find((x) => x.canvas === en.target); if (s) s.visible = en.isIntersecting; });
+      }, { rootMargin: '200px' });
+      tm.scenes.forEach((s) => tm.io.observe(s.canvas));
+    }
+    let last = performance.now();
+    const loop = (now) => {
+      if (tm.dead) return;
+      tm.raf = requestAnimationFrame(loop);
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      const speed = (this.props.motion ?? 1) * (tm.reduced ? 0.2 : 1);
+      tm.time += dt * speed;
+      tm.accent = this._rgb(this.props.accent ?? '#FF6A2B');
+      for (const s of tm.scenes) {
+        if (s.visible === false) continue;
+        const c = s.canvas;
+        const w = c.clientWidth, h = c.clientHeight;
+        if (!w || !h) continue;
+        if (w !== s.w || h !== s.h) { s.w = w; s.h = h; s.renderer.setSize(w, h, false); s.resize(w, h); }
+        const r = c.getBoundingClientRect();
+        const nx = ((tm.px - r.left) / r.width) * 2 - 1;
+        const ny = -(((tm.py - r.top) / r.height) * 2 - 1);
+        const inside = Math.abs(nx) <= 1 && Math.abs(ny) <= 1;
+        s.update({ t: tm.time, dt: dt, nx: nx, ny: ny, inside: inside, rect: r, lx: tm.px - r.left, ly: tm.py - r.top });
+        s.renderer.render(s.scene, s.camera);
+      }
+    };
+    tm.raf = requestAnimationFrame(loop);
+  }
+
+  _renderer(canvas, maxPR) {
+    const T = window.THREE;
+    const r = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPR));
+    r.setClearColor(0x0A0B0D, 1);
+    return r;
+  }
+
+  _heroScene(canvas) {
+    const T = window.THREE;
+    const tm = this._tm;
+    const renderer = this._renderer(canvas, 1.75);
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(32, 1, 0.1, 100);
+    camera.position.set(0, 0, 7.2);
+
+    const uniforms = {
+      uTime: { value: 0 },
+      uMouse: { value: new T.Vector3(0, 0, 1) },
+      uPull: { value: 0.12 },
+      uAccent: { value: new T.Vector3(1, 0.42, 0.17) }
+    };
+    const geo = new T.IcosahedronGeometry(1, 72);
+    const mat = new T.ShaderMaterial({
+      uniforms: uniforms,
+      vertexShader: this._noise() + `
+uniform float uTime;
+uniform vec3 uMouse;
+uniform float uPull;
+varying vec3 vN;
+varying vec3 vPos;
+varying float vD;
+float disp(vec3 n){
+  float t = uTime;
+  float d = snoise(n * 1.05 + vec3(0.0, t * 0.16, t * 0.09)) * 0.30;
+  d += snoise(n * 2.6 - vec3(t * 0.2)) * 0.075;
+  d += snoise(n * 6.0 + vec3(t * 0.35)) * 0.012;
+  float m = max(dot(n, normalize(uMouse)), 0.0);
+  d += pow(m, 5.0) * uPull;
+  return d;
+}
+vec3 shape(vec3 n){ return n * (1.0 + disp(n)); }
+void main(){
+  vec3 n = normalize(position);
+  vec3 tt = normalize(cross(n, abs(n.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+  vec3 bb = normalize(cross(n, tt));
+  float e = 0.012;
+  vec3 p0 = shape(n);
+  vec3 p1 = shape(normalize(n + tt * e));
+  vec3 p2 = shape(normalize(n + bb * e));
+  vec3 nn = normalize(cross(p1 - p0, p2 - p0));
+  if (dot(nn, n) < 0.0) nn = -nn;
+  vN = normalize(normalMatrix * nn);
+  vec4 mv = modelViewMatrix * vec4(p0, 1.0);
+  vPos = mv.xyz;
+  vD = disp(n);
+  gl_Position = projectionMatrix * mv;
+}
+`,
+      fragmentShader: `
+uniform vec3 uAccent;
+varying vec3 vN;
+varying vec3 vPos;
+varying float vD;
+vec3 env(vec3 r){
+  float y = r.y;
+  vec3 col = mix(vec3(0.012, 0.013, 0.016), vec3(0.42, 0.44, 0.48), smoothstep(-0.05, 0.95, y));
+  float band = smoothstep(0.0, 0.18, abs(y + 0.04));
+  col *= mix(0.15, 1.0, band);
+  float a = atan(r.z, r.x);
+  float box1 = smoothstep(0.09, 0.0, abs(y - 0.55)) * smoothstep(0.7, 0.25, abs(a - 1.35));
+  float box2 = smoothstep(0.05, 0.0, abs(r.x - 0.62)) * smoothstep(0.55, 0.3, abs(y - 0.1));
+  float box3 = smoothstep(0.03, 0.0, abs(r.x + 0.78)) * smoothstep(0.4, 0.2, abs(y - 0.25));
+  col += vec3(1.0) * box1 * 2.2 + vec3(0.88, 0.93, 1.0) * box2 * 1.5 + vec3(1.0) * box3 * 0.8;
+  vec3 acc = pow(uAccent, vec3(2.2));
+  col += acc * smoothstep(0.35, 1.0, dot(r, normalize(vec3(-0.85, -0.35, 0.35)))) * 2.4;
+  return col;
+}
+void main(){
+  vec3 n = normalize(vN);
+  vec3 v = normalize(-vPos);
+  vec3 r = reflect(-v, n);
+  float f = pow(1.0 - max(dot(n, v), 0.0), 3.0);
+  vec3 c = env(r) * (0.55 + 0.45 * f) + env(n) * 0.08;
+  vec3 film = 0.5 + 0.5 * cos(6.28318 * (vec3(0.0, 0.33, 0.67) + f * 1.3 + vD * 1.8));
+  c = mix(c, c * film * 1.5, 0.22);
+  c += f * 0.18 * vec3(0.85, 0.9, 1.0);
+  c = c / (1.0 + c);
+  c = pow(c, vec3(1.0 / 2.2));
+  gl_FragColor = vec4(c, 1.0);
+}
+`
+    });
+    const mesh = new T.Mesh(geo, mat);
+    mesh.scale.set(1.0, 1.28, 1.0);
+    scene.add(mesh);
+
+    const N = 5200;
+    const pos = new Float32Array(N * 3);
+    const seed = new Float32Array(N);
+    for (let i = 0; i < N; i++) {
+      const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2;
+      const rad = 1.9 + Math.pow(Math.random(), 1.6) * 3.2;
+      const s = Math.sqrt(1 - u * u);
+      pos[i * 3] = Math.cos(th) * s * rad;
+      pos[i * 3 + 1] = u * rad * 0.7;
+      pos[i * 3 + 2] = Math.sin(th) * s * rad;
+      seed[i] = Math.random();
+    }
+    const pg = new T.BufferGeometry();
+    pg.setAttribute('position', new T.BufferAttribute(pos, 3));
+    pg.setAttribute('aSeed', new T.BufferAttribute(seed, 1));
+    const pu = { uTime: { value: 0 }, uPR: { value: renderer.getPixelRatio() }, uAccent: uniforms.uAccent };
+    const pm = new T.ShaderMaterial({
+      uniforms: pu, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+      vertexShader: `
+attribute float aSeed;
+uniform float uTime;
+uniform float uPR;
+varying float vA;
+varying float vAcc;
+void main(){
+  vec3 p = position;
+  float a = uTime * 0.06 * (0.4 + aSeed);
+  float c = cos(a), s = sin(a);
+  p.xz = mat2(c, -s, s, c) * p.xz;
+  p.y += sin(uTime * 0.4 + aSeed * 40.0) * 0.06;
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  gl_PointSize = (1.0 + aSeed * 2.0) * uPR * (6.5 / -mv.z);
+  gl_Position = projectionMatrix * mv;
+  vA = 0.18 + 0.45 * aSeed;
+  vAcc = step(0.94, fract(aSeed * 91.7));
+}
+`,
+      fragmentShader: `
+uniform vec3 uAccent;
+varying float vA;
+varying float vAcc;
+void main(){
+  float d = length(gl_PointCoord - 0.5);
+  float a = smoothstep(0.5, 0.05, d) * vA;
+  vec3 col = mix(vec3(0.93, 0.92, 0.9), uAccent, vAcc);
+  gl_FragColor = vec4(col, a);
+}
+`
+    });
+    const dust = new T.Points(pg, pm);
+    scene.add(dust);
+
+    const st = { mx: 0, my: 0, hover: 0, x: 0, y: 0 };
+    return {
+      canvas: canvas, renderer: renderer, scene: scene, camera: camera, visible: true,
+      resize: (w, h) => {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        const wide = camera.aspect > 1.15;
+        st.x = wide ? Math.min(1.75, camera.aspect * 0.95) : 0;
+        st.y = wide ? 0.15 : 0.75;
+        pu.uPR.value = renderer.getPixelRatio();
+      },
+      update: (f) => {
+        const k = 0.06;
+        st.mx += ((f.inside ? f.nx : 0) - st.mx) * k;
+        st.my += ((f.inside ? f.ny : 0) - st.my) * k;
+        st.hover += ((f.inside ? 1 : 0) - st.hover) * 0.04;
+        uniforms.uTime.value = f.t;
+        pu.uTime.value = f.t;
+        const ac = tm.accent || [1, 0.42, 0.17];
+        uniforms.uAccent.value.set(ac[0], ac[1], ac[2]);
+        const lift = Math.max(0, -f.rect.top) / Math.max(1, f.rect.height);
+        mesh.position.set(st.x + st.mx * 0.15, st.y + st.my * 0.1 + lift * 1.6, 0);
+        mesh.rotation.set(-st.my * 0.25 + Math.sin(f.t * 0.2) * 0.06, f.t * 0.12 + st.mx * 0.45, 0);
+        dust.position.copy(mesh.position);
+        dust.rotation.y = st.mx * 0.2;
+        const dir = new T.Vector3(st.mx * 1.4, st.my * 1.4, 1.0).normalize();
+        const q = mesh.quaternion.clone().invert();
+        dir.applyQuaternion(q);
+        uniforms.uMouse.value.copy(dir);
+        uniforms.uPull.value = 0.1 + 0.3 * st.hover;
+      },
+      dispose: () => { geo.dispose(); mat.dispose(); pg.dispose(); pm.dispose(); }
+    };
+  }
+
+  _morphScene(canvas) {
+    const T = window.THREE;
+    const tm = this._tm;
+    const renderer = this._renderer(canvas, 1.75);
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(35, 1, 0.1, 100);
+    camera.position.set(0, 0, 8.2);
+    const group = new T.Group();
+    scene.add(group);
+
+    const G = 148, N = G * G;
+    const a0 = new Float32Array(N * 3), a1 = new Float32Array(N * 3), a2 = new Float32Array(N * 3), sd = new Float32Array(N * 4);
+    const L = [-1.35, -0.45, 0.45, 1.35];
+    const tilt = -0.95, ct = Math.cos(tilt), stl = Math.sin(tilt);
+    for (let i = 0; i < N; i++) {
+      const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u);
+      const rad = 2.2 + Math.random() * 3.6;
+      a0[i * 3] = Math.cos(th) * s * rad;
+      a0[i * 3 + 1] = u * rad;
+      a0[i * 3 + 2] = Math.sin(th) * s * rad;
+      const gx = i % G, gy = Math.floor(i / G);
+      const px = (gx / (G - 1) - 0.5) * 4.4, pz = (gy / (G - 1) - 0.5) * 4.4;
+      a1[i * 3] = px;
+      a1[i * 3 + 1] = -pz * stl;
+      a1[i * 3 + 2] = pz * ct;
+      const ax = i % 3;
+      const c1 = L[(Math.random() * 4) | 0], c2 = L[(Math.random() * 4) | 0], tt = Math.random() * 2.7 - 1.35;
+      const v = ax === 0 ? [tt, c1, c2] : ax === 1 ? [c1, tt, c2] : [c1, c2, tt];
+      a2[i * 3] = v[0]; a2[i * 3 + 1] = v[1]; a2[i * 3 + 2] = v[2];
+      sd[i * 4] = Math.random(); sd[i * 4 + 1] = Math.random(); sd[i * 4 + 2] = Math.random(); sd[i * 4 + 3] = Math.random();
+    }
+    const geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.BufferAttribute(a0, 3));
+    geo.setAttribute('aP1', new T.BufferAttribute(a1, 3));
+    geo.setAttribute('aP2', new T.BufferAttribute(a2, 3));
+    geo.setAttribute('aSeed', new T.BufferAttribute(sd, 4));
+    const uniforms = {
+      uTime: { value: 0 }, uP: { value: 0 }, uPR: { value: renderer.getPixelRatio() },
+      uPointer: { value: new T.Vector3(99, 99, 0) }, uHover: { value: 0 },
+      uAccent: { value: new T.Vector3(1, 0.42, 0.17) }
+    };
+    const mat = new T.ShaderMaterial({
+      uniforms: uniforms, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+      vertexShader: this._noise() + `
+attribute vec3 aP1;
+attribute vec3 aP2;
+attribute vec4 aSeed;
+uniform float uTime;
+uniform float uP;
+uniform float uPR;
+uniform vec3 uPointer;
+uniform float uHover;
+varying float vA;
+varying float vAcc;
+vec3 torusP(vec4 s){
+  float u = s.y * 6.28318 + uTime * 0.22 * (0.5 + s.x);
+  float v = s.z * 6.28318 + u * 3.0;
+  float R = 1.75;
+  float r = 0.28 + 0.26 * s.x;
+  vec3 p = vec3((R + r * cos(v)) * cos(u), r * sin(v), (R + r * cos(v)) * sin(u));
+  float c = cos(0.55), sn = sin(0.55);
+  p.yz = mat2(c, -sn, sn, c) * p.yz;
+  return p;
+}
+vec3 stateP(float k){
+  if (k < 0.5) return position;
+  if (k < 1.5) return aP1;
+  if (k < 2.5) return aP2;
+  return torusP(aSeed);
+}
+void main(){
+  float t = clamp(uP + (aSeed.w - 0.5) * 0.4, 0.0, 3.0);
+  float k = min(floor(t), 2.0);
+  float f = smoothstep(0.2, 0.8, t - k);
+  vec3 p = mix(stateP(k), stateP(k + 1.0), f);
+  float mid = sin(f * 3.14159);
+  float turb = mid * 0.85 + (1.0 - smoothstep(0.0, 1.0, t)) * 0.4 + 0.012;
+  vec3 q = p * 0.7 + vec3(uTime * 0.15);
+  p += vec3(snoise(q), snoise(q + 17.1), snoise(q + 31.7)) * turb;
+  vec3 d = p - uPointer;
+  float l = length(d);
+  p += normalize(d + 1e-4) * exp(-l * l * 2.5) * 0.55 * uHover;
+  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+  gl_PointSize = (1.0 + aSeed.x * 1.5) * uPR * (7.5 / -mv.z);
+  gl_Position = projectionMatrix * mv;
+  vA = (0.22 + 0.5 * aSeed.y) * (1.0 - 0.45 * mid);
+  vAcc = step(0.93, fract(aSeed.x * 53.7));
+}
+`,
+      fragmentShader: `
+uniform vec3 uAccent;
+varying float vA;
+varying float vAcc;
+void main(){
+  float d = length(gl_PointCoord - 0.5);
+  float a = smoothstep(0.5, 0.1, d) * vA;
+  vec3 col = mix(vec3(0.93, 0.92, 0.9), uAccent, vAcc);
+  gl_FragColor = vec4(col, a * (1.0 + vAcc * 0.6));
+}
+`
+    });
+    const pts = new T.Points(geo, mat);
+    pts.frustumCulled = false;
+    group.add(pts);
+
+    const st = { p: 0.4, mx: 0, my: 0, hover: 0, x: 0 };
+    const ray = new T.Vector3();
+    return {
+      canvas: canvas, renderer: renderer, scene: scene, camera: camera, visible: true,
+      resize: (w, h) => {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        st.x = camera.aspect > 1.15 ? Math.min(2.1, camera.aspect * 1.05) : 0;
+        uniforms.uPR.value = renderer.getPixelRatio();
+      },
+      update: (f) => {
+        const sec = tm.section;
+        const sr = sec.getBoundingClientRect();
+        const stickH = tm.sticky ? tm.sticky.clientHeight : 860;
+        const span = sr.height - stickH;
+        const scrollable = window.innerHeight < sr.height * 0.6;
+        let target;
+        if (scrollable && span > 0) {
+          const pr = Math.min(1, Math.max(0, -sr.top / span));
+          target = Math.min(3, Math.max(0, pr * 3.2 + 0.35));
+        } else {
+          target = 0.6 + (1 - Math.cos(f.t * 0.3)) * 1.2;
+        }
+        st.p += (target - st.p) * 0.06;
+        uniforms.uP.value = st.p;
+        uniforms.uTime.value = f.t;
+        const active = st.p < 1.5 ? 0 : st.p < 2.5 ? 1 : 2;
+        if (active !== tm.active) { tm.active = active; this.setState({ active: active }); }
+        const ac = tm.accent || [1, 0.42, 0.17];
+        uniforms.uAccent.value.set(ac[0], ac[1], ac[2]);
+        st.mx += ((f.inside ? f.nx : 0) - st.mx) * 0.05;
+        st.my += ((f.inside ? f.ny : 0) - st.my) * 0.05;
+        st.hover += ((f.inside ? 1 : 0) - st.hover) * 0.05;
+        group.position.set(st.x, 0, 0);
+        group.rotation.set(0.18 - st.my * 0.2, f.t * 0.07 + st.mx * 0.4, 0);
+        group.updateMatrixWorld();
+        ray.set(f.nx, f.ny, 0.5).unproject(camera).sub(camera.position).normalize();
+        const dist = -camera.position.z / ray.z;
+        const hit = camera.position.clone().add(ray.multiplyScalar(dist));
+        group.worldToLocal(hit);
+        uniforms.uPointer.value.copy(hit);
+        uniforms.uHover.value = st.hover;
+      },
+      dispose: () => { geo.dispose(); mat.dispose(); }
+    };
+  }
+
+  _fieldScene(canvas) {
+    const T = window.THREE;
+    const tm = this._tm;
+    const renderer = this._renderer(canvas, 1.25);
+    const scene = new T.Scene();
+    const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    const uniforms = {
+      uTime: { value: 0 }, uRes: { value: new T.Vector2(1, 1) }, uMouse: { value: new T.Vector2(0, 0) },
+      uAccent: { value: new T.Vector3(1, 0.42, 0.17) }
+    };
+    const geo = new T.PlaneGeometry(2, 2);
+    const mat = new T.ShaderMaterial({
+      uniforms: uniforms, depthTest: false, depthWrite: false,
+      vertexShader: `void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+      fragmentShader: this._noise() + `
+uniform float uTime;
+uniform vec2 uRes;
+uniform vec2 uMouse;
+uniform vec3 uAccent;
+float fbm(vec3 p){
+  float a = 0.5, s = 0.0;
+  for (int i = 0; i < 4; i++) { s += a * snoise(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; }
+  return s;
+}
+void main(){
+  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec2 m = (uMouse - 0.5 * uRes) / uRes.y;
+  float t = uTime * 0.05;
+  vec2 q = vec2(snoise(vec3(p * 1.1, t)), snoise(vec3(p * 1.1 + 5.2, -t)));
+  float dm = length(p - m);
+  vec2 pull = (p - m) * exp(-dm * dm * 9.0) * 0.9;
+  float f = fbm(vec3(p * 1.15 + q * 0.55 + pull, t * 1.6));
+  float h = f * 10.0;
+  float w = fwidth(h);
+  float d = abs(fract(h + 0.5) - 0.5);
+  float line = 1.0 - smoothstep(0.0, w * 1.25, d);
+  float h5 = h / 5.0;
+  float w5 = fwidth(h5);
+  float major = 1.0 - smoothstep(0.0, w5 * 1.6, abs(fract(h5 + 0.5) - 0.5));
+  float glow = exp(-dm * dm * 7.0);
+  vec3 bg = vec3(10.0, 11.0, 13.0) / 255.0;
+  vec3 col = bg;
+  col += vec3(0.93, 0.92, 0.9) * (line * 0.07 + major * 0.09) * (1.0 - glow * 0.5);
+  col += uAccent * (line * 0.55 + major * 0.5) * glow;
+  vec2 uv = gl_FragCoord.xy / uRes;
+  col *= 0.75 + 0.25 * smoothstep(0.0, 0.25, uv.y) * smoothstep(1.0, 0.75, uv.y);
+  gl_FragColor = vec4(col, 1.0);
+}
+`
+    });
+    const quad = new T.Mesh(geo, mat);
+    quad.frustumCulled = false;
+    scene.add(quad);
+    const st = { x: 0, y: 0, init: false };
+    return {
+      canvas: canvas, renderer: renderer, scene: scene, camera: camera, visible: true,
+      resize: (w, h) => {
+        const pr = renderer.getPixelRatio();
+        uniforms.uRes.value.set(w * pr, h * pr);
+      },
+      update: (f) => {
+        const pr = renderer.getPixelRatio();
+        const W = f.rect.width, H = f.rect.height;
+        let tx, ty;
+        const recent = tm.moved && performance.now() - tm.moved < 2500;
+        if (f.inside && recent) { tx = f.lx; ty = H - f.ly; }
+        else { tx = W * (0.64 + 0.2 * Math.sin(f.t * 0.23)); ty = H * (0.5 + 0.24 * Math.sin(f.t * 0.17 + 1.0)); }
+        if (!st.init) { st.x = tx; st.y = ty; st.init = true; }
+        st.x += (tx - st.x) * 0.07;
+        st.y += (ty - st.y) * 0.07;
+        uniforms.uMouse.value.set(st.x * pr, st.y * pr);
+        uniforms.uTime.value = f.t;
+        const ac = tm.accent || [1, 0.42, 0.17];
+        uniforms.uAccent.value.set(ac[0], ac[1], ac[2]);
+      },
+      dispose: () => { geo.dispose(); mat.dispose(); }
+    };
+  }
+}
+
+const tm = new Component();
+window.__tmApply = () => {
+  const v = tm.renderVals();
+  document.querySelector('[data-bind="counter"]').textContent = v.counter;
+  for (let i = 0; i < 3; i++) {
+    document.querySelector('[data-bind="op' + i + '"]').style.opacity = v['op' + i];
+    document.querySelector('[data-bind="seg' + i + '"]').style.background = v['seg' + i];
+  }
+};
+tm.renderVals();
+tm.componentDidMount();
+</script>
+</body>
+</html>
