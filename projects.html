@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · true machines</title>
+<meta name="description" content="Three instruments for companies that run on agents.">
+<meta property="og:title" content="Projects · true machines">
+<meta property="og:description" content="Three instruments for companies that run on agents.">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0A0B0D}
+a{color:#ECEBE6}a:hover{color:#FF6A2B}
+::selection{background:#FF6A2B;color:#0A0B0D}
+</style>
+<script src="assets/three.min.js"></script>
+</head>
+<body>
+<div style="background: #0A0B0D; color: #ECEBE6; font-family: Inter, system-ui, -apple-system, sans-serif; overflow-x: clip; position: relative">
+
+<header style="position: absolute; top: 0; left: 0; right: 0; z-index: 5">
+<nav aria-label="Primary" style="max-width: 1360px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="./" aria-label="true machines, home" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: #ECEBE6; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 19px; font-weight: 500; letter-spacing: -0.01em">
+<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><line x1="0" y1="11" x2="22" y2="11" stroke="#FF6A2B" stroke-width="1.5"></line></svg>
+<span>true machines</span>
+</a>
+<div style="display: flex; align-items: center; gap: 28px; font-size: 15px">
+<a href="projects.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #FF6A2B;">Projects</a>
+<a href="about.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none;">About</a>
+</div>
+</nav>
+</header>
+
+<section>
+<div style="width: 100%; max-width: 1360px; margin: 0 auto; padding: 180px 40px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #9A9B95">Projects</p>
+<h1 style="margin: 0; max-width: 11em; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(48px, 7vw, 116px); line-height: 0.95; letter-spacing: -0.045em; text-wrap: balance">Three instruments for companies that run on agents.</h1>
+<nav aria-label="Projects" style="display: flex; flex-wrap: wrap; gap: 8px 48px; padding-top: 28px; border-top: 1px solid rgba(236,235,230,0.12)">
+<a href="#refinery" style="display: inline-flex; align-items: baseline; gap: 12px; min-height: 44px; text-decoration: none; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 22px; letter-spacing: -0.01em"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #FF6A2B">01</span>Re:finery</a>
+<a href="#tessera" style="display: inline-flex; align-items: baseline; gap: 12px; min-height: 44px; text-decoration: none; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 22px; letter-spacing: -0.01em"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #FF6A2B">02</span>Tessera</a>
+<a href="#toren" style="display: inline-flex; align-items: baseline; gap: 12px; min-height: 44px; text-decoration: none; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 22px; letter-spacing: -0.01em"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #FF6A2B">03</span>Toren</a>
+</nav>
+</div>
+</section>
+
+<section id="refinery" style="position: relative">
+<div style="max-width: 1360px; margin: 0 auto; padding: 56px 40px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 64px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">01</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(56px, 7vw, 112px); line-height: 0.92; letter-spacing: -0.05em">Re:finery</h2>
+</div>
+<p style="margin: 0; flex: 0 1 520px; font-size: 20px; line-height: 1.55; color: #C9CAC4; text-wrap: pretty">The whole company, refined into agents, from strategy to running systems. With a world model that rehearses tomorrow before you commit to it.</p>
+</div>
+<div style="position: relative; height: clamp(440px, 46vw, 660px); border-top: 1px solid rgba(236,235,230,0.1); border-bottom: 1px solid rgba(236,235,230,0.1)">
+<canvas data-tm="p1" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
+</div>
+</div>
+</section>
+<div aria-hidden="false" style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 24px 40px">
+<div style="width: 1px; height: 72px; background: rgba(236,235,230,0.22)"></div>
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #9A9B95; text-align: center">Every agent needs a language to work in</p>
+<div style="width: 1px; height: 72px; background: rgba(236,235,230,0.22)"></div>
+</div>
+<section id="tessera" style="position: relative">
+<div style="max-width: 1360px; margin: 0 auto; padding: 56px 40px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 64px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">02</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(56px, 7vw, 112px); line-height: 0.92; letter-spacing: -0.05em">Tessera</h2>
+</div>
+<p style="margin: 0; flex: 0 1 520px; font-size: 20px; line-height: 1.55; color: #C9CAC4; text-wrap: pretty">A company speaks a language it has never written down. Tessera sets it down, tile by tile, with people in charge, and keeps it growing.</p>
+</div>
+<div style="position: relative; height: clamp(440px, 46vw, 660px); border-top: 1px solid rgba(236,235,230,0.1); border-bottom: 1px solid rgba(236,235,230,0.1)">
+<canvas data-tm="p2" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
+</div>
+</div>
+</section>
+<div aria-hidden="false" style="display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 24px 40px">
+<div style="width: 1px; height: 72px; background: rgba(236,235,230,0.22)"></div>
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #9A9B95; text-align: center">And every action, held to it</p>
+<div style="width: 1px; height: 72px; background: rgba(236,235,230,0.22)"></div>
+</div>
+<section id="toren" style="position: relative">
+<div style="max-width: 1360px; margin: 0 auto; padding: 56px 40px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 64px">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">03</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(56px, 7vw, 112px); line-height: 0.92; letter-spacing: -0.05em">Toren</h2>
+</div>
+<p style="margin: 0; flex: 0 1 520px; font-size: 20px; line-height: 1.55; color: #C9CAC4; text-wrap: pretty">Agents move fast. Toren holds every action true to a shared grammar before it lands.</p>
+</div>
+<div style="position: relative; height: clamp(440px, 46vw, 660px); border-top: 1px solid rgba(236,235,230,0.1); border-bottom: 1px solid rgba(236,235,230,0.1)">
+<canvas data-tm="p3" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
+</div>
+</div>
+</section>
+
+<div style="height: 96px"></div>
+
+<footer style="border-top: 1px solid rgba(236,235,230,0.12)">
+<div style="max-width: 1360px; margin: 0 auto; padding: 36px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<a href="./" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: #ECEBE6; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 17px; font-weight: 500">
+<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><line x1="0" y1="11" x2="22" y2="11" stroke="#FF6A2B" stroke-width="1.5"></line></svg>
+<span>true machines</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 14px">
+<a href="projects.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Projects</a>
+<a href="about.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">About</a>
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9A9B95">© 2026 True Machines · Seoul · Montreal · San Francisco</span>
+</div>
+</div>
+</footer>
+
+</div>
+<script>
+class DCLogic {
+  constructor() { this.props = { accent: '#FF6A2B', motion: 1 }; this.state = {}; }
+  setState(s) { Object.assign(this.state, s); if (window.__tmApply) window.__tmApply(); }
+}
+</script>
+<script>
+
+class Component extends DCLogic {
+  renderVals() {
+    if (!this._tm) this._setup();
+    return {
+      accent: this.props.accent ?? '#FF6A2B',
+      p1Ref: this._tm.refs.p1,
+      p2Ref: this._tm.refs.p2,
+      p3Ref: this._tm.refs.p3
+    };
+  }
+
+  _setup() {
+    const tm = { els: {}, scenes: [], raf: 0, dead: false, px: -9999, py: -9999, time: 0 };
+    tm.refs = {
+      p1: (el) => { if (el) tm.els.p1 = el; },
+      p2: (el) => { if (el) tm.els.p2 = el; },
+      p3: (el) => { if (el) tm.els.p3 = el; }
+    };
+    this._tm = tm;
+  }
+
+  componentDidMount() {
+    if (!this._tm) this._setup();
+    this._tries = 0;
+    this._boot();
+  }
+
+  componentWillUnmount() {
+    const tm = this._tm;
+    if (!tm) return;
+    tm.dead = true;
+    clearTimeout(tm.bootTimer);
+    cancelAnimationFrame(tm.raf);
+    if (tm.onMove) window.removeEventListener('pointermove', tm.onMove);
+    if (tm.io) tm.io.disconnect();
+    tm.scenes.forEach((s) => { try { s.dispose && s.dispose(); s.renderer.dispose(); s.renderer.forceContextLoss(); } catch (e) {} });
+  }
+
+  _q(k) {
+    return this._tm.els[k] || document.querySelector('[data-tm="' + k + '"]');
+  }
+
+  _rgb(hex) {
+    const h = String(hex || '#FF6A2B').replace('#', '');
+    const f = h.length === 3 ? h.split('').map((c) => c + c).join('') : h.slice(0, 6);
+    const n = parseInt(f, 16) || 0;
+    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+  }
+
+  _noise() {
+    return `
+vec3 mod289(vec3 x){ return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec4 mod289(vec4 x){ return x - floor(x * (1.0 / 289.0)) * 289.0; }
+vec4 permute(vec4 x){ return mod289(((x * 34.0) + 1.0) * x); }
+vec4 taylorInvSqrt(vec4 r){ return 1.79284291400159 - 0.85373472095314 * r; }
+float snoise(vec3 v){
+  const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
+  const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+  vec3 i = floor(v + dot(v, C.yyy));
+  vec3 x0 = v - i + dot(i, C.xxx);
+  vec3 g = step(x0.yzx, x0.xyz);
+  vec3 l = 1.0 - g;
+  vec3 i1 = min(g.xyz, l.zxy);
+  vec3 i2 = max(g.xyz, l.zxy);
+  vec3 x1 = x0 - i1 + C.xxx;
+  vec3 x2 = x0 - i2 + C.yyy;
+  vec3 x3 = x0 - D.yyy;
+  i = mod289(i);
+  vec4 p = permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+  float n_ = 0.142857142857;
+  vec3 ns = n_ * D.wyz - D.xzx;
+  vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+  vec4 x_ = floor(j * ns.z);
+  vec4 y_ = floor(j - 7.0 * x_);
+  vec4 x = x_ * ns.x + ns.yyyy;
+  vec4 y = y_ * ns.x + ns.yyyy;
+  vec4 h = 1.0 - abs(x) - abs(y);
+  vec4 b0 = vec4(x.xy, y.xy);
+  vec4 b1 = vec4(x.zw, y.zw);
+  vec4 s0 = floor(b0) * 2.0 + 1.0;
+  vec4 s1 = floor(b1) * 2.0 + 1.0;
+  vec4 sh = -step(h, vec4(0.0));
+  vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+  vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+  vec3 p0 = vec3(a0.xy, h.x);
+  vec3 p1 = vec3(a0.zw, h.y);
+  vec3 p2 = vec3(a1.xy, h.z);
+  vec3 p3 = vec3(a1.zw, h.w);
+  vec4 norm = taylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
+  p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+  vec4 m = max(0.6 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
+  m = m * m;
+  return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
+}
+`;
+  }
+
+  _boot() {
+    const tm = this._tm;
+    if (!tm || tm.dead) return;
+    const p1 = this._q('p1'), p2 = this._q('p2'), p3 = this._q('p3');
+    if (!window.THREE || !p1 || !p2 || !p3) {
+      if (this._tries++ < 120) tm.bootTimer = setTimeout(() => this._boot(), 80);
+      return;
+    }
+    if (!tm.fontsWaited) { tm.fontsWaited = true; this._fontsReady().then(() => this._boot()); return; }
+    tm.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      tm.scenes.push(this._refineryScene(p1));
+      tm.scenes.push(this._tesseraScene(p2));
+      tm.scenes.push(this._torenScene(p3));
+    } catch (e) {
+      console.warn('[truemachines] WebGL unavailable', e);
+      return;
+    }
+    tm.onMove = (e) => { tm.px = e.clientX; tm.py = e.clientY; };
+    window.addEventListener('pointermove', tm.onMove, { passive: true });
+    if ('IntersectionObserver' in window) {
+      tm.io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { const s = tm.scenes.find((x) => x.canvas === en.target); if (s) s.visible = en.isIntersecting; });
+      }, { rootMargin: '200px' });
+      tm.scenes.forEach((s) => tm.io.observe(s.canvas));
+    }
+    let last = performance.now();
+    const loop = (now) => {
+      if (tm.dead) return;
+      tm.raf = requestAnimationFrame(loop);
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      tm.time += dt * (this.props.motion ?? 1) * (tm.reduced ? 0.2 : 1);
+      tm.accent = this._rgb(this.props.accent ?? '#FF6A2B');
+      for (const s of tm.scenes) {
+        if (s.visible === false) continue;
+        const c = s.canvas;
+        const w = c.clientWidth, h = c.clientHeight;
+        if (!w || !h) continue;
+        if (w !== s.w || h !== s.h) { s.w = w; s.h = h; s.renderer.setSize(w, h, false); s.resize(w, h); }
+        const r = c.getBoundingClientRect();
+        const nx = ((tm.px - r.left) / r.width) * 2 - 1;
+        const ny = -(((tm.py - r.top) / r.height) * 2 - 1);
+        s.update({ t: tm.time, dt: dt, nx: nx, ny: ny, inside: Math.abs(nx) <= 1 && Math.abs(ny) <= 1, rect: r });
+        if (s.composer) s.composer.render(); else s.renderer.render(s.scene, s.camera);
+      }
+    };
+    tm.raf = requestAnimationFrame(loop);
+  }
+
+  _renderer(canvas, maxPR) {
+    const T = window.THREE;
+    const r = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPR));
+    r.setClearColor(0x0A0B0D, 1);
+    return r;
+  }
+
+  _fontsReady() {
+    try {
+      const loads = Promise.all([
+        document.fonts.load('500 32px "JetBrains Mono"'),
+        document.fonts.load('500 32px "Space Grotesk"')
+      ]);
+      return Promise.race([loads, new Promise((r) => setTimeout(r, 1800))]);
+    } catch (e) {
+      return Promise.resolve();
+    }
+  }
+
+  _rr(g, x, y, w, h, r) {
+    g.beginPath();
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  _canvasTex(w, h, draw) {
+    const T = window.THREE;
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    draw(c.getContext('2d'), w, h);
+    const tex = new T.CanvasTexture(c);
+    tex.colorSpace = T.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
+  }
+
+  _redraw(tex, draw) {
+    const c = tex.image;
+    const g = c.getContext('2d');
+    g.clearRect(0, 0, c.width, c.height);
+    draw(g, c.width, c.height);
+    tex.needsUpdate = true;
+  }
+
+  _label(text, o, bin) {
+    const T = window.THREE;
+    o = o || {};
+    const px = o.px || 34;
+    const family = o.family || '"JetBrains Mono", ui-monospace, monospace';
+    const font = (o.weight || 500) + ' ' + px + 'px ' + family;
+    const m = document.createElement('canvas').getContext('2d');
+    m.font = font;
+    const pad = o.pad == null ? 16 : o.pad;
+    const w = Math.ceil(m.measureText(text).width + pad * 2);
+    const h = Math.ceil(px * 1.55 + (o.bg ? pad * 0.6 : 0));
+    const tex = this._canvasTex(w, h, (g, W, H) => {
+      if (o.bg || o.border) {
+        this._rr(g, 2, 2, W - 4, H - 4, Math.min(14, H / 2 - 2));
+        if (o.bg) { g.fillStyle = o.bg; g.fill(); }
+        if (o.border) { g.strokeStyle = o.border; g.lineWidth = 2; g.stroke(); }
+      }
+      g.font = font;
+      g.fillStyle = o.color || '#ECEBE6';
+      g.textBaseline = 'middle';
+      g.fillText(text, pad, H / 2 + 1);
+    });
+    const mat = new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false });
+    const sp = new T.Sprite(mat);
+    const hh = o.height || 0.12;
+    sp.scale.set(hh * w / h, hh, 1);
+    if (o.left) sp.center.set(0, 0.5);
+    sp.renderOrder = 10;
+    if (bin) bin.push(tex, mat);
+    return sp;
+  }
+
+  _chip(seed, bin) {
+    const T = window.THREE;
+    const w = 150 + (seed * 37) % 110, h = 58;
+    const tex = this._canvasTex(w, h, (g, W, H) => {
+      this._rr(g, 2, 2, W - 4, H - 4, 14);
+      g.fillStyle = '#15181C'; g.fill();
+      g.strokeStyle = 'rgba(236,235,230,0.4)'; g.lineWidth = 2; g.stroke();
+      this._rr(g, 18, H / 2 - 6, W - 36, 12, 6);
+      g.fillStyle = 'rgba(236,235,230,0.78)'; g.fill();
+    });
+    const mat = new T.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false });
+    const sp = new T.Sprite(mat);
+    const hh = 0.15;
+    sp.scale.set(hh * w / h, hh, 1);
+    sp.renderOrder = 10;
+    bin.push(tex, mat);
+    return sp;
+  }
+
+  _line(points, o, bin) {
+    const T = window.THREE;
+    const geo = new T.BufferGeometry().setFromPoints(points);
+    const mat = o.dashed
+      ? new T.LineDashedMaterial({ color: o.color || 0xECEBE6, transparent: true, opacity: o.opacity == null ? 1 : o.opacity, dashSize: o.dash || 0.06, gapSize: o.gap || 0.06, depthWrite: false })
+      : new T.LineBasicMaterial({ color: o.color || 0xECEBE6, transparent: true, opacity: o.opacity == null ? 1 : o.opacity, depthWrite: false });
+    const l = new T.Line(geo, mat);
+    if (o.dashed) l.computeLineDistances();
+    bin.push(geo, mat);
+    return l;
+  }
+
+  _setLine(l, a, b) {
+    const p = l.geometry.attributes.position;
+    p.setXYZ(0, a.x, a.y, a.z);
+    p.setXYZ(1, b.x, b.y, b.z);
+    p.needsUpdate = true;
+    if (l.material.isLineDashedMaterial) l.computeLineDistances();
+  }
+
+  _ease(x) {
+    x = Math.min(1, Math.max(0, x));
+    return x * x * (3 - 2 * x);
+  }
+
+  _sceneBase(canvas, fov) {
+    const T = window.THREE;
+    const renderer = this._renderer(canvas, 2);
+    renderer.outputColorSpace = T.SRGBColorSpace;
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(fov, 1, 0.1, 100);
+    const group = new T.Group();
+    scene.add(group);
+    return { T: T, renderer: renderer, scene: scene, camera: camera, group: group };
+  }
+
+  _envGLSL() {
+    return `
+uniform vec3 uAccent;
+uniform float uRim;
+vec3 env(vec3 r){
+  float y = r.y;
+  vec3 col = mix(vec3(0.012, 0.013, 0.016), vec3(0.42, 0.44, 0.48), smoothstep(-0.05, 0.95, y));
+  col *= mix(0.15, 1.0, smoothstep(0.0, 0.18, abs(y + 0.04)));
+  float a = atan(r.z, r.x);
+  float box1 = smoothstep(0.09, 0.0, abs(y - 0.55)) * smoothstep(0.7, 0.25, abs(a - 1.35));
+  float box2 = smoothstep(0.05, 0.0, abs(r.x - 0.62)) * smoothstep(0.55, 0.3, abs(y - 0.1));
+  float box3 = smoothstep(0.03, 0.0, abs(r.x + 0.78)) * smoothstep(0.4, 0.2, abs(y - 0.25));
+  col += vec3(1.0) * box1 * 2.2 + vec3(0.88, 0.93, 1.0) * box2 * 1.5 + vec3(1.0) * box3 * 0.8;
+  vec3 acc = pow(uAccent, vec3(2.2));
+  col += acc * smoothstep(0.35, 1.0, dot(r, normalize(vec3(-0.85, -0.35, 0.35)))) * 2.0 * uRim;
+  return col;
+}
+`;
+  }
+
+  _objVert() {
+    return `
+varying vec3 vN;
+varying vec3 vPos;
+varying vec3 vCol;
+varying vec2 vUv;
+void main(){
+  vec4 p = vec4(position, 1.0);
+  vec3 n = normal;
+  #ifdef USE_INSTANCING
+    p = instanceMatrix * p;
+    n = mat3(instanceMatrix) * n;
+  #endif
+  vCol = vec3(0.0);
+  #ifdef USE_INSTANCING_COLOR
+    vCol = instanceColor;
+  #endif
+  vUv = uv;
+  vec4 mv = modelViewMatrix * p;
+  vPos = mv.xyz;
+  vN = normalize(normalMatrix * n);
+  gl_Position = projectionMatrix * mv;
+}
+`;
+  }
+
+  _solidMat(base, metal, bin) {
+    const T = window.THREE;
+    const c = new T.Color(base);
+    const m = new T.ShaderMaterial({
+      uniforms: { uAccent: { value: new T.Vector3(1, 0.42, 0.17) }, uRim: { value: 0.04 }, uBase: { value: new T.Vector3(c.r, c.g, c.b) }, uMetal: { value: metal }, uGlow: { value: 0 } },
+      vertexShader: this._objVert(),
+      fragmentShader: this._envGLSL() + `
+uniform vec3 uBase;
+uniform float uMetal;
+uniform float uGlow;
+varying vec3 vN;
+varying vec3 vPos;
+varying vec3 vCol;
+void main(){
+  vec3 n = normalize(vN);
+  if (!gl_FrontFacing) n = -n;
+  vec3 v = normalize(-vPos);
+  vec3 r = reflect(-v, n);
+  float f = pow(1.0 - max(dot(n, v), 0.0), 4.0);
+  vec3 L = normalize(vec3(0.45, 0.85, 0.55));
+  float dif = max(dot(n, L), 0.0);
+  vec3 col = uBase * (0.1 + 0.7 * dif) * (1.0 - uMetal * 0.8);
+  col += env(r) * mix(0.05, 0.85, uMetal) * (0.35 + 0.65 * f) + f * 0.06;
+  vec3 acc = pow(uAccent, vec3(2.2));
+  col += (vCol + acc * uGlow) * 1.4;
+  col = col / (1.0 + col);
+  col = pow(col, vec3(1.0 / 2.2));
+  gl_FragColor = vec4(col, 1.0);
+}
+`
+    });
+    bin.push(m);
+    return m;
+  }
+
+  _glassMat(bin) {
+    const T = window.THREE;
+    const m = new T.ShaderMaterial({
+      uniforms: { uAccent: { value: new T.Vector3(1, 0.42, 0.17) }, uRim: { value: 0.9 }, uOpacity: { value: 1 } },
+      vertexShader: this._objVert(),
+      fragmentShader: this._envGLSL() + `
+uniform float uOpacity;
+varying vec3 vN;
+varying vec3 vPos;
+void main(){
+  vec3 n = normalize(vN);
+  if (!gl_FrontFacing) n = -n;
+  vec3 v = normalize(-vPos);
+  vec3 r = reflect(-v, n);
+  vec3 t = refract(-v, n, 0.66);
+  float f = pow(1.0 - max(dot(n, v), 0.0), 3.0);
+  vec3 c = env(r) * (0.2 + 0.8 * f) + env(t) * 0.16;
+  c = c / (1.0 + c);
+  c = pow(c, vec3(1.0 / 2.2));
+  gl_FragColor = vec4(c, (0.08 + 0.7 * f) * uOpacity);
+}
+`,
+      transparent: true, depthWrite: false, side: T.DoubleSide
+    });
+    bin.push(m);
+    return m;
+  }
+
+  _glowMat(hex, bin) {
+    const T = window.THREE;
+    const c = new T.Color(hex);
+    const m = new T.ShaderMaterial({
+      uniforms: { uColor: { value: new T.Vector3(c.r, c.g, c.b) }, uTime: { value: 0 }, uSeed: { value: Math.random() * 10 }, uOpacity: { value: 1 } },
+      vertexShader: this._objVert(),
+      fragmentShader: `
+uniform vec3 uColor;
+uniform float uTime;
+uniform float uSeed;
+uniform float uOpacity;
+varying vec3 vN;
+varying vec3 vPos;
+varying vec2 vUv;
+void main(){
+  float core = pow(abs(dot(normalize(vN), normalize(-vPos))), 1.6);
+  float flow = 0.55 + 0.45 * sin(vUv.x * 46.0 - uTime * 5.0 + uSeed);
+  gl_FragColor = vec4(pow(uColor, vec3(1.0 / 2.2)), core * flow * uOpacity);
+}
+`,
+      transparent: true, depthWrite: false, blending: T.AdditiveBlending
+    });
+    bin.push(m);
+    return m;
+  }
+
+  _setAccent(mats, tm) {
+    const ac = tm.accent || [1, 0.42, 0.17];
+    mats.forEach((m) => { if (m.uniforms && m.uniforms.uAccent) m.uniforms.uAccent.value.set(ac[0], ac[1], ac[2]); });
+  }
+
+  _emissiveMat(bin, additive) {
+    const T = window.THREE;
+    const m = new T.ShaderMaterial({
+      uniforms: { uBoost: { value: 1 } },
+      vertexShader: this._objVert(),
+      fragmentShader: `
+uniform float uBoost;
+varying vec3 vCol;
+varying vec3 vN;
+varying vec3 vPos;
+void main(){
+  float rim = 0.55 + 0.45 * abs(dot(normalize(vN), normalize(-vPos)));
+  vec3 c = pow(max(vCol, vec3(0.0)), vec3(1.0 / 2.2)) * uBoost * rim;
+  gl_FragColor = vec4(c, 1.0);
+}
+`,
+      transparent: !!additive, depthWrite: !additive, blending: additive ? T.AdditiveBlending : T.NormalBlending
+    });
+    bin.push(m);
+    return m;
+  }
+
+  _lineMat(hex, opacity, bin) {
+    const T = window.THREE;
+    const c = new T.Color(hex);
+    const m = new T.ShaderMaterial({
+      uniforms: { uColor: { value: new T.Vector3(c.r, c.g, c.b) }, uOpacity: { value: opacity } },
+      vertexShader: `void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `
+uniform vec3 uColor;
+uniform float uOpacity;
+void main(){ gl_FragColor = vec4(pow(uColor, vec3(1.0 / 2.2)), uOpacity); }
+`,
+      transparent: true, depthWrite: false, blending: T.AdditiveBlending
+    });
+    bin.push(m);
+    return m;
+  }
+
+  _fxBase(canvas, fov, bloomStrength, bloomRadius, bloomThreshold) {
+    const T = window.THREE;
+    const renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.outputColorSpace = T.LinearSRGBColorSpace;
+    renderer.setClearColor(new T.Color().setRGB(10 / 255, 11 / 255, 13 / 255, T.LinearSRGBColorSpace), 1);
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(fov, 1, 0.1, 100);
+    const group = new T.Group();
+    scene.add(group);
+    const composer = new T.EffectComposer(renderer);
+    composer.addPass(new T.RenderPass(scene, camera));
+    const bloom = new T.UnrealBloomPass(new T.Vector2(256, 256), bloomStrength, bloomRadius, bloomThreshold);
+    composer.addPass(bloom);
+    return { T: T, renderer: renderer, scene: scene, camera: camera, group: group, composer: composer, bloom: bloom };
+  }
+
+  _fxResize(b, w, h) {
+    b.composer.setPixelRatio(b.renderer.getPixelRatio());
+    b.composer.setSize(w, h);
+  }
+
+  _scrollP(f) {
+    if (window.innerHeight > 1500 || !f.rect) return 0.5 + 0.5 * Math.sin(f.t * 0.1);
+    const p = (window.innerHeight - f.rect.top) / (window.innerHeight + f.rect.height);
+    return Math.min(1, Math.max(0, p));
+  }
+
+  _refineryScene(canvas) {
+    const b = this._fxBase(canvas, 30, 0.8, 0.35, 0.6);
+    const T = b.T, group = b.group, camera = b.camera, bin = [];
+    const tm = this._tm;
+    const ACC = this.props.accent ?? '#FF6A2B';
+    const V = (x, y, z) => new T.Vector3(x, y, z);
+    const lin = (hex) => new T.Color(hex);
+
+    const glass = this._glassMat(bin);
+    const pg = new T.CylinderGeometry(0.9, 0.9, 0.8, 3, 1);
+    bin.push(pg);
+    const prism = new T.Mesh(pg, glass);
+    prism.rotation.set(Math.PI / 2, 0, Math.PI / 2);
+    prism.position.set(-2.3, 0, 0);
+    group.add(prism);
+    const pe = new T.EdgesGeometry(pg);
+    bin.push(pe);
+    prism.add(new T.LineSegments(pe, this._lineMat(0xECEBE6, 0.55, bin)));
+
+    const og = new T.SphereGeometry(1.0, 64, 48);
+    bin.push(og);
+    const orbGlass = this._glassMat(bin);
+    const orb = new T.Group();
+    orb.position.set(2.5, 0, 0);
+    group.add(orb);
+    orb.add(new T.Mesh(og, orbGlass));
+    const fil = new T.Group();
+    orb.add(fil);
+    const filMat = this._lineMat(0xECEBE6, 0.16, bin);
+    const filAcc = this._lineMat(ACC, 0.55, bin);
+    for (let i = 0; i < 46; i++) {
+      const r = 0.25 + Math.random() * 0.6;
+      const pts = [];
+      for (let k = 0; k <= 96; k++) { const a = (k / 96) * Math.PI * 2; pts.push(V(Math.cos(a) * r, Math.sin(a) * r * (0.3 + Math.random() * 0.02), 0)); }
+      const g = new T.BufferGeometry().setFromPoints(pts);
+      bin.push(g);
+      const l = new T.Line(g, i % 9 === 0 ? filAcc : filMat);
+      l.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
+      l.userData.spin = (Math.random() - 0.5) * 0.9;
+      fil.add(l);
+    }
+    const coreG = new T.SphereGeometry(0.09, 24, 16);
+    bin.push(coreG);
+    const emiss = this._emissiveMat(bin, false);
+    const core = new T.InstancedMesh(coreG, emiss, 1);
+    core.setColorAt(0, lin(0xFFFFFF));
+    orb.add(core);
+
+    const tube = (pts, r, hex) => {
+      const curve = new T.CatmullRomCurve3(pts);
+      const g = new T.TubeGeometry(curve, 120, r, 8, false);
+      const m = this._glowMat(hex, bin);
+      bin.push(g);
+      const mesh = new T.Mesh(g, m);
+      group.add(mesh);
+      return { mesh: mesh, curve: curve };
+    };
+    const beam = tube([V(-9, 0, 0), V(-5, 0, 0), V(-2.7, 0, 0)], 0.03, 0xECEBE6);
+    const bands = [];
+    for (let k = 0; k < 7; k++) {
+      const o = k - 3;
+      bands.push(tube([V(-1.95, o * 0.035, 0), V(-0.9, o * 0.26, Math.sin(o) * 0.25), V(0.4, o * 0.34, Math.cos(o * 1.3) * 0.35), V(1.3, o * 0.14, 0.05 * o), V(2.5, 0, 0)], 0.009, 0xECEBE6));
+    }
+    const PK = 7 * 16 + 40;
+    const sph = new T.SphereGeometry(0.022, 12, 10);
+    bin.push(sph);
+    const packets = new T.InstancedMesh(sph, this._emissiveMat(bin, true), PK);
+    packets.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    group.add(packets);
+    const pData = [];
+    for (let i = 0; i < PK; i++) pData.push({ band: i < 40 ? -1 : Math.floor((i - 40) / 16), ph: Math.random(), sp: 0.12 + Math.random() * 0.08 });
+
+    const NR = 28, RM = 30;
+    const rays = [];
+    const rayMat = this._lineMat(0xECEBE6, 0.0, bin);
+    for (let j = 0; j < NR; j++) {
+      const g = new T.BufferGeometry();
+      g.setAttribute('position', new T.BufferAttribute(new Float32Array((RM + 1) * 3), 3));
+      bin.push(g);
+      const l = new T.Line(g, j === 0 ? this._lineMat(ACC, 0, bin) : this._lineMat(0xECEBE6, 0, bin));
+      orb.add(l);
+      rays.push(l);
+    }
+    const fire = () => {
+      rays.forEach((l, j) => {
+        const p = l.geometry.attributes.position;
+        const th = (Math.random() - 0.5) * 1.6, ph = (Math.random() - 0.5) * 1.2;
+        const dir = V(Math.cos(th) * Math.cos(ph), Math.sin(th), Math.cos(th) * Math.sin(ph)).normalize();
+        const bend = V((Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 0.9, (Math.random() - 0.5) * 0.6);
+        const len = 2.2 + Math.random() * 2.6 + (j === 0 ? 1.2 : 0);
+        for (let i = 0; i <= RM; i++) {
+          const u = i / RM;
+          const q = dir.clone().multiplyScalar(1.02 + u * len).addScaledVector(bend, u * u);
+          p.setXYZ(i, q.x, q.y, q.z);
+        }
+        p.needsUpdate = true;
+      });
+    };
+    fire();
+
+    const m4 = new T.Matrix4(), pos = new T.Vector3(), qq = new T.Quaternion(), sc = new T.Vector3(), col = new T.Color(), white = lin(0xFFFFFF), accC = lin(ACC);
+    const mats = [glass, orbGlass];
+    const st = { mx: 0, my: 0, fired: -1, cx: 0 };
+    return {
+      canvas: canvas, renderer: b.renderer, scene: b.scene, camera: camera, composer: b.composer, visible: true,
+      resize: (w, h) => {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        this._fxResize(b, w, h);
+      },
+      update: (f) => {
+        st.mx += ((f.inside ? f.nx : 0) - st.mx) * 0.05;
+        st.my += ((f.inside ? f.ny : 0) - st.my) * 0.05;
+        const p = this._scrollP(f);
+        const far = camera.aspect < 0.8 ? 2.3 : camera.aspect < 1.25 ? 1.5 : camera.aspect < 1.7 ? 1.18 : 1;
+        st.cx += ((-1.4 + p * 2.6) - st.cx) * 0.06;
+        camera.position.set(st.cx * 0.6 + st.mx * 0.6, 0.9 + Math.sin(f.t * 0.13) * 0.35 + st.my * 0.4, 7.2 * far);
+        camera.lookAt(st.cx * 0.45, 0, 0);
+        group.rotation.y = -0.22 + Math.sin(f.t * 0.07) * 0.12;
+        prism.rotation.y = Math.sin(f.t * 0.35) * 0.25;
+        fil.children.forEach((l) => { l.rotation.x += l.userData.spin * 0.01; l.rotation.y += l.userData.spin * 0.007; });
+        fil.rotation.y = f.t * 0.2;
+        const pulse = 1 + 0.35 * Math.sin(f.t * 3);
+        m4.compose(pos.set(0, 0, 0), qq.identity(), sc.set(pulse, pulse, pulse));
+        core.setMatrixAt(0, m4);
+        core.instanceMatrix.needsUpdate = true;
+        this._setAccent(mats, tm);
+        beam.mesh.material.uniforms.uTime.value = f.t;
+        const lead = Math.floor(f.t * 0.8) % 7;
+        bands.forEach((bd, k) => {
+          bd.mesh.material.uniforms.uTime.value = f.t;
+          bd.mesh.material.uniforms.uOpacity.value = 0.5 + (k === lead ? 0.7 : 0);
+        });
+        for (let i = 0; i < PK; i++) {
+          const d = pData[i];
+          const u = (d.ph + f.t * d.sp) % 1;
+          if (d.band < 0) { pos.set(-9 + u * 6.4, 0, 0); }
+          else { bands[d.band].curve.getPointAt(Math.min(0.995, Math.max(0.001, u)), pos); }
+          const s = Math.sin(u * Math.PI);
+          sc.set(s, s, s);
+          m4.compose(pos, qq.identity(), sc);
+          packets.setMatrixAt(i, m4);
+          col.copy(d.band === lead ? accC : white).multiplyScalar(d.band === lead ? 1.2 : 0.7);
+          packets.setColorAt(i, col);
+        }
+        packets.instanceMatrix.needsUpdate = true;
+        packets.instanceColor.needsUpdate = true;
+        const cyc = Math.floor(f.t / 4.5);
+        if (cyc !== st.fired) { st.fired = cyc; fire(); }
+        const ph = f.t / 4.5 - cyc;
+        const grow = this._ease(ph / 0.3);
+        const fade = 1 - this._ease((ph - 0.45) / 0.5);
+        rays.forEach((l, j) => {
+          l.geometry.setDrawRange(0, Math.max(2, Math.floor(grow * (RM + 1))));
+          l.material.uniforms.uOpacity.value = (j === 0 ? 0.95 : 0.3) * fade;
+        });
+      },
+      dispose: () => { b.composer.dispose && b.composer.dispose(); bin.forEach((x) => x.dispose && x.dispose()); }
+    };
+  }
+
+  _tesseraScene(canvas) {
+    const b = this._fxBase(canvas, 32, 0.7, 0.3, 0.6);
+    const T = b.T, group = b.group, camera = b.camera, bin = [];
+    const tm = this._tm;
+    const ACC = this.props.accent ?? '#FF6A2B';
+    const L = 220, W = 7, N = L * W;
+    const C = (s) => {
+      const a = s * Math.PI * 2;
+      const r = 2 + 0.62 * Math.cos(3 * a);
+      return new T.Vector3(r * Math.cos(2 * a) * 0.8, 0.85 * Math.sin(3 * a), r * Math.sin(2 * a) * 0.8);
+    };
+    const P = [], Tg = [], B0 = [], N0 = [];
+    const up = new T.Vector3(0, 1, 0);
+    for (let i = 0; i < L; i++) {
+      const s = i / L;
+      const p = C(s), q = C(s + 0.001);
+      const t = q.sub(p).normalize();
+      let bb = new T.Vector3().crossVectors(t, up);
+      if (bb.lengthSq() < 1e-6) bb.set(1, 0, 0);
+      bb.normalize();
+      const nn = new T.Vector3().crossVectors(bb, t).normalize();
+      P.push(p); Tg.push(t); B0.push(bb); N0.push(nn);
+    }
+    const tg = new T.BoxGeometry(1, 1, 1);
+    bin.push(tg);
+    const tmat = this._solidMat('#4C4F55', 0.45, bin);
+    const tiles = new T.InstancedMesh(tg, tmat, N);
+    tiles.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    group.add(tiles);
+    const rnd = [];
+    for (let i = 0; i < N; i++) rnd.push({ v: new T.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize(), r: Math.random(), q: new T.Quaternion().setFromEuler(new T.Euler(Math.random() * 6, Math.random() * 6, Math.random() * 6)) });
+    const black = new T.Color(0, 0, 0), accC = new T.Color(ACC), tmpC = new T.Color();
+    for (let i = 0; i < N; i++) tiles.setColorAt(i, black);
+    const m4 = new T.Matrix4(), basis = new T.Matrix4(), pos = new T.Vector3(), qq = new T.Quaternion(), q2 = new T.Quaternion(), sc = new T.Vector3();
+    const w = new T.Vector3(), n = new T.Vector3();
+    const mats = [tmat];
+    const st = { mx: 0, my: 0, ang: 0 };
+    return {
+      canvas: canvas, renderer: b.renderer, scene: b.scene, camera: camera, composer: b.composer, visible: true,
+      resize: (ww, hh) => {
+        camera.aspect = ww / hh;
+        camera.updateProjectionMatrix();
+        this._fxResize(b, ww, hh);
+      },
+      update: (f) => {
+        st.mx += ((f.inside ? f.nx : 0) - st.mx) * 0.05;
+        st.my += ((f.inside ? f.ny : 0) - st.my) * 0.05;
+        const p = this._scrollP(f);
+        const far = camera.aspect < 0.8 ? 1.8 : camera.aspect < 1.25 ? 1.3 : 1;
+        const a = f.t * 0.07 + p * 1.4 + st.mx * 0.5;
+        camera.position.set(Math.sin(a) * 6.6 * far, (1.8 + Math.sin(f.t * 0.11) * 0.8 + st.my * 1.2) * far, Math.cos(a) * 6.6 * far);
+        camera.lookAt(0, 0, 0);
+        this._setAccent(mats, tm);
+        const ac = tm.accent || [1, 0.42, 0.17];
+        accC.setRGB(Math.pow(ac[0], 2.2), Math.pow(ac[1], 2.2), Math.pow(ac[2], 2.2));
+        const head = (f.t * 0.032) % 1;
+        const span = 0.74;
+        const twistT = f.t * 0.35;
+        for (let i = 0; i < L; i++) {
+          const s = i / L;
+          const behind = (head - s + 1) % 1;
+          const tw = s * Math.PI * 4 + twistT;
+          w.copy(B0[i]).multiplyScalar(Math.cos(tw)).addScaledVector(N0[i], Math.sin(tw));
+          n.crossVectors(Tg[i], w).normalize();
+          basis.makeBasis(Tg[i], w, n);
+          qq.setFromRotationMatrix(basis);
+          for (let j = 0; j < W; j++) {
+            const id = i * W + j, r = rnd[id];
+            if (behind > span) { m4.makeScale(0, 0, 0); tiles.setMatrixAt(id, m4); continue; }
+            const land = this._ease((behind - r.r * 0.006) / 0.022);
+            const tail = this._ease((span - behind) / 0.12);
+            pos.copy(P[i]).addScaledVector(w, (j - (W - 1) / 2) * 0.17);
+            pos.addScaledVector(r.v, (1 - land) * 1.6).addScaledVector(n, (1 - land) * 0.6);
+            q2.copy(r.q).slerp(qq, land);
+            const s2 = Math.min(land * 1.5, 1) * tail;
+            sc.set(0.072 * s2, 0.15 * s2, 0.03 * s2);
+            m4.compose(pos, q2, sc);
+            tiles.setMatrixAt(id, m4);
+            const glow = Math.max(0, 1 - behind / 0.035);
+            tmpC.copy(black).lerp(accC, glow * 1.4);
+            tiles.setColorAt(id, tmpC);
+          }
+        }
+        tiles.instanceMatrix.needsUpdate = true;
+        tiles.instanceColor.needsUpdate = true;
+      },
+      dispose: () => { b.composer.dispose && b.composer.dispose(); bin.forEach((x) => x.dispose && x.dispose()); }
+    };
+  }
+
+  _torenScene(canvas) {
+    const b = this._fxBase(canvas, 30, 0.8, 0.35, 0.6);
+    const T = b.T, group = b.group, camera = b.camera, bin = [];
+    const tm = this._tm;
+    const ACC = this.props.accent ?? '#FF6A2B';
+    const rings = [];
+    const lockQ = new T.Quaternion().setFromEuler(new T.Euler(0, Math.PI / 2, 0));
+    [1.7, 1.42, 1.14].forEach((R, i) => {
+      const g = new T.TorusGeometry(R, 0.042, 32, 240);
+      bin.push(g);
+      const m = this._solidMat('#A3A5AB', 0.95, bin);
+      const mesh = new T.Mesh(g, m);
+      group.add(mesh);
+      rings.push({ mesh: mesh, mat: m, i: i });
+    });
+    const coreG = new T.SphereGeometry(0.08, 24, 16);
+    bin.push(coreG);
+    const core = new T.InstancedMesh(coreG, this._emissiveMat(bin, false), 1);
+    core.setColorAt(0, new T.Color(0xFFFFFF));
+    group.add(core);
+
+    const N = 240;
+    const bg = new T.BoxGeometry(1, 1, 1);
+    bin.push(bg);
+    const streaks = new T.InstancedMesh(bg, this._emissiveMat(bin, true), N);
+    streaks.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    group.add(streaks);
+    const GS = 0.2;
+    const data = [];
+    for (let j = 0; j < N; j++) {
+      const a = Math.random() * Math.PI * 2, r = 0.6 + Math.random() * 2.2;
+      const la = Math.random() * Math.PI * 2, lr = Math.sqrt(Math.random()) * 0.95;
+      data.push({ y0: Math.sin(a) * r, z0: Math.cos(a) * r, qy: Math.round(Math.sin(la) * lr / GS) * GS, qz: Math.round(Math.cos(la) * lr / GS) * GS, ph: Math.random(), sp: 0.08 + Math.random() * 0.05, w: Math.random() * 9, acc: j % 12 === 0, fate: j % 17 === 0 ? 'hold' : j % 19 === 3 ? 'deny' : 'pass' });
+    }
+    const posAt = (d, u, t, out) => {
+      if (d.fate === 'hold' && u > 0.5 && u < 0.74) {
+        const k = (u - 0.5) / 0.24 * Math.PI * 3;
+        out.set(Math.sin(k * 0.5) * 0.15, Math.cos(k) * 0.8, Math.sin(k) * 0.8);
+        return 1;
+      }
+      let uu = u;
+      if (d.fate === 'hold' && u >= 0.74) uu = 0.5 + (u - 0.74) / 0.26 * 0.5;
+      if (uu < 0.5) {
+        const a = uu / 0.5;
+        const fn = Math.pow(1 - a, 1.15);
+        const conv = this._ease((a - 0.8) / 0.2);
+        const y = d.y0 * fn + Math.sin(t * 1.2 + d.w + a * 7) * 0.4 * fn;
+        const z = d.z0 * fn + Math.cos(t * 1.0 + d.w + a * 6) * 0.4 * fn;
+        out.set(-7.5 + 7.5 * a, y + (d.qy - y) * conv, z + (d.qz - z) * conv);
+      } else {
+        out.set(7.5 * (uu - 0.5) / 0.5, d.qy, d.qz);
+      }
+      if (d.fate === 'deny' && u > 0.4) {
+        const e = (u - 0.4) / 0.3;
+        const base = new T.Vector3();
+        posAt({ y0: d.y0, z0: d.z0, qy: d.qy, qz: d.qz, w: d.w, fate: 'pass' }, 0.4, t, base);
+        out.set(base.x - e * 3.5, base.y + Math.sign(d.y0 || 1) * e * e * 2.5, base.z + e * 0.8);
+        return Math.max(0, 1 - e);
+      }
+      return 1;
+    };
+    const m4 = new T.Matrix4(), pos = new T.Vector3(), nxt = new T.Vector3(), dir = new T.Vector3(), qq = new T.Quaternion(), sc = new T.Vector3(), xAxis = new T.Vector3(1, 0, 0);
+    const white = new T.Color(0xFFFFFF), accC = new T.Color(ACC), col = new T.Color();
+    const freeQ = new T.Quaternion(), e = new T.Euler();
+    const mats = rings.map((r) => r.mat);
+    const st = { mx: 0, my: 0 };
+    return {
+      canvas: canvas, renderer: b.renderer, scene: b.scene, camera: camera, composer: b.composer, visible: true,
+      resize: (w, h) => {
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        this._fxResize(b, w, h);
+      },
+      update: (f) => {
+        st.mx += ((f.inside ? f.nx : 0) - st.mx) * 0.05;
+        st.my += ((f.inside ? f.ny : 0) - st.my) * 0.05;
+        const p = this._scrollP(f);
+        const far = camera.aspect < 0.8 ? 2.2 : camera.aspect < 1.25 ? 1.45 : camera.aspect < 1.7 ? 1.12 : 1;
+        const a = -0.55 + Math.sin(f.t * 0.08) * 0.3 + (p - 0.5) * 0.9 + st.mx * 0.4;
+        camera.position.set(Math.sin(a) * 7.4 * far, (0.9 + st.my * 0.8) * far, Math.cos(a) * 7.4 * far);
+        camera.lookAt(0.4, 0, 0);
+        this._setAccent(mats, tm);
+        const ac = tm.accent || [1, 0.42, 0.17];
+        accC.setRGB(Math.pow(ac[0], 2.2), Math.pow(ac[1], 2.2), Math.pow(ac[2], 2.2));
+        const cyc = f.t / 7;
+        const ph = cyc - Math.floor(cyc);
+        const lock = this._ease((ph - 0.55) / 0.1) * (1 - this._ease((ph - 0.82) / 0.1));
+        rings.forEach((r) => {
+          const t = f.t;
+          if (r.i === 0) e.set(t * 0.31, t * 0.47, 0);
+          else if (r.i === 1) e.set(t * 0.53, 0, t * 0.29);
+          else e.set(0, t * 0.61, t * 0.43);
+          freeQ.setFromEuler(e);
+          r.mesh.quaternion.slerpQuaternions(freeQ, lockQ, lock);
+          r.mat.uniforms.uGlow.value = 0.32 * lock;
+        });
+        const pulse = 1 + 0.4 * Math.sin(f.t * 2.4) + lock * 0.8;
+        m4.compose(pos.set(0, 0, 0), qq.identity(), sc.set(pulse, pulse, pulse));
+        core.setMatrixAt(0, m4);
+        core.instanceMatrix.needsUpdate = true;
+        for (let j = 0; j < N; j++) {
+          const d = data[j];
+          const u = (d.ph + f.t * d.sp) % 1;
+          const k = posAt(d, u, f.t, pos);
+          posAt(d, Math.min(0.999, u + 0.004), f.t, nxt);
+          dir.subVectors(nxt, pos);
+          const len = dir.length();
+          if (len > 1e-5) qq.setFromUnitVectors(xAxis, dir.normalize()); else qq.identity();
+          const fade = this._ease(u / 0.08) * this._ease((1 - u) / 0.08) * k;
+          const held = d.fate === 'hold' && u > 0.5 && u < 0.74;
+          const sl = held ? 0.14 : 0.18 + Math.min(0.5, len * 18);
+          sc.set(sl * fade, 0.011 * fade, 0.011 * fade);
+          m4.compose(pos, qq, sc);
+          streaks.setMatrixAt(j, m4);
+          col.copy(d.acc || held ? accC : white).multiplyScalar((held ? 1.6 : d.acc ? 0.9 : 0.45) * fade);
+          streaks.setColorAt(j, col);
+        }
+        streaks.instanceMatrix.needsUpdate = true;
+        streaks.instanceColor.needsUpdate = true;
+      },
+      dispose: () => { b.composer.dispose && b.composer.dispose(); bin.forEach((x) => x.dispose && x.dispose()); }
+    };
+  }
+}
+
+const tm = new Component();
+tm.renderVals();
+tm.componentDidMount();
+</script>
+</body>
+</html>
