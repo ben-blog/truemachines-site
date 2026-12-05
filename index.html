@@ -22,6 +22,7 @@
 <meta name="twitter:description" content="True Machines is a studio for machine intelligence. We publish Turing Post Korea, a weekly AI newsletter, and long-range foresight, build platforms for companies that run on AI agents, make original media with generative tools, and work alongside companies putting AI to use.">
 <meta name="twitter:image" content="https://truemachines.ai/assets/og.png">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "@id": "https://truemachines.ai/#org", "name": "True Machines", "url": "https://truemachines.ai/", "logo": "https://truemachines.ai/assets/logo.png", "image": "https://truemachines.ai/assets/og.png", "description": "True Machines is a studio for machine intelligence, working from Seoul, Montreal and San Francisco: a weekly AI newsletter in Korean and long-range foresight on where AI is going, agentic operations platforms for enterprises, original media made with generative AI, and work alongside companies putting AI to use.", "location": [{"@type": "Place", "name": "Seoul, South Korea"}, {"@type": "Place", "name": "Montreal, Canada"}, {"@type": "Place", "name": "San Francisco, United States"}], "knowsAbout": ["AI agents", "Agentic operations", "Enterprise ontology", "AI governance", "AI foresight", "AI newsletter", "Generative media", "AI consulting"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "True Machines", "url": "https://truemachines.ai/", "publisher": {"@id": "https://truemachines.ai/#org"}}]</script>
+<link rel="stylesheet" href="assets/type.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap">
 <style>
 body{margin:0;background:#0A0B0D}
@@ -32,12 +33,22 @@ a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ea
 a:focus-visible,button:focus-visible{outline:3px solid #FF6A2B;outline-offset:4px;border-radius:2px}
 .tm-skip{position:absolute;left:16px;top:-80px;z-index:20;padding:12px 18px;background:#ECEBE6;color:#0A0B0D;font:500 15px Inter,system-ui,sans-serif;text-decoration:none}
 .tm-skip:focus{top:16px;color:#0A0B0D}
-.tm-ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;color:#ECEBE6;font:500 16px Inter,system-ui,sans-serif;text-decoration:none;border-bottom:1px solid rgba(236,235,230,0.35)}
+.tm-ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;color:#ECEBE6;font:500 16px/1.4 Inter,system-ui,sans-serif;text-decoration:none;border-bottom:1px solid rgba(236,235,230,0.35)}
 .tm-ghost:hover{color:#FF6A2B;border-color:#FF6A2B}
 .tm-card{display:flex;flex-direction:column;gap:14px;padding:28px;min-height:200px;box-sizing:border-box;border:1px solid rgba(236,235,230,0.14);text-decoration:none;color:#ECEBE6}
 .tm-card:hover{border-color:#FF6A2B}
-@media (max-width: 640px){.tm-body{font-size:16px !important}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}a,button{transition:none}}
+
+.tm-verb{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:#ECEBE6;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:rgba(236,235,230,.5);text-underline-offset:4px}
+.tm-verb:hover,.tm-verb.on{color:#FF6A2B;text-decoration-color:#FF6A2B}
+.tm-steps button{appearance:none;border:0;padding:12px 0;background:none;cursor:pointer;flex:1;display:flex;align-items:center}
+.tm-steps button span{display:block;width:100%;height:2px;transition:background .6s ease}
+.tm-lately{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px}
+.tm-lately .tm-card:first-child{padding:36px;gap:18px}
+@media (max-width:1000px){.tm-lately{grid-template-columns:1fr 1fr}.tm-lately .tm-card:first-child{grid-column:1 / -1}}
+@media (max-width:560px){.tm-lately{grid-template-columns:1fr}}
+@view-transition{navigation:auto}
+header a[aria-label="True Machines, home"]{view-transition-name:tm-logo}
 </style>
 <script src="assets/three.min.js"></script>
 </head>
@@ -47,11 +58,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #FF6A2B;outline-offset:4p
 <a class="tm-skip" href="#main">Skip to content</a>
 <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 5">
 <nav aria-label="Primary" style="max-width: 1200px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="./" aria-label="True Machines, home" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: #ECEBE6; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 19px; font-weight: 500; letter-spacing: -0.01em">
+<a class="t-logo" href="./" aria-label="True Machines, home" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: #ECEBE6">
 <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><line x1="0" y1="11" x2="22" y2="11" stroke="#FF6A2B" stroke-width="1.5"></line></svg>
 <span>true machines</span>
 </a>
-<div style="display: flex; align-items: center; gap: 28px; font-size: 15px">
+<div class="t-small" style="display: flex; align-items: center; gap: 28px">
 <a href="projects.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none;">Work</a>
 <a href="about.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none;">About</a>
 </div>
@@ -62,10 +73,10 @@ a:focus-visible,button:focus-visible{outline:3px solid #FF6A2B;outline-offset:4p
 <section style="position: relative; min-height: max(640px, 100svh); display: flex; flex-direction: column; justify-content: flex-end">
 <canvas data-tm="hero" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
 <div style="position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 40px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #9A9B95">A studio for machine intelligence</p>
-<h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(38px, 5vw, 72px); line-height: 0.92; letter-spacing: -0.045em; max-width: 9.5em; text-wrap: balance">Make the machine true.</h1>
+<p class="t-label" style="margin: 0; color: #9A9B95">A studio for machine intelligence</p>
+<h1 class="t-display" style="margin: 0; max-width: 9.5em; text-wrap: balance">Make the machine true.</h1>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
-<p class="tm-body" style="margin: 0; max-width: 540px; font-size: 15px; line-height: 1.65; color: #C9CAC4; text-wrap: pretty">We read where intelligence is going, make things with it, and build the systems that keep it right. Some of it we publish. Some of it we ship. Some of it stays inside the companies we work with.</p>
+<p class="t-subhead" style="margin: 0; max-width: 540px; color: #C9CAC4; text-wrap: pretty">We <button type="button" class="tm-verb" data-verb="read">read</button> where intelligence is going, <button type="button" class="tm-verb" data-verb="make">make</button> things with it, and <button type="button" class="tm-verb" data-verb="build">build</button> the systems that keep it right. Some of it we publish. Some of it we ship. Some of it stays inside the companies we work with.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
 <a class="tm-ghost" href="#now">See the work</a>
 </div>
@@ -73,32 +84,32 @@ a:focus-visible,button:focus-visible{outline:3px solid #FF6A2B;outline-offset:4p
 </div>
 </section>
 
-<section id="movements" data-tm="section" style="position: relative; height: 2800px">
+<section id="movements" data-tm="section" style="position: relative; height: 2000px">
 <div data-tm="sticky" style="position: sticky; top: 0; height: min(100svh, 920px); min-height: 600px; overflow: hidden">
 <canvas data-tm="morph" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
 <div style="position: relative; z-index: 2; height: 100%; max-width: 1200px; margin: 0 auto; padding: 96px 40px 80px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
-<div style="display: flex; justify-content: space-between; gap: 24px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #9A9B95">
+<div class="t-label" style="display: flex; justify-content: space-between; gap: 24px; color: #9A9B95">
 <p style="margin: 0">Three movements</p>
 <p data-bind="counter" style="margin: 0">01 / 03</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 40px; max-width: 460px">
 <div style="display: flex; flex-direction: column; gap: 10px; transition: opacity 0.6s ease; opacity: 1" data-bind="op0">
-<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">01</span><h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.025em">Clarity</h3></div>
-<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">Before anything is made, the question gets smaller and sharper, until it is one we can actually answer.</p>
+<div style="display: flex; align-items: baseline; gap: 16px"><span class="t-label" style="color: #FF6A2B">01</span><h3 class="t-heading" style="margin: 0">Clarity</h3></div>
+<p class="t-body" style="margin: 0; color: #C9CAC4">Before anything is made, the question gets smaller and sharper, until it is one we can actually answer.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; transition: opacity 0.6s ease; opacity: 0.42" data-bind="op1">
-<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">02</span><h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.025em">Form</h3></div>
-<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">Ideas take on mass. A sketch becomes something with edges, weight and a use: a reading, a system, a world.</p>
+<div style="display: flex; align-items: baseline; gap: 16px"><span class="t-label" style="color: #FF6A2B">02</span><h3 class="t-heading" style="margin: 0">Form</h3></div>
+<p class="t-body" style="margin: 0; color: #C9CAC4">Ideas take on mass. A sketch becomes something with edges, weight and a use: a reading, a system, a world.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px; transition: opacity 0.6s ease; opacity: 0.42" data-bind="op2">
-<div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">03</span><h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.025em">Continuity</h3></div>
-<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">What we make keeps moving: learning, correcting, running. A launch is the middle, not the end.</p>
+<div style="display: flex; align-items: baseline; gap: 16px"><span class="t-label" style="color: #FF6A2B">03</span><h3 class="t-heading" style="margin: 0">Continuity</h3></div>
+<p class="t-body" style="margin: 0; color: #C9CAC4">What we make keeps moving: learning, correcting, running. A launch is the middle, not the end.</p>
 </div>
 </div>
-<div aria-hidden="true" style="display: flex; gap: 8px; width: 240px">
-<div style="flex: 1; height: 2px; transition: background 0.6s ease; background: #FF6A2B" data-bind="seg0"></div>
-<div style="flex: 1; height: 2px; transition: background 0.6s ease; background: rgba(236,235,230,0.18)" data-bind="seg1"></div>
-<div style="flex: 1; height: 2px; transition: background 0.6s ease; background: rgba(236,235,230,0.18)" data-bind="seg2"></div>
+<div class="tm-steps" style="display: flex; gap: 8px; width: 240px">
+<button type="button" data-step="0" aria-label="Clarity"><span style="background: #FF6A2B" data-bind="seg0"></span></button>
+<button type="button" data-step="1" aria-label="Form"><span style="background: rgba(236,235,230,0.18)" data-bind="seg1"></span></button>
+<button type="button" data-step="2" aria-label="Continuity"><span style="background: rgba(236,235,230,0.18)" data-bind="seg2"></span></button>
 </div>
 </div>
 </div>
@@ -107,33 +118,33 @@ a:focus-visible,button:focus-visible{outline:3px solid #FF6A2B;outline-offset:4p
 <section id="now" style="border-top: 1px solid rgba(236,235,230,0.12)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 88px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px">
-<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.035em">Lately</h2>
+<h2 class="t-section" style="margin: 0">Lately</h2>
 <a class="tm-ghost" href="projects.html">All work</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div class="tm-lately">
 <a class="tm-card" href="https://turingpost.co.kr/" target="_blank" rel="noopener">
-<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6A2B">Signals · 01</span>
-<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.03em">Turing Post Korea</h3>
-<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">The AI field, read every week in Korean.</p>
-<span style="margin-top: auto; font-size: 15px; color: #ECEBE6">Read the newsletter ↗</span>
+<span class="t-label" style="color: #FF6A2B">Signals · 01</span>
+<h3 class="t-heading" style="margin: 0">Turing Post Korea</h3>
+<p class="t-body" style="margin: 0; color: #C9CAC4">Every week, the AI field read in Korean: the models, the agents, the companies, and what it all means here.</p>
+<span class="t-small" style="margin-top: auto; color: #ECEBE6">Read the newsletter ↗</span>
 </a>
 <a class="tm-card" href="future-insight-01.html">
-<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6A2B">Signals · 02</span>
-<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.03em">Future Insight 01</h3>
-<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">The home of 2035, read from the signals already here.</p>
-<span style="margin-top: auto; font-size: 15px; color: #ECEBE6">Open the scan →</span>
+<span class="t-label" style="color: #FF6A2B">Signals · 02</span>
+<h3 class="t-subhead" style="margin: 0">Future Insight 01</h3>
+<p class="t-body" style="margin: 0; color: #C9CAC4">The home of 2035, read from the signals already here.</p>
+<span class="t-small" style="margin-top: auto; color: #ECEBE6">Open the scan →</span>
 </a>
 <a class="tm-card" href="projects.html#refinery">
-<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6A2B">Instruments · 01</span>
-<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.03em">Re:finery</h3>
-<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">The whole company, refined into agents, from strategy to running systems.</p>
-<span style="margin-top: auto; font-size: 15px; color: #ECEBE6">Read more →</span>
+<span class="t-label" style="color: #FF6A2B">Instruments · 01</span>
+<h3 class="t-subhead" style="margin: 0">Re:finery</h3>
+<p class="t-body" style="margin: 0; color: #C9CAC4">The whole company, refined into agents, from strategy to running systems.</p>
+<span class="t-small" style="margin-top: auto; color: #ECEBE6">Read more →</span>
 </a>
 <a class="tm-card" href="https://www.kinxdred.com/" target="_blank" rel="noopener">
-<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #FF6A2B">Worlds · 01</span>
-<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.03em">KIN × DRED</h3>
-<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">Two characters, one world, and every picture still them.</p>
-<span style="margin-top: auto; font-size: 15px; color: #ECEBE6">Enter the world ↗</span>
+<span class="t-label" style="color: #FF6A2B">Worlds · 01</span>
+<h3 class="t-subhead" style="margin: 0">KIN × DRED</h3>
+<p class="t-body" style="margin: 0; color: #C9CAC4">Two characters, one world, and every picture still them.</p>
+<span class="t-small" style="margin-top: auto; color: #ECEBE6">Enter the world ↗</span>
 </a>
 </div>
 </div>
@@ -141,22 +152,22 @@ a:focus-visible,button:focus-visible{outline:3px solid #FF6A2B;outline-offset:4p
 <section style="position: relative; min-height: 820px; display: flex; align-items: center">
 <canvas data-tm="field" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
 <div style="position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; padding: 88px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 36px">
-<h2 style="margin: 0; max-width: 1100px; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(30px, 3.5vw, 50px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance"><span style="display: block; color: #8E8F89">Intelligence is easy to demo.</span><span style="display: block">It is hard to keep true.</span></h2>
-<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #9A9B95">We work on the second part.</p>
+<h2 class="t-title" style="margin: 0; max-width: 1100px; text-wrap: balance"><span style="display: block; color: #8E8F89">Intelligence is easy to demo.</span><span style="display: block">It is hard to keep true.</span></h2>
+<p class="t-label" style="margin: 0; color: #9A9B95">We work on the second part.</p>
 </div>
 </section>
 </main>
 
 <footer style="border-top: 1px solid rgba(236,235,230,0.12)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 36px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
-<a href="./" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: #ECEBE6; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 17px; font-weight: 500">
+<a class="t-logo" href="./" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: #ECEBE6">
 <svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><line x1="0" y1="11" x2="22" y2="11" stroke="#FF6A2B" stroke-width="1.5"></line></svg>
 <span>true machines</span>
 </a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 14px">
+<div class="t-small" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
 <a href="projects.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Work</a>
 <a href="about.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">About</a>
-<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #9A9B95">© 2026 True Machines · Seoul · Montreal · San Francisco</span>
+<span class="t-label" style="color: #9A9B95">© 2026 True Machines · Seoul · Montreal · San Francisco</span>
 </div>
 </div>
 </footer>
@@ -358,7 +369,8 @@ float snoise(vec3 v){
       uTime: { value: 0 },
       uMouse: { value: new T.Vector3(0, 0, 1) },
       uPull: { value: 0.12 },
-      uAccent: { value: new T.Vector3(1, 0.42, 0.17) }
+      uAccent: { value: new T.Vector3(1, 0.42, 0.17) },
+      uRead: { value: 0 }, uMake: { value: 0 }, uBuild: { value: 0 }
     };
     const geo = new T.IcosahedronGeometry(1, 72);
     const mat = new T.ShaderMaterial({
@@ -367,6 +379,8 @@ float snoise(vec3 v){
 uniform float uTime;
 uniform vec3 uMouse;
 uniform float uPull;
+uniform float uRead;
+uniform float uBuild;
 varying vec3 vN;
 varying vec3 vPos;
 varying float vD;
@@ -379,7 +393,11 @@ float disp(vec3 n){
   d += pow(m, 5.0) * uPull;
   return d;
 }
-vec3 shape(vec3 n){ return n * (1.0 + disp(n)); }
+vec3 shape(vec3 n){
+  float d = disp(n) * (1.0 - 0.55 * uRead) * (1.0 - 0.8 * uBuild);
+  vec3 cube = n / max(max(abs(n.x), abs(n.y)), abs(n.z)) * 0.82;
+  return mix(n * (1.0 + d), cube * (1.0 + d * 0.5), uBuild);
+}
 void main(){
   vec3 n = normalize(position);
   vec3 tt = normalize(cross(n, abs(n.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
@@ -399,6 +417,7 @@ void main(){
 `,
       fragmentShader: `
 uniform vec3 uAccent;
+uniform float uMake;
 varying vec3 vN;
 varying vec3 vPos;
 varying float vD;
@@ -425,6 +444,9 @@ void main(){
   vec3 film = 0.5 + 0.5 * cos(6.28318 * (vec3(0.0, 0.33, 0.67) + f * 1.3 + vD * 1.8));
   c = mix(c, c * film * 1.5, 0.22);
   c += f * 0.18 * vec3(0.85, 0.9, 1.0);
+  vec3 kin = pow(vec3(0.95, 0.89, 0.23), vec3(2.2)), dred = pow(vec3(0.42, 0.36, 0.84), vec3(2.2));
+  vec3 mk = mix(kin, dred, smoothstep(-0.25, 0.25, n.x + vD * 0.6)) * (0.35 + 1.6 * f + 0.5 * max(dot(n, vec3(0.0, 0.7, 0.7)), 0.0));
+  c = mix(c, mk, uMake * 0.85);
   c = c / (1.0 + c);
   c = pow(c, vec3(1.0 / 2.2));
   gl_FragColor = vec4(c, 1.0);
@@ -450,17 +472,21 @@ void main(){
     const pg = new T.BufferGeometry();
     pg.setAttribute('position', new T.BufferAttribute(pos, 3));
     pg.setAttribute('aSeed', new T.BufferAttribute(seed, 1));
-    const pu = { uTime: { value: 0 }, uPR: { value: renderer.getPixelRatio() }, uAccent: uniforms.uAccent };
+    const pu = { uTime: { value: 0 }, uPR: { value: renderer.getPixelRatio() }, uAccent: uniforms.uAccent, uRead: uniforms.uRead };
     const pm = new T.ShaderMaterial({
       uniforms: pu, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
       vertexShader: `
 attribute float aSeed;
 uniform float uTime;
 uniform float uPR;
+uniform float uRead;
 varying float vA;
 varying float vAcc;
 void main(){
   vec3 p = position;
+  float lane = (floor(p.y * 1.4) + 0.5) / 1.4;
+  p.y = mix(p.y, lane, uRead);
+  p.z = mix(p.z, p.z * 0.25, uRead);
   float a = uTime * 0.06 * (0.4 + aSeed);
   float c = cos(a), s = sin(a);
   p.xz = mat2(c, -s, s, c) * p.xz;
@@ -468,7 +494,7 @@ void main(){
   vec4 mv = modelViewMatrix * vec4(p, 1.0);
   gl_PointSize = (1.0 + aSeed * 2.0) * uPR * (6.5 / -mv.z);
   gl_Position = projectionMatrix * mv;
-  vA = 0.18 + 0.45 * aSeed;
+  vA = (0.18 + 0.45 * aSeed) * (1.0 + 1.4 * uRead);
   vAcc = step(0.94, fract(aSeed * 91.7));
 }
 `,
@@ -495,7 +521,8 @@ void main(){
         camera.updateProjectionMatrix();
         const wide = camera.aspect > 1.15;
         st.x = wide ? Math.min(1.75, camera.aspect * 0.95) : 0;
-        st.y = wide ? 0.15 : 0.75;
+        st.y = wide ? 0.15 : 1.0;
+        const k = wide ? 1 : 0.68; mesh.scale.set(0.74 * k, 0.95 * k, 0.74 * k); dust.scale.setScalar(k);
         pu.uPR.value = renderer.getPixelRatio();
       },
       update: (f) => {
@@ -517,6 +544,10 @@ void main(){
         dir.applyQuaternion(q);
         uniforms.uMouse.value.copy(dir);
         uniforms.uPull.value = 0.1 + 0.3 * st.hover;
+        const vk = this._k(f.dt, 4), vb = tm.verb || '';
+        uniforms.uRead.value += ((vb === 'read' ? 1 : 0) - uniforms.uRead.value) * vk;
+        uniforms.uMake.value += ((vb === 'make' ? 1 : 0) - uniforms.uMake.value) * vk;
+        uniforms.uBuild.value += ((vb === 'build' ? 1 : 0) - uniforms.uBuild.value) * vk;
       },
       dispose: () => { geo.dispose(); mat.dispose(); pg.dispose(); pm.dispose(); }
     };
@@ -765,6 +796,27 @@ window.__tmApply = () => {
 };
 tm.renderVals();
 tm.componentDidMount();
+(function () {
+  var verbs = document.querySelectorAll('.tm-verb');
+  function set(v) { tm._tm.verb = v; verbs.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-verb') === v); }); }
+  verbs.forEach(function (b) {
+    var v = b.getAttribute('data-verb');
+    b.addEventListener('mouseenter', function () { set(v); });
+    b.addEventListener('focus', function () { set(v); });
+    b.addEventListener('mouseleave', function () { set(''); });
+    b.addEventListener('blur', function () { set(''); });
+    b.addEventListener('click', function () { set(tm._tm.verb === v ? '' : v); });
+  });
+  var sec = document.getElementById('movements'), sticky = sec.querySelector('[data-tm="sticky"]');
+  document.querySelectorAll('.tm-steps [data-step]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = +b.getAttribute('data-step');
+      var span = sec.offsetHeight - sticky.offsetHeight;
+      var pr = Math.min(1, Math.max(0, (k + 0.6 - 0.35) / 3.2));
+      window.scrollTo({ top: sec.offsetTop + pr * span, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  });
+})();
 </script>
 </body>
 </html>
