@@ -36,6 +36,7 @@ a{color:var(--text-1)}a:hover{color:var(--accent)}
 html{scroll-behavior:smooth}
 a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ease}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:2px}
+html.tm-pointer :focus{outline:none}
 .tm-skip{position:absolute;left:16px;top:-80px;z-index:20;padding:12px 18px;background:var(--text-1);color:var(--bg);font:500 15px Inter,system-ui,sans-serif;text-decoration:none}
 .tm-skip:focus{top:16px;color:var(--bg)}
 .tm-ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;color:var(--text-1);font:500 16px/1.4 Inter,system-ui,sans-serif;text-decoration:none;border-bottom:1px solid var(--line-2)}
@@ -135,7 +136,9 @@ header a[aria-label="True Machines, home"]{view-transition-name:tm-logo}
 @media (prefers-reduced-motion: reduce){.tm-map .ln.flow{animation:none}.tm-sheet{transition:none}}
 .tm-node .tm-one{display:block;max-width:210px;color:var(--text-3)}
 .tm-node:focus-visible{outline:none}
+#tm-sheet-title:focus{outline:none}
 .tm-node:focus-visible .t-subhead{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+html.tm-pointer .tm-node:focus .t-subhead{text-decoration:none}
 .tm-map.gl{height:clamp(560px,48vw,660px)}
 .tm-map.gl .tm-node .t-subhead{white-space:nowrap}
 .tm-map.gl .tm-node.above{transform:translate(-50%,-100%);flex-direction:column-reverse}
@@ -170,6 +173,7 @@ body.tm-locked{overflow:hidden}
 </style>
 <script src="assets/three.min.js"></script>
 <script>document.documentElement.className = "js";</script>
+<script>(function(d){var r=d.documentElement;r.classList.add('tm-pointer');d.addEventListener('keydown',function(e){if(e.key==='Tab'||e.key.indexOf('Arrow')===0)r.classList.remove('tm-pointer')},true);d.addEventListener('pointerdown',function(){r.classList.add('tm-pointer')},true)})(document)</script>
 </head>
 <body>
 <div style="background: var(--bg); color: var(--text-1); font-family: Inter, system-ui, -apple-system, sans-serif; overflow-x: clip; position: relative">
@@ -992,7 +996,7 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
     stopVis();
     current = id;
     var clone = a.cloneNode(true);
-    var h = clone.querySelector('h2'); if (h) h.id = 'tm-sheet-title';
+    var h = clone.querySelector('h2'); if (h) { h.id = 'tm-sheet-title'; h.setAttribute('tabindex', '-1'); }
     var tpl = clone.querySelector('template'); if (tpl) tpl.remove();
     clone.querySelector('.t-label').remove();
     body.innerHTML = ''; Array.prototype.slice.call(clone.childNodes).forEach(function (n) { body.appendChild(n); });
@@ -1014,7 +1018,7 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
     body.querySelectorAll('[data-open]').forEach(function (el) { el.addEventListener('click', function (e) { e.preventDefault(); open(el.getAttribute('data-open')); }); });
     if (!sheet.classList.contains('open')) { lastFocus = document.activeElement; sheet.classList.add('open'); document.body.classList.add('tm-locked'); if (window.TMMap) window.TMMap.pause(true); }
     sheet.querySelector('.tm-sheet-text').scrollTop = 0;
-    sheet.querySelector('[data-close]').focus({ preventScroll: true });
+    var ht = sheet.querySelector('#tm-sheet-title'); (ht || sheet.querySelector('[data-close]')).focus({ preventScroll: true });
     if (push) history.pushState({ tm: id }, '', '#' + id);
     document.title = a.querySelector('h2').textContent + ' · True Machines';
   }

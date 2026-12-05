@@ -1,5 +1,6 @@
 /* Future Insight: Home, 2035. Built from future-insight-01-build/template.html by build.py --site; edit the template, not this file. */
 (function () {
+  (function (r) { r.classList.add('tm-pointer'); document.addEventListener('keydown', function (e) { if (e.key === 'Tab' || e.key.indexOf('Arrow') === 0) r.classList.remove('tm-pointer'); }, true); document.addEventListener('pointerdown', function () { r.classList.add('tm-pointer'); }, true); })(document.documentElement);
   var D = window.FI_DATA;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
