@@ -74,7 +74,8 @@ header a[aria-label="True Machines, home"]{view-transition-name:tm-logo}
  .tm-map{height:auto;border:0}
  .tm-map svg,.tm-rel,.tm-region-line,.tm-cap{display:none}
  .tm-region{position:static;display:block;padding:28px 0 4px;border-top:1px solid rgba(236,235,230,.12)}
- .tm-node{position:static;transform:none;flex-direction:row;align-items:baseline;gap:14px;padding:10px 0;text-align:left}
+ .tm-node{position:static;transform:none;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:14px;row-gap:4px;padding:10px 0;text-align:left}
+ .tm-node .tm-one{flex-basis:100%;max-width:none;padding-left:22px}
  .tm-node i{width:8px;height:8px;flex:none;align-self:center}
  .tm-intros{display:none}
  .tm-mobintro{display:block !important;margin:0 0 6px;color:#9A9B95}
@@ -124,6 +125,20 @@ header a[aria-label="True Machines, home"]{view-transition-name:tm-logo}
 .tm-map.gl .tm-node.on .tm-one{display:block}
 .tm-hint{display:none;margin:0;padding:16px 0 0;color:#6E6F6A}
 .tm-map.gl + .tm-hint{display:block}
+.tm-hint .m{display:none}
+@media (max-width:760px){
+ .tm-map.gl{height:1060px}
+ .tm-map.gl .tm-node.on .tm-one{display:none}
+ .tm-map.gl .tm-node.side-r .t-subhead,.tm-map.gl .tm-node.side-l .t-subhead{white-space:normal;max-width:170px}
+ .tm-map.gl .tm-node.side-r{transform:translate(0,-50%);align-items:flex-start;text-align:left;padding:4px 0}
+ .tm-map.gl .tm-node.side-l{transform:translate(-100%,-50%);align-items:flex-end;text-align:right;padding:4px 0}
+ .tm-map.gl .tm-node{position:absolute;flex-direction:column;flex-wrap:nowrap;align-items:center;text-align:center;row-gap:6px;padding:6px 12px;transform:translate(-50%,0)}
+ .tm-map.gl .tm-node .tm-one{padding-left:0;max-width:200px}
+ .tm-map.gl .tm-region{position:absolute;display:block;padding:0;border:0;transform:translate(-50%,-100%)}
+ .tm-map.gl .tm-mobintro{display:none !important}
+ .tm-map.gl ~ .tm-intros{display:grid;grid-template-columns:1fr;gap:24px}
+ .tm-hint .d{display:none}.tm-hint .m{display:inline}
+}
 .tm-map-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tm-map.gl svg,.tm-map.gl .tm-rel,.tm-map.gl .tm-region-line{display:none}
 .tm-map.gl .tm-node{transform:translate(-50%,0);padding:6px 12px;gap:6px;transition:opacity .3s ease}
@@ -187,7 +202,7 @@ body.tm-locked{overflow:hidden}
 <p class="tm-mobintro t-body">Original characters and stories made with generative tools. The same test as everything else here: does it stay itself from one frame to the next?</p>
 <a class="tm-node" href="#kinxdred" data-open="kinxdred" data-cap="Two characters, one world, and every picture still them." style="left: 87%; top: 48%"><i aria-hidden="true"></i><span class="t-label">01</span><span class="t-subhead">KIN × DRED</span><span class="tm-one t-small">Two characters, one world, and every picture still them.</span></a>
 </nav>
-<p class="tm-hint t-label">Point at a piece to see how it connects. Click to open it.</p>
+<p class="tm-hint t-label"><span class="d">Point at a piece to see how it connects. Click to open it.</span><span class="m">Tap a piece to open it.</span></p>
 <div class="tm-intros"><div id="signals-intro" style="display: flex; flex-direction: column; gap: 10px"><p class="t-label" style="color: #9A9B95">Read every week, and read far</p><p class="t-body">What we read, published. A weekly newsletter on the AI field as it moves, and long-range editions that gather those signals into a view of the years ahead.</p></div><div id="instruments-intro" style="display: flex; flex-direction: column; gap: 10px"><p class="t-label" style="color: #9A9B95">Systems for work that runs on agents</p><p class="t-body">Platforms for companies that hand real work to AI agents: the operations themselves, the language they share, and the check before anything lands.</p></div><div id="worlds-intro" style="display: flex; flex-direction: column; gap: 10px"><p class="t-label" style="color: #9A9B95">Made with machines</p><p class="t-body">Original characters and stories made with generative tools. The same test as everything else here: does it stay itself from one frame to the next?</p></div></div>
 </div></section>
 <section aria-label="All work in detail"><div class="tm-wrap">
@@ -1007,7 +1022,6 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
 (function () {
   var map = document.querySelector('.tm-map');
   if (!map || !window.THREE) return;
-  if (window.matchMedia('(max-width: 760px)').matches) return;
   var T = window.THREE;
   var canvas = document.createElement('canvas');
   canvas.className = 'tm-map-gl'; canvas.setAttribute('aria-hidden', 'true');
@@ -1023,14 +1037,13 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
   var world = new T.Group(); scene.add(world);
   var INK = new T.Color(0xECEBE6), ORANGE = new T.Color(0xFF6A2B), KIN = new T.Color(0xF2E33A), DRED = new T.Color(0x6B5BD6);
 
-  var S = {
-    'turingpost-korea': new T.Vector3(-8.0, 1.9, 0),
-    'future-insight': new T.Vector3(-4.2, -1.7, 0.4),
-    'refinery': new T.Vector3(-0.2, 2.4, -0.4),
-    'tessera': new T.Vector3(0.6, -1.9, 0.6),
-    'assay': new T.Vector3(4.4, 0.2, 0.3),
-    'kinxdred': new T.Vector3(8.2, 1.6, 0)
+  /* two layouts: a wide field for desktop, a tall zig-zag for phones */
+  var LAYOUT = {
+    wide: { 'turingpost-korea': [-8.0, 1.9, 0], 'future-insight': [-4.2, -1.7, 0.4], 'refinery': [-0.2, 2.4, -0.4], 'tessera': [0.6, -1.9, 0.6], 'assay': [4.4, 0.2, 0.3], 'kinxdred': [8.2, 1.6, 0], from: [-11.5, 3.2, -1.5] },
+    tall: { 'turingpost-korea': [-1.6, 7.7, 0], 'future-insight': [1.6, 4.6, 0.3], 'refinery': [-1.6, 1.5, 0], 'tessera': [1.6, -1.6, 0.3], 'assay': [-1.6, -4.7, 0], 'kinxdred': [1.6, -7.8, 0], from: [-3.2, 11.0, -1] }
   };
+  var S = {}, tall = false;
+  Object.keys(LAYOUT.wide).forEach(function (k) { S[k] = new T.Vector3().fromArray(LAYOUT.wide[k]); });
   var stations = {};
   function wire(geo, op) { return new T.LineSegments(new T.EdgesGeometry(geo), new T.LineBasicMaterial({ color: 0xECEBE6, transparent: true, opacity: op })); }
   function station(id) { var g = new T.Group(); g.position.copy(S[id]); world.add(g); stations[id] = { g: g, mats: [], hot: 0 }; return g; }
@@ -1084,7 +1097,7 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
 
   /* streams: particles flow along each relation, so direction is visible as motion */
   var REL = [
-    { a: null, b: 'turingpost-korea', from: new T.Vector3(-11.5, 3.2, -1.5), n: 260 },
+    { a: null, b: 'turingpost-korea', n: 260 },
     { a: 'turingpost-korea', b: 'future-insight', label: 'gathered', lt: 0.92, n: 200 },
     { a: 'future-insight', b: 'refinery', label: 'shapes what we build', lt: 0.4, n: 220 },
     { a: 'refinery', b: 'tessera', label: 'speaks in', lt: 0.82, n: 160 },
@@ -1092,14 +1105,23 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
     { a: 'tessera', b: 'assay', label: 'grammar for', n: 140 },
     { a: 'assay', b: 'kinxdred', label: 'made with what holds', n: 220 }
   ];
-  var curves = [], total = 0;
-  REL.forEach(function (r, ri) {
-    var p0 = r.from || S[r.a], p1 = S[r.b];
-    var mid = p0.clone().lerp(p1, 0.5); mid.y += 0.9 * (ri % 2 ? -1 : 1); mid.z += 0.8;
-    r.curve = new T.CatmullRomCurve3([p0.clone(), mid, p1.clone()]);
-    r.pts = r.curve.getSpacedPoints(160);
-    r.start = total; total += r.n;
-  });
+  var total = 0;
+  function build() {
+    REL.forEach(function (r, ri) {
+      var p0 = r.a ? S[r.a] : S.from, p1 = S[r.b];
+      var d = p1.clone().sub(p0), perp = new T.Vector3(-d.y, d.x, 0).normalize();
+      var mid = p0.clone().lerp(p1, 0.5).addScaledVector(perp, 0.9 * (ri % 2 ? -1 : 1)); mid.z += 0.8;
+      r.curve = new T.CatmullRomCurve3([p0.clone(), mid, p1.clone()]);
+      r.pts = r.curve.getSpacedPoints(160);
+    });
+  }
+  function layout(isTall) {
+    tall = isTall; var L = LAYOUT[tall ? 'tall' : 'wide'];
+    Object.keys(L).forEach(function (k) { S[k].fromArray(L[k]); if (stations[k]) stations[k].g.position.copy(S[k]); });
+    build();
+  }
+  build();
+  REL.forEach(function (r) { r.start = total; total += r.n; });
   var pos = new Float32Array(total * 3), col = new Float32Array(total * 3), P = [];
   REL.forEach(function (r, ri) { for (var k = 0; k < r.n; k++) P.push({ r: ri, u: Math.random(), sp: 0.05 + Math.random() * 0.06, j: [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5] }); });
   var pg2 = new T.BufferGeometry();
@@ -1127,18 +1149,31 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
     touch(); var r = map.getBoundingClientRect(); px = (e.clientX - r.left) / r.width * 2 - 1; py = -((e.clientY - r.top) / r.height * 2 - 1); inside = true;
     mouse.set(px, py); ray.setFromCamera(mouse, camera);
     var best = null, bd = 1e9;
-    Object.keys(S).forEach(function (id) { var wp = stations[id].g.getWorldPosition(new T.Vector3()); var d = ray.ray.distanceToPoint(wp); if (d < 1.3 && d < bd) { bd = d; best = id; } });
+    Object.keys(stations).forEach(function (id) { var wp = stations[id].g.getWorldPosition(new T.Vector3()); var d = ray.ray.distanceToPoint(wp); if (d < 1.3 && d < bd) { bd = d; best = id; } });
     if (e.target === canvas) { uh = best; canvas.style.cursor = best ? 'pointer' : ''; }
   });
   map.addEventListener('pointerleave', function () { inside = false; uh = null; touch(); });
-  canvas.addEventListener('click', function () { if (uh && nodes[uh]) nodes[uh].click(); });
+  canvas.addEventListener('click', function (e) {
+    var r = map.getBoundingClientRect(); mouse.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height * 2 - 1)); ray.setFromCamera(mouse, camera);
+    var best = null, bd = 1e9; Object.keys(stations).forEach(function (id) { var d = ray.ray.distanceToPoint(stations[id].g.getWorldPosition(new T.Vector3())); if (d < 1.4 && d < bd) { bd = d; best = id; } });
+    if (best && nodes[best]) nodes[best].click();
+  });
+  map.addEventListener('touchstart', touch, { passive: true });
 
   var w = 0, h = 0, t = 0, last = performance.now(), raf = 0, visible = true, v3 = new T.Vector3();
   function resize() {
     var r = map.getBoundingClientRect(); w = r.width; h = r.height;
     renderer.setSize(w, h, false); camera.aspect = w / h;
-    var half = 11.2, dist = half / (Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
-    camera.position.set(0, 2.2, Math.max(dist, 17)); camera.lookAt(0, 0.4, 0); camera.updateProjectionMatrix();
+    var isTall = w < 760; if (isTall !== tall) layout(isTall);
+    var tn = Math.tan(T.MathUtils.degToRad(camera.fov / 2));
+    if (tall) {
+      var dist2 = Math.max(9.2 / tn, 3.3 / (tn * camera.aspect));
+      camera.position.set(0, 0.3, dist2); camera.lookAt(0, 0.3, 0);
+    } else {
+      var dist = 11.2 / (tn * camera.aspect);
+      camera.position.set(0, 2.2, Math.max(dist, 17)); camera.lookAt(0, 0.4, 0);
+    }
+    camera.updateProjectionMatrix();
   }
   function project(p, out) { v3.copy(p).applyMatrix4(world.matrixWorld).project(camera); out.x = (v3.x + 1) / 2 * w; out.y = (1 - v3.y) / 2 * h; return out; }
   function sm(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
@@ -1147,8 +1182,8 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
     raf = requestAnimationFrame(frame);
     if (!visible) { last = now; return; }
     var dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; t += dt * (reduced ? 0.25 : 1);
-    world.rotation.y += ((inside ? px * 0.05 : Math.sin(t * 0.1) * 0.03) - world.rotation.y) * 0.05;
-    world.rotation.x += ((inside ? -py * 0.025 : 0) - world.rotation.x) * 0.05;
+    world.rotation.y += ((inside && !tall ? px * 0.05 : Math.sin(t * 0.1) * 0.03) - world.rotation.y) * 0.05;
+    world.rotation.x += ((inside && !tall ? -py * 0.025 : 0) - world.rotation.x) * 0.05;
     world.updateMatrixWorld();
     /* station motion */
     var turn = (t % 3.2) / 3.2;
@@ -1192,8 +1227,11 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
     renderer.render(scene, camera);
     /* labels follow their stations */
     Object.keys(nodes).forEach(function (id) {
-      var above = id === 'refinery', p = S[id].clone(); p.y += above ? 0.85 : -1.45; project(p, tmp);
-      var a = nodes[id]; a.style.left = tmp.x + 'px'; a.style.top = tmp.y + 'px'; a.classList.toggle('above', above); a.classList.toggle('on', hot === id); a.classList.toggle('off', !!hot && hot !== id);
+      var above = id === 'refinery' && !tall, p = S[id].clone(), left = tall && S[id].x < 0;
+      if (tall) p.x += left ? 1.55 : -1.55; else p.y += above ? 0.85 : -1.45;
+      project(p, tmp);
+      var a = nodes[id]; a.style.left = tmp.x + 'px'; a.style.top = tmp.y + 'px'; a.classList.toggle('above', above);
+      a.classList.toggle('side-r', tall && left); a.classList.toggle('side-l', tall && !left); a.classList.toggle('on', hot === id); a.classList.toggle('off', !!hot && hot !== id);
     });
     rels.forEach(function (r) {
       var on = hot && (r.a === hot || r.b === hot);
@@ -1201,7 +1239,9 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
     });
     var grp = { signals: ['turingpost-korea', 'future-insight'], instruments: ['refinery', 'tessera', 'assay'], worlds: ['kinxdred'] };
     Object.keys(regions).forEach(function (k) {
-      var ids = grp[k]; if (!ids) return; var c = new T.Vector3(); ids.forEach(function (id) { c.add(S[id]); }); c.multiplyScalar(1 / ids.length); c.y = 3.6; project(c, tmp);
+      var ids = grp[k]; if (!ids) return;
+      if (tall) { var f0 = S[ids[0]].clone(); f0.y += 1.55; project(f0, tmp); regions[k].style.left = tmp.x + 'px'; regions[k].style.top = tmp.y + 'px'; return; }
+      var c = new T.Vector3(); ids.forEach(function (id) { c.add(S[id]); }); c.multiplyScalar(1 / ids.length); c.y = 3.6; project(c, tmp);
       regions[k].style.left = tmp.x + 'px'; regions[k].style.top = '24px';
     });
   }
