@@ -1,0 +1,19 @@
+/* True Machines colour system. Fixed: use these names, never raw colour values in pages.
+   Source of truth: the "True Machines" design system (tokens.json). Two themes: dark (the site) and paper (Signals sheets).
+   accent is light violet on dark and deep violet on paper; accent-deep is the deep violet as a surface.
+   kin and dred belong to KIN × DRED only and always appear together. No gradients, no neon. */
+:root{
+  --bg:#0b0a0f; --surface:#16131c; --scrim:rgba(11,10,15,.85);
+  --text-1:#eceaf0; --text-2:#c8c5d0; --text-3:#9c99a8; --text-4:#8a8796;
+  --line-1:rgba(236,234,240,.12); --line-2:rgba(236,234,240,.24);
+  --accent:#c2a0ee; --accent-deep:#452173; --on-accent-deep:#eceaf0;
+  --paper:#edeae3; --kin:#f2e33a; --dred:#6b5bd6;
+  color-scheme:dark;
+}
+.paper,[data-theme="paper"]{
+  --bg:#edeae3; --surface:#e3dfd6; --scrim:rgba(237,234,227,.9);
+  --text-1:#0b0a0f; --text-2:#2f2c36; --text-3:#57545f; --text-4:#6a6773;
+  --line-1:rgba(11,10,15,.12); --line-2:rgba(11,10,15,.28);
+  --accent:#452173;
+  color-scheme:light;
+}

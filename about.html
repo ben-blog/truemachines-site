@@ -7,7 +7,7 @@
 <meta name="description" content="True Machines is a studio for machine intelligence: a weekly AI newsletter and long-range foresight, platforms for companies that run on AI agents, original media made with AI, and work alongside companies putting it to use. Seoul, Montreal and San Francisco.">
 <meta property="og:title" content="About · True Machines">
 <meta property="og:description" content="True Machines is a studio for machine intelligence: a weekly AI newsletter and long-range foresight, platforms for companies that run on AI agents, original media made with AI, and work alongside companies putting it to use. Seoul, Montreal and San Francisco.">
-<meta name="theme-color" content="#0A0B0D">
+<meta name="theme-color" content="#0b0a0f">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://truemachines.ai/about.html">
 <meta property="og:type" content="website">
@@ -22,21 +22,23 @@
 <meta name="twitter:description" content="True Machines is a studio for machine intelligence: a weekly AI newsletter and long-range foresight, platforms for companies that run on AI agents, original media made with AI, and work alongside companies putting it to use. Seoul, Montreal and San Francisco.">
 <meta name="twitter:image" content="https://truemachines.ai/assets/og.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://truemachines.ai/#org", "name": "True Machines", "url": "https://truemachines.ai/", "logo": "https://truemachines.ai/assets/logo.png", "image": "https://truemachines.ai/assets/og.png", "description": "True Machines is a studio for machine intelligence, working from Seoul, Montreal and San Francisco: a weekly AI newsletter in Korean and long-range foresight on where AI is going, agentic operations platforms for enterprises, original media made with generative AI, and work alongside companies putting AI to use.", "location": [{"@type": "Place", "name": "Seoul, South Korea"}, {"@type": "Place", "name": "Montreal, Canada"}, {"@type": "Place", "name": "San Francisco, United States"}], "knowsAbout": ["AI agents", "Agentic operations", "Enterprise ontology", "AI governance", "AI foresight", "AI newsletter", "Generative media", "AI consulting"]}</script>
+<link rel="stylesheet" href="assets/color.css">
+<script>window.tmc=function(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()};</script>
 <link rel="stylesheet" href="assets/type.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&amp;family=Inter:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap">
 <style>
-body{margin:0;background:#0A0B0D}
-a{color:#ECEBE6}a:hover{color:#FF6A2B}
-::selection{background:#FF6A2B;color:#0A0B0D}
+body{margin:0;background:var(--bg)}
+a{color:var(--text-1)}a:hover{color:var(--accent)}
+::selection{background:var(--accent);color:var(--bg)}
 html{scroll-behavior:smooth}
 a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ease}
-a:focus-visible,button:focus-visible{outline:3px solid #FF6A2B;outline-offset:4px;border-radius:2px}
-.tm-skip{position:absolute;left:16px;top:-80px;z-index:20;padding:12px 18px;background:#ECEBE6;color:#0A0B0D;font:500 15px Inter,system-ui,sans-serif;text-decoration:none}
-.tm-skip:focus{top:16px;color:#0A0B0D}
-.tm-ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;color:#ECEBE6;font:500 16px/1.4 Inter,system-ui,sans-serif;text-decoration:none;border-bottom:1px solid rgba(236,235,230,0.35)}
-.tm-ghost:hover{color:#FF6A2B;border-color:#FF6A2B}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:2px}
+.tm-skip{position:absolute;left:16px;top:-80px;z-index:20;padding:12px 18px;background:var(--text-1);color:var(--bg);font:500 15px Inter,system-ui,sans-serif;text-decoration:none}
+.tm-skip:focus{top:16px;color:var(--bg)}
+.tm-ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;color:var(--text-1);font:500 16px/1.4 Inter,system-ui,sans-serif;text-decoration:none;border-bottom:1px solid var(--line-2)}
+.tm-ghost:hover{color:var(--accent);border-color:var(--accent)}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}a,button{transition:none}}
 
 @view-transition{navigation:auto}
@@ -45,18 +47,18 @@ header a[aria-label="True Machines, home"]{view-transition-name:tm-logo}
 <script src="assets/three.min.js"></script>
 </head>
 <body>
-<div style="background: #0A0B0D; color: #ECEBE6; font-family: Inter, system-ui, -apple-system, sans-serif; overflow-x: clip; position: relative">
+<div style="background: var(--bg); color: var(--text-1); font-family: Inter, system-ui, -apple-system, sans-serif; overflow-x: clip; position: relative">
 
 <a class="tm-skip" href="#main">Skip to content</a>
 <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 5">
 <nav aria-label="Primary" style="max-width: 1200px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a class="t-logo" href="./" aria-label="True Machines, home" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: #ECEBE6">
-<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><line x1="0" y1="11" x2="22" y2="11" stroke="#FF6A2B" stroke-width="1.5"></line></svg>
+<a class="t-logo" href="./" aria-label="True Machines, home" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: var(--text-1)">
+<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><line x1="0" y1="11" x2="22" y2="11" style="stroke:var(--accent)" stroke-width="1.5"></line></svg>
 <span>true machines</span>
 </a>
 <div class="t-small" style="display: flex; align-items: center; gap: 28px">
 <a href="projects.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none;">Work</a>
-<a href="about.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #FF6A2B;">About</a>
+<a href="about.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--accent);">About</a>
 </div>
 </nav>
 </header>
@@ -65,19 +67,19 @@ header a[aria-label="True Machines, home"]{view-transition-name:tm-logo}
 <section style="position: relative; min-height: max(620px, 92svh); display: flex; flex-direction: column; justify-content: flex-end">
 <canvas data-tm="blob" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
 <div style="position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 40px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<p class="t-label" style="margin: 0; color: #9A9B95">About</p>
+<p class="t-label" style="margin: 0; color: var(--text-3)">About</p>
 <h1 class="t-title" style="margin: 0; max-width: 9em; text-wrap: balance">Many parts. One thing that holds.</h1>
-<p class="t-subhead" style="margin: 0; max-width: 560px; color: #C9CAC4; text-wrap: pretty">True Machines treats intelligence as a material: something to be read, shaped, and kept in working order. We work on it from several sides, and hold all of it to the same standard.</p>
+<p class="t-subhead" style="margin: 0; max-width: 560px; color: var(--text-2); text-wrap: pretty">True Machines treats intelligence as a material: something to be read, shaped, and kept in working order. We work on it from several sides, and hold all of it to the same standard.</p>
 </div>
 </section>
 
-<section style="position: relative; border-top: 1px solid rgba(236,235,230,0.12); overflow: hidden">
+<section style="position: relative; border-top: 1px solid var(--line-1); overflow: hidden">
 <canvas data-tm="wave" aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: -60px; width: 100%; height: 420px; display: block; opacity: 0.6"></canvas>
 <div style="position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; padding: 100px 40px 280px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 80px">
-<p class="t-label" style="flex: 1 1 240px; margin: 0; color: #9A9B95">What we believe</p>
+<p class="t-label" style="flex: 1 1 240px; margin: 0; color: var(--text-3)">What we believe</p>
 <div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
 <p class="t-heading t-plain" style="margin: 0; text-wrap: pretty">Most of what gets called AI works in the demo and drifts in the world. The distance between those two places is where we spend our time.</p>
-<p class="t-heading t-plain" style="margin: 0; color: #8E8F89; text-wrap: pretty">We would rather be precise than impressive. We only call something finished when it is still right on an ordinary Tuesday, long after the launch.</p>
+<p class="t-heading t-plain" style="margin: 0; color: var(--text-4); text-wrap: pretty">We would rather be precise than impressive. We only call something finished when it is still right on an ordinary Tuesday, long after the launch.</p>
 </div>
 </div>
 </section>
@@ -85,53 +87,53 @@ header a[aria-label="True Machines, home"]{view-transition-name:tm-logo}
 
 <section>
 <div style="max-width: 1200px; margin: 0 auto; padding: 88px 40px 104px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
-<p class="t-label" style="margin: 0; color: #9A9B95">How we work</p>
+<p class="t-label" style="margin: 0; color: var(--text-3)">How we work</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 48px 40px">
-<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 28px; border-top: 1px solid rgba(236,235,230,0.2)">
-<span class="t-label" style="color: #FF6A2B">01</span>
+<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 28px; border-top: 1px solid var(--line-2)">
+<span class="t-label" style="color: var(--accent)">01</span>
 <h3 class="t-heading" style="margin: 0">Precision before scale</h3>
-<p class="t-body" style="margin: 0; color: #C9CAC4">A sharp question beats a large model. The early hours go into making the problem smaller and truer.</p>
+<p class="t-body" style="margin: 0; color: var(--text-2)">A sharp question beats a large model. The early hours go into making the problem smaller and truer.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 28px; border-top: 1px solid rgba(236,235,230,0.2)">
-<span class="t-label" style="color: #FF6A2B">02</span>
+<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 28px; border-top: 1px solid var(--line-2)">
+<span class="t-label" style="color: var(--accent)">02</span>
 <h3 class="t-heading" style="margin: 0">Nothing we wouldn't run</h3>
-<p class="t-body" style="margin: 0; color: #C9CAC4">We only put out what we would be willing to use ourselves, with the same care on the hundredth day as on the first.</p>
+<p class="t-body" style="margin: 0; color: var(--text-2)">We only put out what we would be willing to use ourselves, with the same care on the hundredth day as on the first.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 28px; border-top: 1px solid rgba(236,235,230,0.2)">
-<span class="t-label" style="color: #FF6A2B">03</span>
+<div style="display: flex; flex-direction: column; gap: 16px; padding-top: 28px; border-top: 1px solid var(--line-2)">
+<span class="t-label" style="color: var(--accent)">03</span>
 <h3 class="t-heading" style="margin: 0">Stay after the applause</h3>
-<p class="t-body" style="margin: 0; color: #C9CAC4">Systems drift, people change, the world moves. We stay close enough to notice, and to correct.</p>
+<p class="t-body" style="margin: 0; color: var(--text-2)">Systems drift, people change, the world moves. We stay close enough to notice, and to correct.</p>
 </div>
 </div>
 </div>
 </section>
-<section style="border-top: 1px solid rgba(236,235,230,0.12)">
+<section style="border-top: 1px solid var(--line-1)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 88px 40px 104px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px">
-<p class="t-label" style="flex: 1 1 240px; margin: 0; color: #9A9B95">What we do</p>
+<p class="t-label" style="flex: 1 1 240px; margin: 0; color: var(--text-3)">What we do</p>
 <div style="flex: 3 1 560px; display: flex; flex-direction: column; gap: 18px; max-width: 720px">
-<p class="t-body" style="margin: 0; color: #C9CAC4; text-wrap: pretty">True Machines is a studio for machine intelligence. We work on it from several sides: we read where it is going, we build the systems that put it to work, we make things with it, and we work alongside companies that are bringing it into their business. Some of that last kind stays inside those companies and is not shown here.</p>
-<p class="t-body" style="margin: 0; color: #C9CAC4; text-wrap: pretty">Our signals are published in two rhythms: <a href="https://turingpost.co.kr/" target="_blank" rel="noopener" style="color: #ECEBE6">Turing Post Korea</a>, a weekly AI newsletter in Korean, and <a href="future-insight-01.html" style="color: #ECEBE6">Future Insight 01</a>, a long-range edition on AI and the home. Our instruments are for agentic operations, AI agents that carry out real work inside a company, and the structure that keeps them accountable: <a href="projects.html#refinery" style="color: #ECEBE6">Re:finery</a> for agentic operations, <a href="projects.html#tessera" style="color: #ECEBE6">Tessera</a> for enterprise ontology and <a href="projects.html#assay" style="color: #ECEBE6">Assay</a>, which checks every agent action before it runs. Our worlds are original media made with generative tools: <a href="https://www.kinxdred.com/" target="_blank" rel="noopener" style="color: #ECEBE6">KIN × DRED</a>, an original character world.</p>
-<p class="t-body" style="margin: 0; color: #C9CAC4; text-wrap: pretty">We work from Seoul, Montreal and San Francisco.</p>
-<div class="tm-clocks" style="display: flex; flex-wrap: wrap; gap: 12px 40px; padding-top: 20px; border-top: 1px solid rgba(236,235,230,0.12)">
-<p class="t-label" style="margin: 0; color: #9A9B95" data-tz="Asia/Seoul">Seoul <span style="color: #ECEBE6"></span></p>
-<p class="t-label" style="margin: 0; color: #9A9B95" data-tz="America/Toronto">Montreal <span style="color: #ECEBE6"></span></p>
-<p class="t-label" style="margin: 0; color: #9A9B95" data-tz="America/Los_Angeles">San Francisco <span style="color: #ECEBE6"></span></p>
+<p class="t-body" style="margin: 0; color: var(--text-2); text-wrap: pretty">True Machines is a studio for machine intelligence. We work on it from several sides: we read where it is going, we build the systems that put it to work, we make things with it, and we work alongside companies that are bringing it into their business. Some of that last kind stays inside those companies and is not shown here.</p>
+<p class="t-body" style="margin: 0; color: var(--text-2); text-wrap: pretty">Our signals are published in two rhythms: <a href="https://turingpost.co.kr/" target="_blank" rel="noopener" style="color: var(--text-1)">Turing Post Korea</a>, a weekly AI newsletter in Korean, and <a href="future-insight-01.html" style="color: var(--text-1)">Future Insight 01</a>, a long-range edition on AI and the home. Our instruments are for agentic operations, AI agents that carry out real work inside a company, and the structure that keeps them accountable: <a href="projects.html#refinery" style="color: var(--text-1)">Re:finery</a> for agentic operations, <a href="projects.html#tessera" style="color: var(--text-1)">Tessera</a> for enterprise ontology and <a href="projects.html#assay" style="color: var(--text-1)">Assay</a>, which checks every agent action before it runs. Our worlds are original media made with generative tools: <a href="https://www.kinxdred.com/" target="_blank" rel="noopener" style="color: var(--text-1)">KIN × DRED</a>, an original character world.</p>
+<p class="t-body" style="margin: 0; color: var(--text-2); text-wrap: pretty">We work from Seoul, Montreal and San Francisco.</p>
+<div class="tm-clocks" style="display: flex; flex-wrap: wrap; gap: 12px 40px; padding-top: 20px; border-top: 1px solid var(--line-1)">
+<p class="t-label" style="margin: 0; color: var(--text-3)" data-tz="Asia/Seoul">Seoul <span style="color: var(--text-1)"></span></p>
+<p class="t-label" style="margin: 0; color: var(--text-3)" data-tz="America/Toronto">Montreal <span style="color: var(--text-1)"></span></p>
+<p class="t-label" style="margin: 0; color: var(--text-3)" data-tz="America/Los_Angeles">San Francisco <span style="color: var(--text-1)"></span></p>
 </div>
 </div>
 </div>
 </section>
 </main>
 
-<footer style="border-top: 1px solid rgba(236,235,230,0.12)">
+<footer style="border-top: 1px solid var(--line-1)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 36px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
-<a class="t-logo" href="./" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: #ECEBE6">
-<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><line x1="0" y1="11" x2="22" y2="11" stroke="#FF6A2B" stroke-width="1.5"></line></svg>
+<a class="t-logo" href="./" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: var(--text-1)">
+<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><line x1="0" y1="11" x2="22" y2="11" style="stroke:var(--accent)" stroke-width="1.5"></line></svg>
 <span>true machines</span>
 </a>
 <div class="t-small" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
 <a href="projects.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Work</a>
 <a href="about.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">About</a>
-<span class="t-label" style="color: #9A9B95">© 2026 True Machines · Seoul · Montreal · San Francisco</span>
+<span class="t-label" style="color: var(--text-3)">© 2026 True Machines · Seoul · Montreal · San Francisco</span>
 </div>
 </div>
 </footer>
@@ -139,7 +141,7 @@ header a[aria-label="True Machines, home"]{view-transition-name:tm-logo}
 </div>
 <script>
 class DCLogic {
-  constructor() { this.props = { accent: '#FF6A2B', motion: 1 }; this.state = {}; }
+  constructor() { this.props = { accent: (window.tmc && tmc('--accent')) || '#c2a0ee', motion: 1 }; this.state = {}; }
   setState(s) { Object.assign(this.state, s); if (window.__tmApply) window.__tmApply(); }
 }
 </script>
@@ -149,7 +151,7 @@ class Component extends DCLogic {
   renderVals() {
     if (!this._tm) this._setup();
     return {
-      accent: this.props.accent ?? '#FF6A2B',
+      accent: this.props.accent ?? '#c2a0ee',
       blobRef: this._tm.refs.blob,
       waveRef: this._tm.refs.wave
     };
@@ -186,7 +188,7 @@ class Component extends DCLogic {
   }
 
   _rgb(hex) {
-    const h = String(hex || '#FF6A2B').replace('#', '');
+    const h = String(hex || '#c2a0ee').replace('#', '');
     const f = h.length === 3 ? h.split('').map((c) => c + c).join('') : h.slice(0, 6);
     const n = parseInt(f, 16) || 0;
     return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
@@ -271,7 +273,7 @@ float snoise(vec3 v){
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       tm.time += dt * (this.props.motion ?? 1) * (tm.reduced ? 0.2 : 1);
-      tm.accent = this._rgb(this.props.accent ?? '#FF6A2B');
+      tm.accent = this._rgb(this.props.accent ?? '#c2a0ee');
       for (const s of tm.scenes) {
         if (s.visible === false) continue;
         const c = s.canvas;
@@ -296,7 +298,7 @@ float snoise(vec3 v){
     const T = window.THREE;
     const r = new T.WebGLRenderer({ canvas: canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPR));
-    r.setClearColor(0x0A0B0D, 1);
+    r.setClearColor(new window.THREE.Color((window.tmc && tmc('--bg')) || '#0b0a0f'), 1);
     return r;
   }
 
