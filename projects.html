@@ -1113,24 +1113,25 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
     var s = document.createElement('span'); s.className = 'tm-rel3 t-label'; s.setAttribute('aria-hidden', 'true'); s.textContent = r.label; map.appendChild(s); r.el = s; return r;
   });
   var regions = {}; map.querySelectorAll('.tm-region').forEach(function (a) { regions[a.textContent.trim().toLowerCase()] = a; });
-  var hot = null;
+  var hot = null, uh = null, lastUser = performance.now() - 1500, TOUR = ['turingpost-korea', 'future-insight', 'refinery', 'tessera', 'assay', 'kinxdred'];
+  function touch() { lastUser = performance.now(); }
   Object.keys(nodes).forEach(function (id) {
     var a = nodes[id];
-    a.addEventListener('mouseenter', function () { hot = id; }); a.addEventListener('focus', function () { hot = id; });
-    a.addEventListener('mouseleave', function () { if (hot === id) hot = null; }); a.addEventListener('blur', function () { if (hot === id) hot = null; });
+    a.addEventListener('mouseenter', function () { uh = id; touch(); }); a.addEventListener('focus', function () { uh = id; touch(); });
+    a.addEventListener('mouseleave', function () { if (uh === id) uh = null; touch(); }); a.addEventListener('blur', function () { if (uh === id) uh = null; touch(); });
   });
 
   /* pointer: hover stations in 3D too */
   var ray = new T.Raycaster(), mouse = new T.Vector2(), inside = false, px = 0, py = 0;
   map.addEventListener('pointermove', function (e) {
-    var r = map.getBoundingClientRect(); px = (e.clientX - r.left) / r.width * 2 - 1; py = -((e.clientY - r.top) / r.height * 2 - 1); inside = true;
+    touch(); var r = map.getBoundingClientRect(); px = (e.clientX - r.left) / r.width * 2 - 1; py = -((e.clientY - r.top) / r.height * 2 - 1); inside = true;
     mouse.set(px, py); ray.setFromCamera(mouse, camera);
     var best = null, bd = 1e9;
     Object.keys(S).forEach(function (id) { var wp = stations[id].g.getWorldPosition(new T.Vector3()); var d = ray.ray.distanceToPoint(wp); if (d < 1.3 && d < bd) { bd = d; best = id; } });
-    if (e.target === canvas) { hot = best; canvas.style.cursor = best ? 'pointer' : ''; }
+    if (e.target === canvas) { uh = best; canvas.style.cursor = best ? 'pointer' : ''; }
   });
-  map.addEventListener('pointerleave', function () { inside = false; hot = null; });
-  canvas.addEventListener('click', function () { if (hot && nodes[hot]) nodes[hot].click(); });
+  map.addEventListener('pointerleave', function () { inside = false; uh = null; touch(); });
+  canvas.addEventListener('click', function () { if (uh && nodes[uh]) nodes[uh].click(); });
 
   var w = 0, h = 0, t = 0, last = performance.now(), raf = 0, visible = true, v3 = new T.Vector3();
   function resize() {
@@ -1167,7 +1168,9 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
     });
     oKin.position.set(Math.cos(t * 0.5) * 0.55, 0.08, Math.sin(t * 0.5) * 0.55); oDred.position.set(-Math.cos(t * 0.5) * 0.55, -0.08, -Math.sin(t * 0.5) * 0.55);
     oKin.rotation.y = t * 0.3; oDred.rotation.y = -t * 0.3;
-    /* highlight */
+    /* highlight: what the visitor points at, or an idle tour through the pieces */
+    var idle = now - lastUser > 2500;
+    hot = uh || (idle ? TOUR[Math.floor((now - lastUser - 2500) / 3200) % TOUR.length] : null);
     var links = {}; if (hot) REL.forEach(function (r, ri) { if (r.a === hot || r.b === hot) links[ri] = 1; });
     Object.keys(stations).forEach(function (id) {
       var s = stations[id], on = hot === id ? 1 : 0, dim = hot && !on ? 1 : 0;
