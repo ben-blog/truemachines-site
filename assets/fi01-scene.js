@@ -1,18 +1,18 @@
-/* Future Insight 01: scattered signals drift in from the left and gather into five lines. */
+/* Future Insight: scattered signals drift in from the left and gather into six lines, one per area of the issue. */
 (function () {
   function scene(canvas, opt) {
     opt = opt || {};
     var ctx = canvas && canvas.getContext && canvas.getContext('2d');
     if (!ctx) return null;
-    var hues = opt.hues || ['#FF6A2B', '#6FB7FF', '#7BD88F', '#F2C14E', '#C59BFF'];
+    var hues = opt.hues || ['#FF6A2B', '#6FB7FF', '#7BD88F', '#F2C14E', '#C59BFF', '#F28DB2'];
     var N = opt.count || 340, P = [], w = 0, h = 0, dpr = 1, t = 0, raf = 0, visible = true, px = -9999, py = -9999, dead = false;
     var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var g0 = opt.gather0 == null ? 0.36 : opt.gather0, g1 = opt.gather1 == null ? 0.66 : opt.gather1;
     for (var i = 0; i < N; i++) {
-      P.push({ lane: i % 5, u: Math.random(), y0: Math.random(), sp: 0.03 + Math.random() * 0.03, ph: Math.random() * 6.283, r: 0.8 + Math.random() * 1.2, acc: Math.random() < 0.22, ox: 0, oy: 0 });
+      P.push({ lane: i % 6, u: Math.random(), y0: Math.random(), sp: 0.03 + Math.random() * 0.03, ph: Math.random() * 6.283, r: 0.8 + Math.random() * 1.2, acc: Math.random() < 0.22, ox: 0, oy: 0 });
     }
     function sm(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
-    function laneY(l) { var span = Math.min(h * 0.52, 280); return h * (opt.center == null ? 0.5 : opt.center) + (l - 2) * span / 4; }
+    function laneY(l) { var span = Math.min(h * 0.52, 280); return h * (opt.center == null ? 0.5 : opt.center) + (l - 2.5) * span / 5; }
     function size() {
       var r = canvas.getBoundingClientRect();
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -23,7 +23,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       var x0 = w * g0, x1 = w * g1, l, i;
-      for (l = 0; l < 5; l++) {
+      for (l = 0; l < 6; l++) {
         var ly = laneY(l), g = ctx.createLinearGradient(x0, 0, w, 0);
         g.addColorStop(0, 'rgba(236,235,230,0)'); g.addColorStop(0.5, 'rgba(236,235,230,0.22)'); g.addColorStop(1, 'rgba(236,235,230,0.04)');
         ctx.strokeStyle = g; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, ly); ctx.lineTo(w, ly); ctx.stroke();
