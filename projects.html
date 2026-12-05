@@ -167,7 +167,6 @@ header a[aria-label="True Machines, home"]{view-transition-name:tm-logo}
 body.tm-locked{overflow:hidden}
 </style>
 <script src="assets/three.min.js"></script>
-<script src="assets/fi01-scene.js"></script>
 <script>document.documentElement.className = "js";</script>
 </head>
 <body>
@@ -188,7 +187,7 @@ body.tm-locked{overflow:hidden}
 </header>
 
 <main id="main">
-<!-- To add work: add a node to the map (left/top in %), a line if it relates to others, and an <article class="tm-item"> with the same id. Use only the t-* classes from assets/type.css. Scenes: data-scene="refinery|tessera|assay|fi01"; panels: data-panel. -->
+<!-- To add work: add a node to the map (left/top in %), a line if it relates to others, and an <article class="tm-item"> with the same id. Use only the t-* classes from assets/type.css. Scenes: data-scene="refinery|tessera|assay"; panels: data-panel. -->
 <section>
 <div class="tm-wrap" style="padding-top: 148px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 28px">
 <p class="t-label" style="margin: 0; color: var(--text-3)">Work</p>
@@ -260,17 +259,17 @@ body.tm-locked{overflow:hidden}
 </div>
 <template data-panel-html><a class="tm-panel" href="https://turingpost.co.kr/" target="_blank" rel="noopener" aria-label="Open Turing Post Korea" style="background: var(--bg)"><img src="assets/logos/turingpost-korea.png" alt="Turing Post Korea" width="550" height="106" style="display: block; width: min(72%, 460px); height: auto"></a></template>
 </article>
-<article class="tm-item" id="future-insight" data-shelf="signals" data-scene="fi01" aria-labelledby="future-insight-h">
+<article class="tm-item" id="future-insight" data-shelf="signals" data-panel aria-labelledby="future-insight-h">
 <p class="t-label" style="color: var(--accent)">Signals · Insight series</p>
 <h2 class="t-title" id="future-insight-h" style="margin: 12px 0 20px">Future Insight: Home, 2035</h2>
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 620px">
 <p class="t-subhead">Before building for a future, read it. The home of 2035 and after, drawn from signals already in the world and left open where it is still uncertain.</p>
 <p class="t-body dim">A foresight series that takes one part of ordinary life at a time. This issue reads artificial intelligence and the home: 86 dated signals, 46 insights in six areas and three horizons, and 52 open questions that lead to four homes of 2035. Mark where you think each question lands and see which home you are building.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px"><span class="t-label dim">First in the series · December 2026</span></div>
-<div style="display: flex; flex-direction: column; gap: 14px"><p class="t-label dim">What you are seeing</p><ol class="tm-notes"><li class="t-small"><span class="t-label">01</span>Each point is a dated signal already in the world.</li><li class="t-small"><span class="t-label">02</span>Loose signals drift in, then gather along the lines they point to.</li><li class="t-small"><span class="t-label">03</span>Each line is an area of change, with its insights and the questions left open.</li></ol></div>
+
 <div><a class="tm-ghost" href="future-insight-home.html">Open the issue →</a></div>
 </div>
-<template data-panel-html></template>
+<template data-panel-html><a class="tm-panel" href="future-insight-home.html" aria-label="Open Future Insight: Home, 2035" style="background: var(--bg)"><img src="assets/fi01/cover.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></a></template>
 </article>
 <article class="tm-item" id="refinery" data-shelf="instruments" data-scene="refinery" aria-labelledby="refinery-h">
 <p class="t-label" style="color: var(--accent)">Instruments · Operations</p>
@@ -351,7 +350,7 @@ body.tm-locked{overflow:hidden}
 
 </div>
 <script>
-/* True Machines project scenes. A canvas with data-scene="refinery|tessera|assay|fi01" gets its scene. */
+/* True Machines project scenes. A canvas with data-scene="refinery|tessera|assay" gets its scene. */
 (function(){
 class DCLogic {
   constructor() { this.props = { accent: (window.tmc && tmc('--accent')) || '#c2a0ee', motion: 1 }; this.state = {}; }
@@ -470,7 +469,6 @@ float snoise(vec3 v){
   /* Mount one scene into a canvas. Returns a handle with stop(). Only mounted scenes render. */
   mount(canvas, name) {
     const tm = this._tm;
-    if (name === 'fi01') return window.TMFI01Scene ? window.TMFI01Scene(canvas, { gather0: 0.3, gather1: 0.62, count: 520 }) : null;
     const fn = { refinery: '_refineryScene', tessera: '_tesseraScene', assay: '_torenScene' }[name];
     if (!fn || !window.THREE) return null;
     let s;
