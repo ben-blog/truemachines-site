@@ -14,12 +14,26 @@
 body{margin:0;background:#0A0B0D}
 a{color:#ECEBE6}a:hover{color:#FF6A2B}
 ::selection{background:#FF6A2B;color:#0A0B0D}
+html{scroll-behavior:smooth}
+a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ease}
+a:focus-visible,button:focus-visible{outline:3px solid #FF6A2B;outline-offset:4px;border-radius:2px}
+.tm-skip{position:absolute;left:16px;top:-80px;z-index:20;padding:12px 18px;background:#ECEBE6;color:#0A0B0D;font:500 15px Inter,system-ui,sans-serif;text-decoration:none}
+.tm-skip:focus{top:16px;color:#0A0B0D}
+.tm-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:#ECEBE6;color:#0A0B0D;font:500 16px Inter,system-ui,sans-serif;text-decoration:none;border-radius:2px}
+.tm-btn:hover{background:#FF6A2B;color:#0A0B0D}
+.tm-ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;color:#ECEBE6;font:500 16px Inter,system-ui,sans-serif;text-decoration:none;border-bottom:1px solid rgba(236,235,230,0.35)}
+.tm-ghost:hover{color:#FF6A2B;border-color:#FF6A2B}
+.tm-card{display:flex;flex-direction:column;gap:14px;padding:28px;min-height:200px;box-sizing:border-box;border:1px solid rgba(236,235,230,0.14);text-decoration:none;color:#ECEBE6}
+.tm-card:hover{border-color:#FF6A2B}
+@media (max-width: 640px){.tm-body{font-size:16px !important}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}a,button{transition:none}}
 </style>
 <script src="assets/three.min.js"></script>
 </head>
 <body>
 <div style="background: #0A0B0D; color: #ECEBE6; font-family: Inter, system-ui, -apple-system, sans-serif; overflow-x: clip; position: relative">
 
+<a class="tm-skip" href="#main">Skip to content</a>
 <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 5">
 <nav aria-label="Primary" style="max-width: 1200px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="./" aria-label="true machines, home" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: #ECEBE6; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 19px; font-weight: 500; letter-spacing: -0.01em">
@@ -29,19 +43,22 @@ a{color:#ECEBE6}a:hover{color:#FF6A2B}
 <div style="display: flex; align-items: center; gap: 28px; font-size: 15px">
 <a href="projects.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none;">Projects</a>
 <a href="about.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none;">About</a>
+<a href="#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid rgba(236,235,230,0.35); border-radius: 2px; text-decoration: none;">Contact</a>
 </div>
 </nav>
 </header>
 
+<main id="main">
 <section style="position: relative; min-height: max(640px, 100svh); display: flex; flex-direction: column; justify-content: flex-end">
 <canvas data-tm="hero" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
 <div style="position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 40px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #9A9B95">Machine intelligence, held to account</p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(38px, 5vw, 72px); line-height: 0.92; letter-spacing: -0.045em; max-width: 9.5em; text-wrap: balance">Make the machine true.</h1>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
-<p style="margin: 0; max-width: 540px; font-size: 15px; line-height: 1.65; color: #C9CAC4; text-wrap: pretty">We work where intelligence meets consequence. From the first question, to the thing that answers it, to the system that keeps answering long after.</p>
+<p class="tm-body" style="margin: 0; max-width: 540px; font-size: 15px; line-height: 1.65; color: #C9CAC4; text-wrap: pretty">We work where intelligence meets consequence. From the first question, to the thing that answers it, to the system that keeps answering long after.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
-<a href="#movements" style="display: inline-flex; align-items: center; min-height: 44px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: #9A9B95">Scroll</a>
+<a class="tm-btn" href="#contact">Start a conversation<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+<a class="tm-ghost" href="#now">See what we're building</a>
 </div>
 </div>
 </div>
@@ -58,15 +75,15 @@ a{color:#ECEBE6}a:hover{color:#FF6A2B}
 <div style="display: flex; flex-direction: column; gap: 40px; max-width: 460px">
 <div style="display: flex; flex-direction: column; gap: 10px; transition: opacity 0.6s ease; opacity: 1" data-bind="op0">
 <div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">01</span><h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.025em">Clarity</h3></div>
-<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">Before anything is built, the question is made precise. Noise settles into a plane you can stand on.</p>
+<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">Before anything is built, the question is made precise. Noise settles into a plane you can stand on.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px; transition: opacity 0.6s ease; opacity: 0.26" data-bind="op1">
+<div style="display: flex; flex-direction: column; gap: 10px; transition: opacity 0.6s ease; opacity: 0.42" data-bind="op1">
 <div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">02</span><h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.025em">Form</h3></div>
-<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">Ideas take on mass. What was a sketch becomes something with edges, weight and a use.</p>
+<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">Ideas take on mass. What was a sketch becomes something with edges, weight and a use.</p>
 </div>
-<div style="display: flex; flex-direction: column; gap: 10px; transition: opacity 0.6s ease; opacity: 0.26" data-bind="op2">
+<div style="display: flex; flex-direction: column; gap: 10px; transition: opacity 0.6s ease; opacity: 0.42" data-bind="op2">
 <div style="display: flex; align-items: baseline; gap: 16px"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">03</span><h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.025em">Continuity</h3></div>
-<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">What we make keeps moving: learning, correcting, running. A launch is the middle, not the end.</p>
+<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">What we make keeps moving: learning, correcting, running. A launch is the middle, not the end.</p>
 </div>
 </div>
 <div aria-hidden="true" style="display: flex; gap: 8px; width: 240px">
@@ -78,24 +95,46 @@ a{color:#ECEBE6}a:hover{color:#FF6A2B}
 </div>
 </section>
 
-<section style="border-top: 1px solid rgba(236,235,230,0.12)">
-<div style="max-width: 1200px; margin: 0 auto; padding: 64px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px">
-<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #9A9B95">Now building</p>
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 56px">
-<a href="projects.html#refinery" style="display: inline-flex; align-items: baseline; gap: 12px; min-height: 44px; text-decoration: none; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 20px; letter-spacing: -0.03em"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0; color: #FF6A2B">01</span>Re:finery</a>
-<a href="projects.html#tessera" style="display: inline-flex; align-items: baseline; gap: 12px; min-height: 44px; text-decoration: none; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 20px; letter-spacing: -0.03em"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0; color: #FF6A2B">02</span>Tessera</a>
-<a href="projects.html#toren" style="display: inline-flex; align-items: baseline; gap: 12px; min-height: 44px; text-decoration: none; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 20px; letter-spacing: -0.03em"><span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0; color: #FF6A2B">03</span>Toren</a>
+<section id="now" style="border-top: 1px solid rgba(236,235,230,0.12)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.035em">Now building</h2>
+<a class="tm-ghost" href="projects.html">All projects</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<a class="tm-card" href="projects.html#refinery">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">01</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.03em">Re:finery</h3>
+<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">The whole company, refined into agents, from strategy to running systems.</p>
+<span style="margin-top: auto; font-size: 15px; color: #ECEBE6">Read more →</span>
+</a>
+<a class="tm-card" href="projects.html#tessera">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">02</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.03em">Tessera</h3>
+<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">A company speaks a language it has never written down. Tessera sets it down, tile by tile.</p>
+<span style="margin-top: auto; font-size: 15px; color: #ECEBE6">Read more →</span>
+</a>
+<a class="tm-card" href="projects.html#toren">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">03</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.03em">Toren</h3>
+<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">Agents move fast. Toren holds every action true to a shared grammar before it lands.</p>
+<span style="margin-top: auto; font-size: 15px; color: #ECEBE6">Read more →</span>
+</a>
 </div>
 </div>
 </section>
-<section style="position: relative; min-height: 820px; display: flex; align-items: center">
+<section id="contact" style="position: relative; min-height: 820px; display: flex; align-items: center">
 <canvas data-tm="field" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
 <div style="position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; padding: 88px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 36px">
 <h2 style="margin: 0; max-width: 1100px; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(30px, 3.5vw, 50px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance"><span style="display: block; color: #8E8F89">Machines that think are easy to demo.</span><span style="display: block">Machines that hold true are rare.</span></h2>
 <p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #9A9B95">We work on the second kind.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a class="tm-btn" href="mailto:ben@truemachines.ai">Start a conversation<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+<a href="mailto:ben@truemachines.ai" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: #C9CAC4">ben@truemachines.ai</a>
+</div>
 </div>
 </section>
-
+</main>
 
 <footer style="border-top: 1px solid rgba(236,235,230,0.12)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 36px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
@@ -126,6 +165,7 @@ class Component extends DCLogic {
     const active = (this.state && this.state.active) || 0;
     const accent = this.props.accent ?? '#FF6A2B';
     const off = 'rgba(236,235,230,0.18)';
+    const still = !!this._tm.reduced;
     return {
       accent: accent,
       heroRef: this._tm.refs.hero,
@@ -133,9 +173,9 @@ class Component extends DCLogic {
       fieldRef: this._tm.refs.field,
       sectionRef: this._tm.refs.section,
       counter: '0' + (active + 1) + ' / 03',
-      op0: active === 0 ? 1 : 0.26,
-      op1: active === 1 ? 1 : 0.26,
-      op2: active === 2 ? 1 : 0.26,
+      op0: still || active === 0 ? 1 : 0.42,
+      op1: still || active === 1 ? 1 : 0.42,
+      op2: still || active === 2 ? 1 : 0.42,
       seg0: active === 0 ? accent : off,
       seg1: active === 1 ? accent : off,
       seg2: active === 2 ? accent : off
@@ -150,6 +190,7 @@ class Component extends DCLogic {
       field: (el) => { if (el) tm.els.field = el; },
       section: (el) => { if (el) tm.els.section = el; }
     };
+    tm.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     this._tm = tm;
   }
 

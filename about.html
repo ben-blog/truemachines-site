@@ -14,12 +14,24 @@
 body{margin:0;background:#0A0B0D}
 a{color:#ECEBE6}a:hover{color:#FF6A2B}
 ::selection{background:#FF6A2B;color:#0A0B0D}
+html{scroll-behavior:smooth}
+a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ease}
+a:focus-visible,button:focus-visible{outline:3px solid #FF6A2B;outline-offset:4px;border-radius:2px}
+.tm-skip{position:absolute;left:16px;top:-80px;z-index:20;padding:12px 18px;background:#ECEBE6;color:#0A0B0D;font:500 15px Inter,system-ui,sans-serif;text-decoration:none}
+.tm-skip:focus{top:16px;color:#0A0B0D}
+.tm-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:#ECEBE6;color:#0A0B0D;font:500 16px Inter,system-ui,sans-serif;text-decoration:none;border-radius:2px}
+.tm-btn:hover{background:#FF6A2B;color:#0A0B0D}
+.tm-ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;color:#ECEBE6;font:500 16px Inter,system-ui,sans-serif;text-decoration:none;border-bottom:1px solid rgba(236,235,230,0.35)}
+.tm-ghost:hover{color:#FF6A2B;border-color:#FF6A2B}
+@media (max-width: 640px){.tm-body{font-size:16px !important}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}a,button{transition:none}}
 </style>
 <script src="assets/three.min.js"></script>
 </head>
 <body>
 <div style="background: #0A0B0D; color: #ECEBE6; font-family: Inter, system-ui, -apple-system, sans-serif; overflow-x: clip; position: relative">
 
+<a class="tm-skip" href="#main">Skip to content</a>
 <header style="position: absolute; top: 0; left: 0; right: 0; z-index: 5">
 <nav aria-label="Primary" style="max-width: 1200px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="./" aria-label="true machines, home" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: #ECEBE6; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-size: 19px; font-weight: 500; letter-spacing: -0.01em">
@@ -29,16 +41,18 @@ a{color:#ECEBE6}a:hover{color:#FF6A2B}
 <div style="display: flex; align-items: center; gap: 28px; font-size: 15px">
 <a href="projects.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none;">Projects</a>
 <a href="about.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #FF6A2B;">About</a>
+<a href="./#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid rgba(236,235,230,0.35); border-radius: 2px; text-decoration: none;">Contact</a>
 </div>
 </nav>
 </header>
 
+<main id="main">
 <section style="position: relative; min-height: max(620px, 92svh); display: flex; flex-direction: column; justify-content: flex-end">
 <canvas data-tm="blob" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
 <div style="position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 40px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #9A9B95">About</p>
 <h1 style="margin: 0; max-width: 9em; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(38px, 5vw, 72px); line-height: 0.94; letter-spacing: -0.045em; text-wrap: balance">Many parts. One thing that holds.</h1>
-<p style="margin: 0; max-width: 560px; font-size: 15px; line-height: 1.65; color: #C9CAC4; text-wrap: pretty">true machines treats intelligence as a material: something to be understood, shaped, and kept in working order.</p>
+<p class="tm-body" style="margin: 0; max-width: 560px; font-size: 15px; line-height: 1.65; color: #C9CAC4; text-wrap: pretty">true machines treats intelligence as a material: something to be understood, shaped, and kept in working order.</p>
 </div>
 </section>
 
@@ -67,22 +81,32 @@ a{color:#ECEBE6}a:hover{color:#FF6A2B}
 <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 28px; border-top: 1px solid rgba(236,235,230,0.2)">
 <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">01</span>
 <h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.02em">Precision before scale</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">A sharp question beats a large model. The early hours go into making the problem smaller and truer.</p>
+<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">A sharp question beats a large model. The early hours go into making the problem smaller and truer.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 28px; border-top: 1px solid rgba(236,235,230,0.2)">
 <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">02</span>
 <h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.02em">Nothing we wouldn't run</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">We only make what we would be willing to operate ourselves, with the same care on the hundredth day as on the first.</p>
+<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">We only make what we would be willing to operate ourselves, with the same care on the hundredth day as on the first.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 28px; border-top: 1px solid rgba(236,235,230,0.2)">
 <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #FF6A2B">03</span>
 <h3 style="margin: 0; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: 24px; letter-spacing: -0.02em">Stay after the applause</h3>
-<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">Systems drift, people change, the world moves. We stay close enough to notice, and to correct.</p>
+<p class="tm-body" style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CAC4">Systems drift, people change, the world moves. We stay close enough to notice, and to correct.</p>
 </div>
 </div>
 </div>
 </section>
-
+<section id="contact" style="border-top: 1px solid rgba(236,235,230,0.12)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 104px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+<p style="margin: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #9A9B95">Work with us</p>
+<h2 style="margin: 0; max-width: 16em; font-family: 'Space Grotesk', Inter, system-ui, sans-serif; font-weight: 500; font-size: clamp(30px, 3.5vw, 50px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance">If that's how you want your AI to work, we should talk.</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a class="tm-btn" href="mailto:ben@truemachines.ai">Start a conversation<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"></path></svg></a>
+<a href="mailto:ben@truemachines.ai" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: #C9CAC4">ben@truemachines.ai</a>
+</div>
+</div>
+</section>
+</main>
 
 <footer style="border-top: 1px solid rgba(236,235,230,0.12)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 36px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
