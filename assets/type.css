@@ -1,15 +1,16 @@
 /* True Machines type system. Fixed: do not add sizes outside this scale.
    12 label · 14 small · 16 body · 20 lead · 28 heading · 40 section · 60 title · 88 display
-   One role per size. Logo is the only exception (18). Art inside panels and scenes is not text. */
-.t-display,.t-title,.t-section,.t-heading,.t-subhead,.t-logo{font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-weight:500}
-.t-display{font-size:clamp(44px,6.2vw,88px);line-height:.92;letter-spacing:-.045em}
-.t-title{font-size:clamp(36px,4.4vw,60px);line-height:.98;letter-spacing:-.04em}
-.t-section{font-size:clamp(30px,3vw,40px);line-height:1.05;letter-spacing:-.03em}
-.t-heading{font-size:clamp(24px,2.2vw,28px);line-height:1.15;letter-spacing:-.02em}
+   One role per size. Logo is the only exception (18). Art inside panels and scenes is not text.
+   Faces: Newsreader for headings, Inter for reading text, IBM Plex Mono for labels. The wordmark keeps Space Grotesk. */
+.t-display,.t-title,.t-section,.t-heading,.t-subhead{font-family:'Newsreader',Georgia,'Times New Roman',serif;font-weight:500;font-optical-sizing:auto}
+.t-display{font-size:clamp(44px,6.2vw,88px);line-height:.96;letter-spacing:-.025em}
+.t-title{font-size:clamp(36px,4.4vw,60px);line-height:1;letter-spacing:-.02em}
+.t-section{font-size:clamp(30px,3vw,40px);line-height:1.08;letter-spacing:-.015em}
+.t-heading{font-size:clamp(24px,2.2vw,28px);line-height:1.18;letter-spacing:-.01em}
 .t-heading.t-plain{font-weight:400;line-height:1.3}
-.t-subhead{font-size:20px;line-height:1.45;letter-spacing:-.01em}
+.t-subhead{font-size:20px;line-height:1.45;letter-spacing:0}
 p.t-subhead{font-family:Inter,system-ui,sans-serif;font-weight:400;letter-spacing:0;font-size:clamp(18px,1.4vw,20px)}
 .t-body{font-size:16px;line-height:1.65}
 .t-small{font-size:14px;line-height:1.5}
-.t-label{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
-.t-logo{font-size:18px;letter-spacing:-.01em}
+.t-label{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;font-weight:400}
+.t-logo{font-family:'Space Grotesk',Inter,system-ui,sans-serif;font-weight:500;font-size:18px;letter-spacing:-.01em}
