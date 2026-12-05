@@ -161,6 +161,8 @@ input[type=range]{width:100%;height:28px;accent-color:var(--hue);margin:0}
  .foot{padding:0 14px}
 }
 @media (prefers-reduced-motion:reduce){.scr,.flow li{animation:none}}
+@view-transition{navigation:auto}
+.logo{view-transition-name:tm-logo}
 
 @font-face{font-family:'FI Marker';src:url(fi01/fonts/rock-salt-latin-400-normal.woff2) format('woff2');font-display:block}@font-face{font-family:'FI Pen';src:url(fi01/fonts/nothing-you-could-do-latin-400-normal.woff2) format('woff2');font-display:block}
 /* ---- working paper ---- */
