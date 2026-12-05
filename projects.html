@@ -43,275 +43,99 @@ a:focus-visible,button:focus-visible{outline:3px solid #FF6A2B;outline-offset:4p
 @media (prefers-reduced-motion: reduce){.tm-panel span{transition:none}}
 
 
-.tm-wrap{max-width:1200px;margin:0 auto;padding:0 40px;box-sizing:border-box}
-/* map */
-.tm-map{position:relative;height:clamp(420px,46vw,560px);margin-top:8px;border-top:1px solid rgba(236,235,230,.12);border-bottom:1px solid rgba(236,235,230,.12)}
-.tm-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.tm-map .ln{fill:none;stroke:rgba(236,235,230,.22);stroke-width:1;vector-effect:non-scaling-stroke}
-.tm-map .ln.flow{stroke-dasharray:3 6;animation:tmflow 2.4s linear infinite}
-.tm-map .ln.on{stroke:#FF6A2B}
-@keyframes tmflow{to{stroke-dashoffset:-18}}
-.tm-region{position:absolute;top:20px;color:#9A9B95}
-.tm-region-line{position:absolute;top:0;bottom:0;width:1px;background:rgba(236,235,230,.06)}
-.tm-rel{position:absolute;transform:translate(-50%,-50%);color:#6E6F6A;white-space:nowrap;pointer-events:none}
-.tm-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#ECEBE6;padding:12px 16px;text-align:center}
-.tm-node i{display:block;width:12px;height:12px;border-radius:50%;background:#0A0B0D;border:1.5px solid #ECEBE6;transition:transform .25s ease,background-color .25s ease,border-color .25s ease}
-.tm-node:hover i,.tm-node:focus-visible i,.tm-node.on i{transform:scale(1.5);background:#FF6A2B;border-color:#FF6A2B}
-.tm-node:hover,.tm-node.on{color:#FF6A2B}
-.tm-node .t-label{color:#9A9B95}
-.tm-cap{min-height:56px;display:flex;align-items:center;gap:20px;color:#C9CAC4;padding:20px 0}
-.tm-intros{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:32px 0 8px}
-.tm-intros p{margin:0;color:#9A9B95}
-/* mobile list version of the map */
-@media (max-width:760px){
- .tm-map{height:auto;border:0}
- .tm-map svg,.tm-rel,.tm-region-line,.tm-cap{display:none}
- .tm-region{position:static;display:block;padding:28px 0 4px;border-top:1px solid rgba(236,235,230,.12)}
- .tm-node{position:static;transform:none;flex-direction:row;align-items:baseline;gap:14px;padding:10px 0;text-align:left}
- .tm-node i{width:8px;height:8px;flex:none;align-self:center}
- .tm-intros{display:none}
- .tm-mobintro{display:block !important;margin:0 0 6px;color:#9A9B95}
-}
-.tm-mobintro{display:none}
-/* detail articles: visible without JS, moved into the sheet with JS */
-.js .tm-item{display:none}
-.tm-item{padding:56px 0;border-top:1px solid rgba(236,235,230,.12)}
-.tm-item p{margin:0}
-.tm-notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.tm-notes li{display:flex;gap:14px;color:#9A9B95;transition:color .25s ease}
-.tm-notes li span{color:#FF6A2B;flex:none}
-.tm-notes li.on{color:#ECEBE6}
-/* sheet */
-.tm-sheet{position:fixed;inset:0;z-index:30;display:grid;grid-template-columns:minmax(360px,40%) 1fr;background:#0A0B0D;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
-.tm-sheet.open{opacity:1;visibility:visible;transition:opacity .35s ease}
-.no-js .tm-sheet{display:none}
-.tm-sheet-text{position:relative;overflow-y:auto;padding:28px 48px 48px;display:flex;flex-direction:column;gap:24px;background:#0A0B0D;color:#ECEBE6}
-.tm-sheet.paper .tm-sheet-text{background:#ECEBE6;color:#0A0B0D}
-.tm-sheet.paper .tm-sheet-text .dim{color:#55564F}
-.tm-sheet.paper .tm-ghost{color:#0A0B0D;border-color:rgba(10,11,13,.35)}
-.tm-sheet.paper .tm-notes li{color:#55564F}.tm-sheet.paper .tm-notes li.on{color:#0A0B0D}
-.tm-sheet.paper .tm-bar button,.tm-sheet.paper .tm-bar a{color:#0A0B0D}
-.tm-sheet-text .dim{color:#9A9B95}
-.tm-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
-.tm-bar button{appearance:none;background:none;border:0;color:#ECEBE6;cursor:pointer;min-height:44px;min-width:44px;padding:0 6px}
-.tm-bar button:hover{color:#FF6A2B}
-.tm-sheet-body{display:flex;flex-direction:column;gap:20px;margin-top:auto}
-.tm-sheet-vis{position:relative;overflow:hidden;background:#0A0B0D}
-.tm-sheet-vis canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tm-sheet-vis .tm-panel{position:absolute;inset:0;height:auto;border:0}
-@media (max-width:860px){
- .tm-sheet{grid-template-columns:1fr;grid-template-rows:42vh 1fr}
- .tm-sheet-vis{order:-1}
- .tm-sheet-text{padding:20px 24px 40px}
- .tm-sheet-body{margin-top:0}
-}
-@media (prefers-reduced-motion: reduce){.tm-map .ln.flow{animation:none}.tm-sheet{transition:none}}
-body.tm-locked{overflow:hidden}
 
-.tm-wrap{max-width:1200px;margin:0 auto;padding:0 40px;box-sizing:border-box}
-/* map */
-.tm-map{position:relative;height:clamp(420px,46vw,560px);margin-top:8px;border-top:1px solid rgba(236,235,230,.12);border-bottom:1px solid rgba(236,235,230,.12)}
-.tm-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.tm-map .ln{fill:none;stroke:rgba(236,235,230,.22);stroke-width:1;vector-effect:non-scaling-stroke}
-.tm-map .ln.flow{stroke-dasharray:3 6;animation:tmflow 2.4s linear infinite}
-.tm-map .ln.on{stroke:#FF6A2B}
-@keyframes tmflow{to{stroke-dashoffset:-18}}
-.tm-region{position:absolute;top:20px;color:#9A9B95}
-.tm-region-line{position:absolute;top:0;bottom:0;width:1px;background:rgba(236,235,230,.06)}
-.tm-rel{position:absolute;transform:translate(-50%,-50%);color:#6E6F6A;white-space:nowrap;pointer-events:none}
-.tm-node{position:absolute;transform:translate(-50%,-18px);display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#ECEBE6;padding:12px 16px;text-align:center}
-.tm-node i{display:block;width:12px;height:12px;border-radius:50%;background:#0A0B0D;border:1.5px solid #ECEBE6;transition:transform .25s ease,background-color .25s ease,border-color .25s ease}
-.tm-node:hover i,.tm-node:focus-visible i,.tm-node.on i{transform:scale(1.5);background:#FF6A2B;border-color:#FF6A2B}
-.tm-node:hover,.tm-node.on{color:#FF6A2B}
-.tm-node .t-label{color:#9A9B95}
-.tm-cap{min-height:56px;display:flex;align-items:center;gap:20px;color:#C9CAC4;padding:20px 0}
-.tm-intros{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:32px 0 8px}
-.tm-intros p{margin:0;color:#9A9B95}
-/* mobile list version of the map */
-@media (max-width:760px){
- .tm-map{height:auto;border:0}
- .tm-map svg,.tm-rel,.tm-region-line,.tm-cap{display:none}
- .tm-region{position:static;display:block;padding:28px 0 4px;border-top:1px solid rgba(236,235,230,.12)}
- .tm-node{position:static;transform:none;flex-direction:row;align-items:baseline;gap:14px;padding:10px 0;text-align:left}
- .tm-node i{width:8px;height:8px;flex:none;align-self:center}
- .tm-intros{display:none}
- .tm-mobintro{display:block !important;margin:0 0 6px;color:#9A9B95}
-}
-.tm-mobintro{display:none}
-/* detail articles: visible without JS, moved into the sheet with JS */
-.js .tm-item{display:none}
-.tm-item{padding:56px 0;border-top:1px solid rgba(236,235,230,.12)}
-.tm-item p{margin:0}
-.tm-notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.tm-notes li{display:flex;gap:14px;color:#9A9B95;transition:color .25s ease}
-.tm-notes li span{color:#FF6A2B;flex:none}
-.tm-notes li.on{color:#ECEBE6}
-/* sheet */
-.tm-sheet{position:fixed;inset:0;z-index:30;display:grid;grid-template-columns:minmax(360px,40%) 1fr;background:#0A0B0D;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
-.tm-sheet.open{opacity:1;visibility:visible;transition:opacity .35s ease}
-.no-js .tm-sheet{display:none}
-.tm-sheet-text{position:relative;overflow-y:auto;padding:28px 48px 48px;display:flex;flex-direction:column;gap:24px;background:#0A0B0D;color:#ECEBE6}
-.tm-sheet.paper .tm-sheet-text{background:#ECEBE6;color:#0A0B0D}
-.tm-sheet.paper .tm-sheet-text .dim{color:#55564F}
-.tm-sheet.paper .tm-ghost{color:#0A0B0D;border-color:rgba(10,11,13,.35)}
-.tm-sheet.paper .tm-notes li{color:#55564F}.tm-sheet.paper .tm-notes li.on{color:#0A0B0D}
-.tm-sheet.paper .tm-bar button,.tm-sheet.paper .tm-bar a{color:#0A0B0D}
-.tm-sheet-text .dim{color:#9A9B95}
-.tm-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
-.tm-bar button{appearance:none;background:none;border:0;color:#ECEBE6;cursor:pointer;min-height:44px;min-width:44px;padding:0 6px}
-.tm-bar button:hover{color:#FF6A2B}
-.tm-sheet-body{display:flex;flex-direction:column;gap:20px;margin-top:auto}
-.tm-sheet-vis{position:relative;overflow:hidden;background:#0A0B0D}
-.tm-sheet-vis canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tm-sheet-vis .tm-panel{position:absolute;inset:0;height:auto;border:0}
-@media (max-width:860px){
- .tm-sheet{grid-template-columns:1fr;grid-template-rows:42vh 1fr}
- .tm-sheet-vis{order:-1}
- .tm-sheet-text{padding:20px 24px 40px}
- .tm-sheet-body{margin-top:0}
-}
-@media (prefers-reduced-motion: reduce){.tm-map .ln.flow{animation:none}.tm-sheet{transition:none}}
-body.tm-locked{overflow:hidden}
 
-.tm-wrap{max-width:1200px;margin:0 auto;padding:0 40px;box-sizing:border-box}
-/* map */
-.tm-map{position:relative;height:clamp(420px,46vw,560px);margin-top:8px;border-top:1px solid rgba(236,235,230,.12);border-bottom:1px solid rgba(236,235,230,.12)}
-.tm-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.tm-map .ln{fill:none;stroke:rgba(236,235,230,.22);stroke-width:1;vector-effect:non-scaling-stroke}
-.tm-map .ln.flow{stroke-dasharray:3 6;animation:tmflow 2.4s linear infinite}
-.tm-map .ln.on{stroke:#FF6A2B}
-@keyframes tmflow{to{stroke-dashoffset:-18}}
-.tm-region{position:absolute;top:20px;color:#9A9B95}
-.tm-region-line{position:absolute;top:0;bottom:0;width:1px;background:rgba(236,235,230,.06)}
-.tm-rel{position:absolute;transform:translate(-50%,-50%);color:#6E6F6A;white-space:nowrap;pointer-events:none}
-.tm-node{position:absolute;transform:translate(-50%,-18px);display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#ECEBE6;padding:12px 16px;text-align:center}
-.tm-node i{display:block;width:12px;height:12px;border-radius:50%;background:#0A0B0D;border:1.5px solid #ECEBE6;transition:transform .25s ease,background-color .25s ease,border-color .25s ease}
-.tm-node:hover i,.tm-node:focus-visible i,.tm-node.on i{transform:scale(1.5);background:#FF6A2B;border-color:#FF6A2B}
-.tm-node:hover,.tm-node.on{color:#FF6A2B}
-.tm-node .t-label{color:#9A9B95}
-.tm-cap{min-height:56px;display:flex;align-items:center;gap:20px;color:#C9CAC4;padding:20px 0}
-.tm-intros{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:32px 0 8px}
-.tm-intros p{margin:0;color:#9A9B95}
-/* mobile list version of the map */
-@media (max-width:760px){
- .tm-map{height:auto;border:0}
- .tm-map svg,.tm-rel,.tm-region-line,.tm-cap{display:none}
- .tm-region{position:static;display:block;padding:28px 0 4px;border-top:1px solid rgba(236,235,230,.12)}
- .tm-node{position:static;transform:none;flex-direction:row;align-items:baseline;gap:14px;padding:10px 0;text-align:left}
- .tm-node i{width:8px;height:8px;flex:none;align-self:center}
- .tm-intros{display:none}
- .tm-mobintro{display:block !important;margin:0 0 6px;color:#9A9B95}
-}
-.tm-mobintro{display:none}
-/* detail articles: visible without JS, moved into the sheet with JS */
-.js .tm-item{display:none}
-.tm-item{padding:56px 0;border-top:1px solid rgba(236,235,230,.12)}
-.tm-item p{margin:0}
-.tm-notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.tm-notes li{display:flex;gap:14px;color:#9A9B95;transition:color .25s ease}
-.tm-notes li span{color:#FF6A2B;flex:none}
-.tm-notes li.on{color:#ECEBE6}
-/* sheet */
-.tm-sheet{position:fixed;inset:0;z-index:30;display:grid;grid-template-columns:minmax(360px,40%) 1fr;background:#0A0B0D;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
-.tm-sheet.open{opacity:1;visibility:visible;transition:opacity .35s ease}
-.no-js .tm-sheet{display:none}
-.tm-sheet-text{position:relative;overflow-y:auto;padding:28px 48px 48px;display:flex;flex-direction:column;gap:24px;background:#0A0B0D;color:#ECEBE6}
-.tm-sheet.paper .tm-sheet-text{background:#ECEBE6;color:#0A0B0D}
-.tm-sheet.paper .tm-sheet-text .dim{color:#55564F}
-.tm-sheet.paper .tm-ghost{color:#0A0B0D;border-color:rgba(10,11,13,.35)}
-.tm-sheet.paper .tm-notes li{color:#55564F}.tm-sheet.paper .tm-notes li.on{color:#0A0B0D}
-.tm-sheet.paper .tm-bar button,.tm-sheet.paper .tm-bar a{color:#0A0B0D}
-.tm-sheet-text .dim{color:#9A9B95}
-.tm-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
-.tm-bar button{appearance:none;background:none;border:0;color:#ECEBE6;cursor:pointer;min-height:44px;min-width:44px;padding:0 6px}
-.tm-bar button:hover{color:#FF6A2B}
-.tm-sheet-body{display:flex;flex-direction:column;gap:20px;margin-top:auto}
-.tm-sheet-vis{position:relative;overflow:hidden;background:#0A0B0D}
-.tm-sheet-vis canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tm-sheet-vis .tm-panel{position:absolute;inset:0;height:auto;border:0}
-@media (max-width:860px){
- .tm-sheet{grid-template-columns:1fr;grid-template-rows:42vh 1fr}
- .tm-sheet-vis{order:-1}
- .tm-sheet-text{padding:20px 24px 40px}
- .tm-sheet-body{margin-top:0}
- .tm-bt{display:none}
-}
-@media (prefers-reduced-motion: reduce){.tm-map .ln.flow{animation:none}.tm-sheet{transition:none}}
-body.tm-locked{overflow:hidden}
 
-.tm-wrap{max-width:1200px;margin:0 auto;padding:0 40px;box-sizing:border-box}
-/* map */
-.tm-map{position:relative;height:clamp(420px,46vw,560px);margin-top:8px;border-top:1px solid rgba(236,235,230,.12);border-bottom:1px solid rgba(236,235,230,.12)}
-.tm-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.tm-map .ln{fill:none;stroke:rgba(236,235,230,.22);stroke-width:1;vector-effect:non-scaling-stroke}
-.tm-map .ln.flow{stroke-dasharray:3 6;animation:tmflow 2.4s linear infinite}
-.tm-map .ln.on{stroke:#FF6A2B}
-@keyframes tmflow{to{stroke-dashoffset:-18}}
-.tm-region{position:absolute;top:20px;color:#9A9B95}
-.tm-region-line{position:absolute;top:0;bottom:0;width:1px;background:rgba(236,235,230,.06)}
-.tm-rel{position:absolute;transform:translate(-50%,-50%);color:#6E6F6A;white-space:nowrap;pointer-events:none}
-.tm-node{position:absolute;transform:translate(-50%,-18px);display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#ECEBE6;padding:12px 16px;text-align:center}
-.tm-node i{display:block;width:12px;height:12px;border-radius:50%;background:#0A0B0D;border:1.5px solid #ECEBE6;transition:transform .25s ease,background-color .25s ease,border-color .25s ease}
-.tm-node:hover i,.tm-node:focus-visible i,.tm-node.on i{transform:scale(1.5);background:#FF6A2B;border-color:#FF6A2B}
-.tm-node:hover,.tm-node.on{color:#FF6A2B}
-.tm-node .t-label{color:#9A9B95}
-.tm-cap{min-height:56px;display:flex;align-items:center;gap:20px;color:#C9CAC4;padding:20px 0}
-.tm-intros{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:32px 0 8px}
-.tm-intros p{margin:0;color:#9A9B95}
-/* mobile list version of the map */
-@media (max-width:760px){
- .tm-map{height:auto;border:0}
- .tm-map svg,.tm-rel,.tm-region-line,.tm-cap{display:none}
- .tm-region{position:static;display:block;padding:28px 0 4px;border-top:1px solid rgba(236,235,230,.12)}
- .tm-node{position:static;transform:none;flex-direction:row;align-items:baseline;gap:14px;padding:10px 0;text-align:left}
- .tm-node i{width:8px;height:8px;flex:none;align-self:center}
- .tm-intros{display:none}
- .tm-mobintro{display:block !important;margin:0 0 6px;color:#9A9B95}
-}
-.tm-mobintro{display:none}
-/* detail articles: visible without JS, moved into the sheet with JS */
-.js .tm-item{display:none}
-.tm-item{padding:56px 0;border-top:1px solid rgba(236,235,230,.12)}
-.tm-item p{margin:0}
-.tm-notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.tm-notes li{display:flex;gap:14px;color:#9A9B95;transition:color .25s ease}
-.tm-notes li span{color:#FF6A2B;flex:none}
-.tm-notes li.on{color:#ECEBE6}
-/* sheet */
-.tm-sheet{position:fixed;inset:0;z-index:30;display:grid;grid-template-columns:minmax(360px,40%) 1fr;background:#0A0B0D;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
-.tm-sheet.open{opacity:1;visibility:visible;transition:opacity .35s ease}
-.no-js .tm-sheet{display:none}
-.tm-sheet-text{position:relative;overflow-y:auto;padding:28px 48px 48px;display:flex;flex-direction:column;gap:24px;background:#0A0B0D;color:#ECEBE6}
-.tm-sheet.paper .tm-sheet-text{background:#ECEBE6;color:#0A0B0D}
-.tm-sheet.paper .tm-sheet-text .dim{color:#55564F}
-.tm-sheet.paper .tm-ghost{color:#0A0B0D;border-color:rgba(10,11,13,.35)}
-.tm-sheet.paper .tm-notes li{color:#55564F}.tm-sheet.paper .tm-notes li.on{color:#0A0B0D}
-.tm-sheet.paper .tm-bar button,.tm-sheet.paper .tm-bar a{color:#0A0B0D}
-.tm-sheet-text .dim{color:#9A9B95}
-.tm-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
-.tm-bar button{appearance:none;background:none;border:0;color:#ECEBE6;cursor:pointer;min-height:44px;min-width:44px;padding:0 6px}
-.tm-bar button:hover{color:#FF6A2B}
-.tm-sheet-body{display:flex;flex-direction:column;gap:20px;margin-top:auto}
-.tm-sheet-vis{position:relative;overflow:hidden;background:#0A0B0D}
-.tm-sheet-vis canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tm-sheet-vis .tm-panel{position:absolute;inset:0;height:auto;border:0}
-@media (max-width:860px){
- .tm-sheet{grid-template-columns:1fr;grid-template-rows:42vh 1fr}
- .tm-sheet-vis{order:-1}
- .tm-sheet-text{padding:20px 24px 40px}
- .tm-sheet-body{margin-top:0}
- .tm-bt{display:none}
-}
-@media (prefers-reduced-motion: reduce){.tm-map .ln.flow{animation:none}.tm-sheet{transition:none}}
-body.tm-locked{overflow:hidden}
 @view-transition{navigation:auto}
 header a[aria-label="True Machines, home"]{view-transition-name:tm-logo}
+
+
+.tm-wrap{max-width:1200px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+/* map */
+.tm-map{position:relative;height:clamp(420px,46vw,560px);margin-top:8px;border-top:1px solid rgba(236,235,230,.12);border-bottom:1px solid rgba(236,235,230,.12)}
+.tm-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tm-map .ln{fill:none;stroke:rgba(236,235,230,.22);stroke-width:1;vector-effect:non-scaling-stroke}
+.tm-map .ln.flow{stroke-dasharray:3 6;animation:tmflow 2.4s linear infinite}
+.tm-map .ln.on{stroke:#FF6A2B}
+@keyframes tmflow{to{stroke-dashoffset:-18}}
+.tm-region{position:absolute;top:20px;color:#9A9B95}
+.tm-region-line{position:absolute;top:0;bottom:0;width:1px;background:rgba(236,235,230,.06)}
+.tm-rel{position:absolute;transform:translate(-50%,-50%);color:#6E6F6A;white-space:nowrap;pointer-events:none}
+.tm-node{position:absolute;transform:translate(-50%,-18px);display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:#ECEBE6;padding:12px 16px;text-align:center}
+.tm-node i{display:block;width:12px;height:12px;border-radius:50%;background:#0A0B0D;border:1.5px solid #ECEBE6;transition:transform .25s ease,background-color .25s ease,border-color .25s ease}
+.tm-node:hover i,.tm-node:focus-visible i,.tm-node.on i{transform:scale(1.5);background:#FF6A2B;border-color:#FF6A2B}
+.tm-node:hover,.tm-node.on{color:#FF6A2B}
+.tm-node .t-label{color:#9A9B95}
+.tm-cap{min-height:56px;display:flex;align-items:center;gap:20px;color:#C9CAC4;padding:20px 0}
+.tm-intros{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:32px 0 8px}
+.tm-intros p{margin:0;color:#9A9B95}
+/* mobile list version of the map */
+@media (max-width:760px){
+ .tm-map{height:auto;border:0}
+ .tm-map svg,.tm-rel,.tm-region-line,.tm-cap{display:none}
+ .tm-region{position:static;display:block;padding:28px 0 4px;border-top:1px solid rgba(236,235,230,.12)}
+ .tm-node{position:static;transform:none;flex-direction:row;align-items:baseline;gap:14px;padding:10px 0;text-align:left}
+ .tm-node i{width:8px;height:8px;flex:none;align-self:center}
+ .tm-intros{display:none}
+ .tm-mobintro{display:block !important;margin:0 0 6px;color:#9A9B95}
+}
+.tm-mobintro{display:none}
+/* detail articles: visible without JS, moved into the sheet with JS */
+.js .tm-item{display:none}
+.tm-item{padding:56px 0;border-top:1px solid rgba(236,235,230,.12)}
+.tm-item p{margin:0}
+.tm-notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.tm-notes li{display:flex;gap:14px;color:#9A9B95;transition:color .25s ease}
+.tm-notes li span{color:#FF6A2B;flex:none}
+.tm-notes li.on{color:#ECEBE6}
+/* sheet */
+.tm-sheet{position:fixed;inset:0;z-index:30;display:grid;grid-template-columns:minmax(360px,40%) 1fr;background:#0A0B0D;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.tm-sheet.open{opacity:1;visibility:visible;transition:opacity .35s ease}
+.no-js .tm-sheet{display:none}
+.tm-sheet-text{position:relative;overflow-y:auto;padding:28px 48px 48px;display:flex;flex-direction:column;gap:24px;background:#0A0B0D;color:#ECEBE6}
+.tm-sheet.paper .tm-sheet-text{background:#ECEBE6;color:#0A0B0D}
+.tm-sheet.paper .tm-sheet-text .dim{color:#55564F}
+.tm-sheet.paper .tm-ghost{color:#0A0B0D;border-color:rgba(10,11,13,.35)}
+.tm-sheet.paper .tm-notes li{color:#55564F}.tm-sheet.paper .tm-notes li.on{color:#0A0B0D}
+.tm-sheet.paper .tm-bar button,.tm-sheet.paper .tm-bar a{color:#0A0B0D}
+.tm-sheet-text .dim{color:#9A9B95}
+.tm-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}
+.tm-bar button{appearance:none;background:none;border:0;color:#ECEBE6;cursor:pointer;min-height:44px;min-width:44px;padding:0 6px}
+.tm-bar button:hover{color:#FF6A2B}
+.tm-sheet-body{display:flex;flex-direction:column;gap:20px;margin-top:auto}
+.tm-sheet-vis{position:relative;overflow:hidden;background:#0A0B0D}
+.tm-sheet-vis canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tm-sheet-vis .tm-panel{position:absolute;inset:0;height:auto;border:0}
+@media (max-width:860px){
+ .tm-sheet{grid-template-columns:1fr;grid-template-rows:42vh 1fr}
+ .tm-sheet-vis{order:-1}
+ .tm-sheet-text{padding:20px 24px 40px}
+ .tm-sheet-body{margin-top:0}
+ .tm-bt{display:none}
+}
+@media (prefers-reduced-motion: reduce){.tm-map .ln.flow{animation:none}.tm-sheet{transition:none}}
+.tm-node .tm-one{display:block;max-width:210px;color:#9A9B95}
+.tm-node:focus-visible{outline:none}
+.tm-node:focus-visible .t-subhead{color:#FF6A2B;text-decoration:underline;text-underline-offset:4px}
+.tm-map.gl{height:clamp(560px,48vw,660px)}
+.tm-map.gl .tm-node .t-subhead{white-space:nowrap}
+.tm-map.gl .tm-node.above{transform:translate(-50%,-100%);flex-direction:column-reverse}
+.tm-map.gl .tm-one{display:none}
+.tm-map.gl .tm-node.on .tm-one{display:block}
+.tm-hint{display:none;margin:0;padding:16px 0 0;color:#6E6F6A}
+.tm-map.gl + .tm-hint{display:block}
+.tm-map-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tm-map.gl svg,.tm-map.gl .tm-rel,.tm-map.gl .tm-region-line{display:none}
+.tm-map.gl .tm-node{transform:translate(-50%,0);padding:6px 12px;gap:6px;transition:opacity .3s ease}
+.tm-map.gl .tm-node i{display:none}
+.tm-map.gl .tm-node.off{opacity:.35}
+.tm-map.gl .tm-region{transform:translate(-50%,0)}
+.tm-rel3{position:absolute;transform:translate(-50%,-50%);padding:2px 8px;background:rgba(10,11,13,.85);color:#FF6A2B;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s ease}
+.tm-rel3.on{opacity:1}
+body.tm-locked{overflow:hidden}
 </style>
 <script src="assets/three.min.js"></script>
 <script src="assets/fi01-scene.js"></script>
-<script>document.documentElement.className = "js";</script>
-<script>document.documentElement.className = "js";</script>
-<script>document.documentElement.className = "js";</script>
 <script>document.documentElement.className = "js";</script>
 </head>
 <body>
@@ -350,20 +174,20 @@ header a[aria-label="True Machines, home"]{view-transition-name:tm-logo}
 <span aria-hidden="true" class="tm-rel t-label" style="left: 52.0%; top: 77.0%">grammar</span>
 <a class="tm-region t-label" href="#signals-intro" style="left: calc(0% + 20px); text-decoration: none">Signals</a>
 <p class="tm-mobintro t-body">What we read, published. A weekly newsletter on the AI field as it moves, and long-range editions that gather those signals into a view of the years ahead.</p>
-<a class="tm-node" href="#turingpost-korea" data-open="turingpost-korea" data-cap="The AI field, read every week in Korean." style="left: 13%; top: 30%"><i aria-hidden="true"></i><span class="t-label">01</span><span class="t-subhead">Turing Post Korea</span></a>
-<a class="tm-node" href="#future-insight" data-open="future-insight" data-cap="The home of 2035, read from the signals already here." style="left: 20%; top: 72%"><i aria-hidden="true"></i><span class="t-label">02</span><span class="t-subhead">Future Insight 01</span></a>
+<a class="tm-node" href="#turingpost-korea" data-open="turingpost-korea" data-cap="The AI field, read every week in Korean." style="left: 13%; top: 30%"><i aria-hidden="true"></i><span class="t-label">01</span><span class="t-subhead">Turing Post Korea</span><span class="tm-one t-small">The AI field, read every week in Korean.</span></a>
+<a class="tm-node" href="#future-insight" data-open="future-insight" data-cap="The home of 2035, read from the signals already here." style="left: 20%; top: 72%"><i aria-hidden="true"></i><span class="t-label">02</span><span class="t-subhead">Future Insight 01</span><span class="tm-one t-small">The home of 2035, read from the signals already here.</span></a>
 <span class="tm-region-line" style="left: 33.3%" aria-hidden="true"></span>
 <a class="tm-region t-label" href="#instruments-intro" style="left: calc(33.3% + 20px); text-decoration: none">Instruments</a>
 <p class="tm-mobintro t-body">Platforms for companies that hand real work to AI agents: the operations themselves, the language they share, and the check before anything lands.</p>
-<a class="tm-node" href="#refinery" data-open="refinery" data-cap="The whole company, refined into agents, from strategy to running systems." style="left: 50%; top: 24%"><i aria-hidden="true"></i><span class="t-label">01</span><span class="t-subhead">Re:finery</span></a>
-<a class="tm-node" href="#tessera" data-open="tessera" data-cap="A company speaks a language it has never written down. Tessera sets it down, tile by tile." style="left: 41%; top: 74%"><i aria-hidden="true"></i><span class="t-label">02</span><span class="t-subhead">Tessera</span></a>
-<a class="tm-node" href="#assay" data-open="assay" data-cap="Agents move fast. Assay holds every action true to a shared grammar before it lands." style="left: 63%; top: 72%"><i aria-hidden="true"></i><span class="t-label">03</span><span class="t-subhead">Assay</span></a>
+<a class="tm-node" href="#refinery" data-open="refinery" data-cap="The whole company, refined into agents, from strategy to running systems." style="left: 50%; top: 24%"><i aria-hidden="true"></i><span class="t-label">01</span><span class="t-subhead">Re:finery</span><span class="tm-one t-small">The whole company, refined into agents, from strategy to running systems.</span></a>
+<a class="tm-node" href="#tessera" data-open="tessera" data-cap="A company speaks a language it has never written down. Tessera sets it down, tile by tile." style="left: 41%; top: 74%"><i aria-hidden="true"></i><span class="t-label">02</span><span class="t-subhead">Tessera</span><span class="tm-one t-small">A company speaks a language it has never written down. Tessera sets it down, tile by tile.</span></a>
+<a class="tm-node" href="#assay" data-open="assay" data-cap="Agents move fast. Assay holds every action true to a shared grammar before it lands." style="left: 63%; top: 72%"><i aria-hidden="true"></i><span class="t-label">03</span><span class="t-subhead">Assay</span><span class="tm-one t-small">Agents move fast. Assay holds every action true to a shared grammar before it lands.</span></a>
 <span class="tm-region-line" style="left: 72%" aria-hidden="true"></span>
 <a class="tm-region t-label" href="#worlds-intro" style="left: calc(72% + 20px); text-decoration: none">Worlds</a>
 <p class="tm-mobintro t-body">Original characters and stories made with generative tools. The same test as everything else here: does it stay itself from one frame to the next?</p>
-<a class="tm-node" href="#kinxdred" data-open="kinxdred" data-cap="Two characters, one world, and every picture still them." style="left: 87%; top: 48%"><i aria-hidden="true"></i><span class="t-label">01</span><span class="t-subhead">KIN × DRED</span></a>
+<a class="tm-node" href="#kinxdred" data-open="kinxdred" data-cap="Two characters, one world, and every picture still them." style="left: 87%; top: 48%"><i aria-hidden="true"></i><span class="t-label">01</span><span class="t-subhead">KIN × DRED</span><span class="tm-one t-small">Two characters, one world, and every picture still them.</span></a>
 </nav>
-<p class="tm-cap t-body" aria-live="polite"><span class="t-label" style="color: #FF6A2B">Hover to read, click to open</span><span data-cap-text></span></p>
+<p class="tm-hint t-label">Point at a piece to see how it connects. Click to open it.</p>
 <div class="tm-intros"><div id="signals-intro" style="display: flex; flex-direction: column; gap: 10px"><p class="t-label" style="color: #9A9B95">Read every week, and read far</p><p class="t-body">What we read, published. A weekly newsletter on the AI field as it moves, and long-range editions that gather those signals into a view of the years ahead.</p></div><div id="instruments-intro" style="display: flex; flex-direction: column; gap: 10px"><p class="t-label" style="color: #9A9B95">Systems for work that runs on agents</p><p class="t-body">Platforms for companies that hand real work to AI agents: the operations themselves, the language they share, and the check before anything lands.</p></div><div id="worlds-intro" style="display: flex; flex-direction: column; gap: 10px"><p class="t-label" style="color: #9A9B95">Made with machines</p><p class="t-body">Original characters and stories made with generative tools. The same test as everything else here: does it stay itself from one frame to the next?</p></div></div>
 </div></section>
 <section aria-label="All work in detail"><div class="tm-wrap">
@@ -1118,7 +942,7 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
       Array.prototype.forEach.call(notes, function (li, j) { li.addEventListener('mouseenter', function () { clearInterval(noteTimer); Array.prototype.forEach.call(notes, function (x) { x.classList.remove('on'); }); li.classList.add('on'); }); });
     }
     body.querySelectorAll('[data-open]').forEach(function (el) { el.addEventListener('click', function (e) { e.preventDefault(); open(el.getAttribute('data-open')); }); });
-    if (!sheet.classList.contains('open')) { lastFocus = document.activeElement; sheet.classList.add('open'); document.body.classList.add('tm-locked'); }
+    if (!sheet.classList.contains('open')) { lastFocus = document.activeElement; sheet.classList.add('open'); document.body.classList.add('tm-locked'); if (window.TMMap) window.TMMap.pause(true); }
     sheet.querySelector('.tm-sheet-text').scrollTop = 0;
     sheet.querySelector('[data-close]').focus({ preventScroll: true });
     if (push) history.pushState({ tm: id }, '', '#' + id);
@@ -1128,7 +952,7 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
   function close(fromPop) {
     if (!sheet.classList.contains('open')) return;
     stopVis(); current = null;
-    sheet.classList.remove('open'); sheet.classList.remove('paper'); document.body.classList.remove('tm-locked');
+    sheet.classList.remove('open'); sheet.classList.remove('paper'); document.body.classList.remove('tm-locked'); if (window.TMMap) window.TMMap.pause(false);
     document.title = TITLE;
     if (!fromPop) history.pushState({}, '', location.pathname);
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
@@ -1175,6 +999,214 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
 
   var first = location.hash.slice(1);
   if (ids.indexOf(first) >= 0) { history.replaceState({ tm: first }, '', '#' + first); show(first, false); }
+})();
+</script>
+<script>
+/* Work map: one field. Signals arrive, pass through each piece of work, and leave as something made.
+   Stations are drawn in three.js; names are HTML placed over them so they stay text. */
+(function () {
+  var map = document.querySelector('.tm-map');
+  if (!map || !window.THREE) return;
+  if (window.matchMedia('(max-width: 760px)').matches) return;
+  var T = window.THREE;
+  var canvas = document.createElement('canvas');
+  canvas.className = 'tm-map-gl'; canvas.setAttribute('aria-hidden', 'true');
+  var renderer;
+  try { renderer = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false }); } catch (e) { return; }
+  map.insertBefore(canvas, map.firstChild);
+  map.classList.add('gl');
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setClearColor(0x0A0B0D, 1);
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var scene = new T.Scene();
+  var camera = new T.PerspectiveCamera(30, 1, 0.1, 200);
+  var world = new T.Group(); scene.add(world);
+  var INK = new T.Color(0xECEBE6), ORANGE = new T.Color(0xFF6A2B), KIN = new T.Color(0xF2E33A), DRED = new T.Color(0x6B5BD6);
+
+  var S = {
+    'turingpost-korea': new T.Vector3(-8.0, 1.9, 0),
+    'future-insight': new T.Vector3(-4.2, -1.7, 0.4),
+    'refinery': new T.Vector3(-0.2, 2.4, -0.4),
+    'tessera': new T.Vector3(0.6, -1.9, 0.6),
+    'assay': new T.Vector3(4.4, 0.2, 0.3),
+    'kinxdred': new T.Vector3(8.2, 1.6, 0)
+  };
+  var stations = {};
+  function wire(geo, op) { return new T.LineSegments(new T.EdgesGeometry(geo), new T.LineBasicMaterial({ color: 0xECEBE6, transparent: true, opacity: op })); }
+  function station(id) { var g = new T.Group(); g.position.copy(S[id]); world.add(g); stations[id] = { g: g, mats: [], hot: 0 }; return g; }
+  function track(id, obj) { obj.traverse(function (o) { if (o.material) stations[id].mats.push({ m: o.material, base: o.material.opacity, col: o.material.color ? o.material.color.clone() : null }); }); return obj; }
+
+  /* Turing Post Korea: a stack of issues; the top one turns every few seconds */
+  var tp = station('turingpost-korea'), pages = [];
+  for (var i = 0; i < 9; i++) {
+    var pg = track('turingpost-korea', wire(new T.PlaneGeometry(1.5, 1.9), 0.18 + i * 0.05));
+    var piv = new T.Group(); piv.position.set(-0.75, 0, -i * 0.07); pg.position.x = 0.75; piv.add(pg); piv.rotation.y = 0.5; tp.add(piv); pages.push(piv);
+  }
+  /* Future Insight: five lines that loose signals gather onto */
+  var fi = station('future-insight'), fiLines = [];
+  for (var l = 0; l < 5; l++) {
+    var g5 = new T.BufferGeometry().setFromPoints([new T.Vector3(-1.4, 0, 0), new T.Vector3(1.6, 0, 0)]);
+    var ln = new T.Line(g5, new T.LineBasicMaterial({ color: 0xECEBE6, transparent: true, opacity: 0.35 }));
+    ln.position.y = (l - 2) * 0.32; fi.add(track('future-insight', ln)); fiLines.push(ln);
+  }
+  /* Re:finery: fins that rehearse an arrangement, then settle into it */
+  var rf = station('refinery'), FN = 18, fins = [];
+  for (var f = 0; f < FN; f++) {
+    var fin = track('refinery', wire(new T.BoxGeometry(0.05, 1.1, 0.45), 0.55)); rf.add(fin); fins.push(fin);
+  }
+  /* Tessera: tiles set one by one into a surface */
+  var ts = station('tessera'), tiles = [];
+  for (var tx = 0; tx < 7; tx++) for (var tz = 0; tz < 5; tz++) {
+    var tile = track('tessera', wire(new T.PlaneGeometry(0.28, 0.28), 0.5));
+    tile.rotation.x = -Math.PI / 2; tile.userData = { x: (tx - 3) * 0.32, z: (tz - 2) * 0.32, k: tx * 5 + tz, r: Math.random() };
+    ts.add(tile); tiles.push(tile);
+  }
+  ts.rotation.x = 0.35;
+  /* Assay: a glass plane; needles arrive askew and leave true */
+  var as = station('assay');
+  var pane = track('assay', wire(new T.PlaneGeometry(1.7, 2.0), 0.6)); pane.rotation.y = Math.PI / 2; as.add(pane);
+  var needles = [];
+  for (var n = 0; n < 22; n++) {
+    var nd = track('assay', wire(new T.BoxGeometry(0.02, 0.5, 0.02), 0.6)); nd.userData = { o: n / 22, y: (Math.random() - 0.5) * 1.5, z: (Math.random() - 0.5) * 1.2, a: Math.random() * 6.28, bad: Math.random() < 0.1 };
+    as.add(nd); needles.push(nd);
+  }
+  /* KIN × DRED: two characters in one world, each staying itself */
+  var kd = station('kinxdred');
+  var ring = track('kinxdred', new T.LineSegments(new T.EdgesGeometry(new T.TorusGeometry(1.25, 0.004, 3, 64)), new T.LineBasicMaterial({ color: 0xECEBE6, transparent: true, opacity: 0.35 })));
+  ring.rotation.x = 1.25; kd.add(ring);
+  function orb(col) {
+    var N = 700, p = new Float32Array(N * 3);
+    for (var k = 0; k < N; k++) { var u = Math.random() * 2 - 1, th = Math.random() * 6.283, s = Math.sqrt(1 - u * u), r = 0.42 * Math.cbrt(Math.random()); p[k * 3] = Math.cos(th) * s * r; p[k * 3 + 1] = u * r * 1.25; p[k * 3 + 2] = Math.sin(th) * s * r; }
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p, 3));
+    return new T.Points(g, new T.PointsMaterial({ color: col, size: 0.035, transparent: true, opacity: 0.9, depthWrite: false }));
+  }
+  var oKin = track('kinxdred', orb(KIN)), oDred = track('kinxdred', orb(DRED)); kd.add(oKin, oDred);
+
+  /* streams: particles flow along each relation, so direction is visible as motion */
+  var REL = [
+    { a: null, b: 'turingpost-korea', from: new T.Vector3(-11.5, 3.2, -1.5), n: 260 },
+    { a: 'turingpost-korea', b: 'future-insight', label: 'gathered', lt: 0.5, n: 200 },
+    { a: 'future-insight', b: 'refinery', label: 'shapes what we build', lt: 0.4, n: 220 },
+    { a: 'refinery', b: 'tessera', label: 'speaks in', lt: 0.82, n: 160 },
+    { a: 'refinery', b: 'assay', label: 'checked by', n: 160 },
+    { a: 'tessera', b: 'assay', label: 'grammar for', n: 140 },
+    { a: 'assay', b: 'kinxdred', label: 'made with what holds', n: 220 }
+  ];
+  var curves = [], total = 0;
+  REL.forEach(function (r, ri) {
+    var p0 = r.from || S[r.a], p1 = S[r.b];
+    var mid = p0.clone().lerp(p1, 0.5); mid.y += 0.9 * (ri % 2 ? -1 : 1); mid.z += 0.8;
+    r.curve = new T.CatmullRomCurve3([p0.clone(), mid, p1.clone()]);
+    r.pts = r.curve.getSpacedPoints(160);
+    r.start = total; total += r.n;
+  });
+  var pos = new Float32Array(total * 3), col = new Float32Array(total * 3), P = [];
+  REL.forEach(function (r, ri) { for (var k = 0; k < r.n; k++) P.push({ r: ri, u: Math.random(), sp: 0.05 + Math.random() * 0.06, j: [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5] }); });
+  var pg2 = new T.BufferGeometry();
+  pg2.setAttribute('position', new T.BufferAttribute(pos, 3)); pg2.setAttribute('color', new T.BufferAttribute(col, 3));
+  var dots = new T.Points(pg2, new T.PointsMaterial({ size: 0.045, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false, blending: T.AdditiveBlending }));
+  world.add(dots);
+
+  /* html labels */
+  var nodes = {}; map.querySelectorAll('.tm-node').forEach(function (a) { nodes[a.getAttribute('data-open')] = a; });
+  var rels = REL.filter(function (r) { return r.label; }).map(function (r) {
+    var s = document.createElement('span'); s.className = 'tm-rel3 t-label'; s.setAttribute('aria-hidden', 'true'); s.textContent = r.label; map.appendChild(s); r.el = s; return r;
+  });
+  var regions = {}; map.querySelectorAll('.tm-region').forEach(function (a) { regions[a.textContent.trim().toLowerCase()] = a; });
+  var hot = null;
+  Object.keys(nodes).forEach(function (id) {
+    var a = nodes[id];
+    a.addEventListener('mouseenter', function () { hot = id; }); a.addEventListener('focus', function () { hot = id; });
+    a.addEventListener('mouseleave', function () { if (hot === id) hot = null; }); a.addEventListener('blur', function () { if (hot === id) hot = null; });
+  });
+
+  /* pointer: hover stations in 3D too */
+  var ray = new T.Raycaster(), mouse = new T.Vector2(), inside = false, px = 0, py = 0;
+  map.addEventListener('pointermove', function (e) {
+    var r = map.getBoundingClientRect(); px = (e.clientX - r.left) / r.width * 2 - 1; py = -((e.clientY - r.top) / r.height * 2 - 1); inside = true;
+    mouse.set(px, py); ray.setFromCamera(mouse, camera);
+    var best = null, bd = 1e9;
+    Object.keys(S).forEach(function (id) { var wp = stations[id].g.getWorldPosition(new T.Vector3()); var d = ray.ray.distanceToPoint(wp); if (d < 1.3 && d < bd) { bd = d; best = id; } });
+    if (e.target === canvas) { hot = best; canvas.style.cursor = best ? 'pointer' : ''; }
+  });
+  map.addEventListener('pointerleave', function () { inside = false; hot = null; });
+  canvas.addEventListener('click', function () { if (hot && nodes[hot]) nodes[hot].click(); });
+
+  var w = 0, h = 0, t = 0, last = performance.now(), raf = 0, visible = true, v3 = new T.Vector3();
+  function resize() {
+    var r = map.getBoundingClientRect(); w = r.width; h = r.height;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    var half = 11.2, dist = half / (Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
+    camera.position.set(0, 2.2, Math.max(dist, 17)); camera.lookAt(0, 0.4, 0); camera.updateProjectionMatrix();
+  }
+  function project(p, out) { v3.copy(p).applyMatrix4(world.matrixWorld).project(camera); out.x = (v3.x + 1) / 2 * w; out.y = (1 - v3.y) / 2 * h; return out; }
+  function sm(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+  var tmp = { x: 0, y: 0 };
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    if (!visible) { last = now; return; }
+    var dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; t += dt * (reduced ? 0.25 : 1);
+    world.rotation.y += ((inside ? px * 0.05 : Math.sin(t * 0.1) * 0.03) - world.rotation.y) * 0.05;
+    world.rotation.x += ((inside ? -py * 0.025 : 0) - world.rotation.x) * 0.05;
+    world.updateMatrixWorld();
+    /* station motion */
+    var turn = (t % 3.2) / 3.2;
+    pages.forEach(function (p, i) { p.rotation.y = i === 0 ? 0.5 - Math.PI * 0.9 * sm(0.2, 0.75, turn) : 0.5 + i * 0.02; });
+    var rh = (Math.sin(t * 0.35) + 1) / 2;
+    fins.forEach(function (fn, i) {
+      var c = (i - (FN - 1) / 2) / FN, a1 = c * 3.2;
+      var x0 = c * 2.0, z0 = 0, x1 = Math.sin(a1) * 0.95, z1 = Math.cos(a1) * 0.95 - 0.8;
+      fn.position.set(x0 + (x1 - x0) * rh, 0, z0 + (z1 - z0) * rh); fn.rotation.y = -a1 * rh;
+    });
+    tiles.forEach(function (tl) { var d = tl.userData, ph = ((t * 0.18 + d.k / 35) % 1), set = sm(0.15, 0.4, ph); tl.position.set(d.x, (1 - set) * (0.6 + d.r * 0.6), d.z + (1 - set) * 0.3); tl.rotation.z = (1 - set) * d.r * 3; });
+    needles.forEach(function (nd) {
+      var d = nd.userData, u = (t * 0.12 + d.o) % 1, x = (u - 0.5) * 3.4, k = sm(-0.4, 0.05, x);
+      if (d.bad && x > 0) { nd.position.set(-x * 0.6, d.y - x * x * 1.6, d.z); nd.rotation.set(x * 3, 0, d.a + x * 2); }
+      else { nd.position.set(x, d.y, d.z); nd.rotation.set((1 - k) * Math.sin(d.a) * 1.4, 0, (1 - k) * Math.cos(d.a) * 1.4); }
+      nd.scale.setScalar(sm(0, 0.08, u) * sm(1, 0.9, u));
+    });
+    oKin.position.set(Math.cos(t * 0.5) * 0.55, 0.08, Math.sin(t * 0.5) * 0.55); oDred.position.set(-Math.cos(t * 0.5) * 0.55, -0.08, -Math.sin(t * 0.5) * 0.55);
+    oKin.rotation.y = t * 0.3; oDred.rotation.y = -t * 0.3;
+    /* highlight */
+    var links = {}; if (hot) REL.forEach(function (r, ri) { if (r.a === hot || r.b === hot) links[ri] = 1; });
+    Object.keys(stations).forEach(function (id) {
+      var s = stations[id], on = hot === id ? 1 : 0, dim = hot && !on ? 1 : 0;
+      s.hot += (on - s.hot) * 0.12; s.dim = (s.dim || 0) + (dim - (s.dim || 0)) * 0.12;
+      s.mats.forEach(function (m) { m.m.opacity = m.base * (1 + 0.6 * s.hot) * (1 - 0.65 * s.dim); if (m.col && m.col.equals(INK)) m.m.color.copy(INK).lerp(ORANGE, s.hot); });
+      s.g.scale.setScalar(1 + 0.06 * s.hot);
+    });
+    /* particles */
+    for (var i = 0; i < P.length; i++) {
+      var q = P[i], r = REL[q.r]; q.u += q.sp * dt * (reduced ? 0.3 : 1); if (q.u > 1) q.u -= 1;
+      var fpos = q.u * 159, i0 = Math.floor(fpos), fr = fpos - i0, a = r.pts[i0], b = r.pts[Math.min(159, i0 + 1)];
+      var spread = q.r === 0 ? 0.9 : 0.18 * Math.sin(q.u * Math.PI) + 0.02;
+      pos[i * 3] = a.x + (b.x - a.x) * fr + q.j[0] * spread; pos[i * 3 + 1] = a.y + (b.y - a.y) * fr + q.j[1] * spread; pos[i * 3 + 2] = a.z + (b.z - a.z) * fr + q.j[2] * spread;
+      var lit = hot ? (links[q.r] ? 1 : 0.18) : 0.55, fade = sm(0, 0.08, q.u) * sm(1, 0.9, q.u);
+      var c = q.r === 6 ? (q.u > 0.6 ? (i % 2 ? KIN : DRED) : INK) : (hot && links[q.r] ? ORANGE : INK);
+      col[i * 3] = c.r * lit * fade; col[i * 3 + 1] = c.g * lit * fade; col[i * 3 + 2] = c.b * lit * fade;
+    }
+    pg2.attributes.position.needsUpdate = true; pg2.attributes.color.needsUpdate = true;
+    renderer.render(scene, camera);
+    /* labels follow their stations */
+    Object.keys(nodes).forEach(function (id) {
+      var above = id === 'refinery', p = S[id].clone(); p.y += above ? 0.85 : -1.45; project(p, tmp);
+      var a = nodes[id]; a.style.left = tmp.x + 'px'; a.style.top = tmp.y + 'px'; a.classList.toggle('above', above); a.classList.toggle('on', hot === id); a.classList.toggle('off', !!hot && hot !== id);
+    });
+    rels.forEach(function (r) {
+      var on = hot && (r.a === hot || r.b === hot);
+      project(r.curve.getPoint(r.lt || 0.5), tmp); r.el.style.left = tmp.x + 'px'; r.el.style.top = tmp.y + 'px'; r.el.classList.toggle('on', !!on); r.el.classList.toggle('off', !!hot && !on);
+    });
+    var grp = { signals: ['turingpost-korea', 'future-insight'], instruments: ['refinery', 'tessera', 'assay'], worlds: ['kinxdred'] };
+    Object.keys(regions).forEach(function (k) {
+      var ids = grp[k]; if (!ids) return; var c = new T.Vector3(); ids.forEach(function (id) { c.add(S[id]); }); c.multiplyScalar(1 / ids.length); c.y = 3.6; project(c, tmp);
+      regions[k].style.left = tmp.x + 'px'; regions[k].style.top = '24px';
+    });
+  }
+  resize(); window.addEventListener('resize', resize);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { rootMargin: '100px' }).observe(map);
+  raf = requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', function () { visible = !document.hidden; });
+  window.TMMap = { pause: function (p) { visible = !p; } };
 })();
 </script>
 </body>

@@ -43,10 +43,6 @@ a:focus-visible,button:focus-visible{outline:3px solid #FF6A2B;outline-offset:4p
 .tm-verb:hover,.tm-verb.on{color:#FF6A2B;text-decoration-color:#FF6A2B}
 .tm-steps button{appearance:none;border:0;padding:12px 0;background:none;cursor:pointer;flex:1;display:flex;align-items:center}
 .tm-steps button span{display:block;width:100%;height:2px;transition:background .6s ease}
-.tm-lately{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px}
-.tm-lately .tm-card:first-child{padding:36px;gap:18px}
-@media (max-width:1000px){.tm-lately{grid-template-columns:1fr 1fr}.tm-lately .tm-card:first-child{grid-column:1 / -1}}
-@media (max-width:560px){.tm-lately{grid-template-columns:1fr}}
 @view-transition{navigation:auto}
 header a[aria-label="True Machines, home"]{view-transition-name:tm-logo}
 </style>
@@ -78,7 +74,7 @@ header a[aria-label="True Machines, home"]{view-transition-name:tm-logo}
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
 <p class="t-subhead" style="margin: 0; max-width: 540px; color: #C9CAC4; text-wrap: pretty">We <button type="button" class="tm-verb" data-verb="read">read</button> where intelligence is going, <button type="button" class="tm-verb" data-verb="make">make</button> things with it, and <button type="button" class="tm-verb" data-verb="build">build</button> the systems that keep it right. Some of it we publish. Some of it we ship. Some of it stays inside the companies we work with.</p>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
-<a class="tm-ghost" href="#now">See the work</a>
+<a class="tm-ghost" href="projects.html">See the work</a>
 </div>
 </div>
 </div>
@@ -115,40 +111,6 @@ header a[aria-label="True Machines, home"]{view-transition-name:tm-logo}
 </div>
 </section>
 
-<section id="now" style="border-top: 1px solid rgba(236,235,230,0.12)">
-<div style="max-width: 1200px; margin: 0 auto; padding: 88px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px">
-<h2 class="t-section" style="margin: 0">Lately</h2>
-<a class="tm-ghost" href="projects.html">All work</a>
-</div>
-<div class="tm-lately">
-<a class="tm-card" href="https://turingpost.co.kr/" target="_blank" rel="noopener">
-<span class="t-label" style="color: #FF6A2B">Signals · 01</span>
-<h3 class="t-heading" style="margin: 0">Turing Post Korea</h3>
-<p class="t-body" style="margin: 0; color: #C9CAC4">Every week, the AI field read in Korean: the models, the agents, the companies, and what it all means here.</p>
-<span class="t-small" style="margin-top: auto; color: #ECEBE6">Read the newsletter ↗</span>
-</a>
-<a class="tm-card" href="future-insight-01.html">
-<span class="t-label" style="color: #FF6A2B">Signals · 02</span>
-<h3 class="t-subhead" style="margin: 0">Future Insight 01</h3>
-<p class="t-body" style="margin: 0; color: #C9CAC4">The home of 2035, read from the signals already here.</p>
-<span class="t-small" style="margin-top: auto; color: #ECEBE6">Open the scan →</span>
-</a>
-<a class="tm-card" href="projects.html#refinery">
-<span class="t-label" style="color: #FF6A2B">Instruments · 01</span>
-<h3 class="t-subhead" style="margin: 0">Re:finery</h3>
-<p class="t-body" style="margin: 0; color: #C9CAC4">The whole company, refined into agents, from strategy to running systems.</p>
-<span class="t-small" style="margin-top: auto; color: #ECEBE6">Read more →</span>
-</a>
-<a class="tm-card" href="https://www.kinxdred.com/" target="_blank" rel="noopener">
-<span class="t-label" style="color: #FF6A2B">Worlds · 01</span>
-<h3 class="t-subhead" style="margin: 0">KIN × DRED</h3>
-<p class="t-body" style="margin: 0; color: #C9CAC4">Two characters, one world, and every picture still them.</p>
-<span class="t-small" style="margin-top: auto; color: #ECEBE6">Enter the world ↗</span>
-</a>
-</div>
-</div>
-</section>
 <section style="position: relative; min-height: 820px; display: flex; align-items: center">
 <canvas data-tm="field" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
 <div style="position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; padding: 88px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 36px">
