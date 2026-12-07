@@ -215,7 +215,7 @@
             ['near', 'far', 'deep'].map(function (k) { return '<div class="cc" data-n="' + HZ[k] + '">' + L.filter(function (n) { return n.kind === k; }).map(chip).join('') + '</div>'; }).join('') + '</div>'; }).join('') +
         '<div class="tr u"><div class="ta"><button type="button" data-go="under"><b>U</b><span>Underneath: technology and research</span></button></div><div class="cc wide" data-n="Technology and research">' + D.under.nodes.map(chip).join('') + '</div></div></div>' +
         '<p class="tip" data-tip-out>Point at a number to see its title. Filled numbers are questions you have marked.</p>' +
-        '<div class="ends"><span>All of it leads to</span>' + D.scen.map(function (o) { return '<button type="button" data-go="home-' + o.key + '" style="--h:' + o.hue + (D.img['home-' + o.key] ? ';background-image:url(' + D.img['home-' + o.key] + ')' : '') + '"><b>' + esc(o.name) + '</b></button>'; }).join('') + '</div></div>';
+        '<div class="ends"><span>All of it leads to</span>' + D.scen.map(function (o) { return '<button type="button" data-go="home-' + o.key + '" style="--h:' + o.hue + (D.img['home-' + o.key] ? ';background-image:url(' + D.img['home-' + o.key] + ')' : '') + '"><b>' + esc(o.name) + '</b></button>'; }).join('') + '</div><p class="tip" style="margin-top:32px;font-size:12px;color:var(--text-3)">© 2026 True Machines. All rights reserved.</p></div>';
     },
     area: function (s) {
       var A = area(s.a), o = '<div class="split">' + pic('a' + A.n, D.chapalt[A.n]) + '<div class="split-txt"><p class="eyebrow">Area ' + A.n + ' of ' + D.areas.length + '</p><h1 class="h1a">' + esc(A.title) + '</h1><p class="lead">' + esc(A.lead) + '</p><div class="toc2"><div>', first = null;
