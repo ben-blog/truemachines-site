@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Four futures for how AI changes shared places. Play Street Score and read the research, scenarios and AI concepts.">
+  <link rel="canonical" href="https://truemachines.ai/research/gathering-2035/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI and the Spaces of Gathering, 2035 · True Machines">
+  <meta property="og:description" content="Four futures for how AI changes shared places. Play Street Score and read the research, scenarios and AI concepts.">
+  <meta property="og:url" content="https://truemachines.ai/research/gathering-2035/">
+  <meta property="og:image" content="https://truemachines.ai/research/gathering-2035/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sketch of two spectators experiencing different layers of the same stadium.">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>AI and the Spaces of Gathering, 2035 · True Machines</title>
+  <link rel="icon" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../assets/color.css">
+  <link rel="stylesheet" href="../../assets/site-chrome.css">
+  <link rel="stylesheet" href="gathering.css">
+  <script src="street-score.js" defer></script>
+</head>
+<body class="report-page">
+  <a class="skip" href="#contents">Skip to content</a>
+  <header class="gathering-header">
+    <div class="tm-primary">
+      <a class="tm-brand" href="../../" aria-label="True Machines, home">true machines</a>
+      <nav class="tm-primary-links" aria-label="Primary">
+        <a href="../../projects.html#signals-intro" aria-label="Work, Signals">Work</a>
+        <a href="../../future-insight-home.html">Future Insight</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contents" data-theme="paper">
+    <div class="issue-wrap">
+      <section class="issue-opening" aria-labelledby="issue-title">
+        <div>
+          <p class="eyebrow">Future Insight · Research report</p>
+          <h1 id="issue-title">AI and the Spaces of Gathering, <em>2035</em></h1>
+        </div>
+        <div class="opening-copy">
+          <p>Who gets to change what happens in a place? Four futures for the stadium, the street, the memorial and the running crew.</p>
+          <div class="button-row">
+            <a class="issue-action primary" href="#street-score">Try Street Score</a>
+            <a class="issue-action" href="#report">Read the report</a>
+          </div>
+        </div>
+        <figure>
+          <img src="assets/one-seat.webp" width="1500" height="750" alt="In the same stadium seats, two spectators share the field. One opens an official pitch trace in glasses, and the other hears fan commentary through an earbud.">
+          <figcaption><strong>One place, different experiences.</strong> A layer connects content or an action to a place, with rules for who can open it and what it can do.</figcaption>
+        </figure>
+      </section>
+
+      <section class="issue-band street-demo" id="street-score" aria-labelledby="demo-title">
+        <header class="demo-heading">
+          <div>
+            <p class="eyebrow">Hongdae · Interactive scenario</p>
+            <h2 id="demo-title">Street Score</h2>
+            <p>Two listeners offer rhythms. The busker can use them in the set. Try what happens when the wall steward withdraws projection permission.</p>
+          </div>
+          <div class="utility">
+            <label class="check"><input type="checkbox" id="sound"> Play sound</label>
+            <button type="button" id="reset">Reset</button>
+          </div>
+        </header>
+        <noscript><p>The demo requires JavaScript. The same sequence is illustrated in <a href="assets/gathering-2035-report.pdf#page=79">One wall, three states</a> in the report.</p></noscript>
+        <div id="street-score-engine" hidden>
+<div class="workspace">
+  <figure class="frame">
+    <div class="drawing" id="drawing" data-frame="off">
+      <img src="assets/wall-states.webp" alt="" aria-hidden="true">
+    </div>
+    <figcaption aria-live="polite">
+      <strong id="scene-title"></strong>
+      <p id="scene-description"></p>
+    </figcaption>
+    <div class="metrics">
+      <dl class="metric"><dt class="label">Wall projection</dt><dd id="wall-status"></dd></dl>
+      <dl class="metric"><dt class="label">Live speaker</dt><dd id="speaker-status"></dd></dl>
+      <dl class="metric"><dt class="label">Wall bars used</dt><dd id="wall-bars"></dd></dl>
+    </div>
+  </figure>
+  <section class="controls" aria-label="Performance controls">
+    <div class="group" aria-labelledby="audience-title">
+      <div class="group-title"><h3 id="audience-title">Audience</h3></div>
+      <div class="sources">
+        <div class="source">
+          <strong>Listener A</strong><p id="status-a"></p>
+          <label class="check"><input type="checkbox" id="replay-a" checked> Allow replay</label>
+          <button type="button" id="offer-a">Offer rhythm A</button>
+        </div>
+        <div class="source">
+          <strong>Listener B</strong><p id="status-b"></p>
+          <label class="check"><input type="checkbox" id="replay-b"> Allow replay</label>
+          <button type="button" id="offer-b">Offer rhythm B</button>
+        </div>
+      </div>
+    </div>
+    <div class="group" aria-labelledby="performer-title">
+      <div class="group-title"><h3 id="performer-title">Performer</h3><span class="badge" id="set-status"></span></div>
+      <div class="actions">
+        <button type="button" id="cue" class="primary">Cue next bar</button>
+        <button type="button" id="advance">Advance one bar</button>
+        <button type="button" id="end">End set</button>
+      </div>
+      <p class="detail">Cue brings offered loops in on the next downbeat. Each action steps the set by one bar.</p>
+    </div>
+    <div class="group" aria-labelledby="steward-title">
+      <div class="group-title"><h3 id="steward-title">Wall steward</h3><span class="badge" id="permit-status"></span></div>
+      <div class="actions"><button type="button" id="revoke">Revoke wall permit</button><button type="button" id="restore">Restore wall permit</button></div>
+      <p class="detail" id="permit-detail"></p>
+    </div>
+  </section>
+</div>
+
+<section class="ledger" aria-label="Layer market record">
+  <div>
+    <h3>Running record</h3>
+    <p class="detail">The last six events. Wall bars are the usage measure for settlement.</p>
+    <ol id="events" aria-label="Recent events"></ol>
+  </div>
+  <div>
+    <h3>Replay</h3>
+    <p id="replay-summary" aria-live="polite"></p>
+    <ul id="replay-list"></ul>
+    <button type="button" id="preview-replay" hidden>Listen to replay</button>
+  </div>
+</section>
+</div>
+        <div class="layer-reading">
+          <h3>What the Layer Market changes</h3>
+          <p>The wall steward controls projection. The performer chooses the live mix. Each listener controls reuse of their own rhythm. When the wall permit ends, only that output stops. Usage records show what the wall delivered, while replay permissions determine what can be heard again.</p>
+        </div>
+      </section>
+
+      <section class="issue-band" id="worlds" aria-labelledby="worlds-title">
+        <header class="section-heading">
+          <p class="eyebrow">2035 scenarios</p>
+          <h2 id="worlds-title">Four worlds</h2>
+          <p>The scenarios change who composes an experience and whether people need to share a place to take part.</p>
+        </header>
+        <div class="worlds">
+          <article><p class="eyebrow">Jamsil · One place</p><h3>The Split Stand</h3><p>A stadium editor decides which calls can run through each seating section.</p></article>
+          <article><p class="eyebrow">Hongdae · One place</p><h3>The Corner Has a Chorus</h3><p>People on a street offer loops, and a busker cues a shared performance across the corner.</p></article>
+          <article><p class="eyebrow">Korean coast and New York · Multiple places</p><h3>A Place at the Table</h3><p>A memorial facilitator gives a remote relative an active role in the ceremony.</p></article>
+          <article><p class="eyebrow">Seoul and Busan · Multiple places</p><h3>A Relay in Two Cities</h3><p>Two crews change a route and agree when the next leg can start.</p></article>
+        </div>
+      </section>
+
+      <section class="issue-band report" id="report" aria-labelledby="report-title">
+        <div>
+          <p class="eyebrow">Research report · 152 pages</p>
+          <h2 id="report-title">Read the report</h2>
+          <p>Eight chapters trace the signals, critical uncertainties and layer market through four illustrated worlds and AI concepts.</p>
+        </div>
+        <div class="button-row">
+          <a class="issue-action primary" href="assets/gathering-2035-report.pdf">Full report (PDF)</a>
+          <a class="issue-action" href="assets/pathway-validation.pdf">Pathway checks (PDF)</a>
+        </div>
+      </section>
+      <footer class="issue-footer"><a href="../../projects.html#signals-intro">More from Signals</a><a href="../home-2035/">The Evolution of Intelligent Home Appliances 2035</a></footer>
+    </div>
+  </main>
+</body>
+</html>
