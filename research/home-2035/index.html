@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Evolution of Intelligent Home Appliances 2035 · True Machines</title>
+  <meta name="description" content="The 2027 foresight report from True Machines. Read twelve scenarios for 2035, follow the evidence, and explore how a composable home changes as people come and go.">
+  <link rel="canonical" href="https://truemachines.ai/research/home-2035/">
+  <link rel="icon" href="../../assets/favicon.svg">
+  <meta property="og:title" content="The Evolution of Intelligent Home Appliances 2035 · 2027 Edition">
+  <meta property="og:description" content="What changes when a home can move, learn and make room for new people?">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://truemachines.ai/research/home-2035/">
+  <meta property="og:image" content="https://truemachines.ai/research/home-2035/assets/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="issue.css">
+  <script type="module" src="explore.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span>True Machines</a>
+    <nav aria-label="True Machines"><a href="../../projects.html#signals-intro">Work / Signals</a><a href="../../future-insight-home.html">Future Insight</a></nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="issue-title">
+    <div class="title-block">
+      <p class="label">2027 Edition</p>
+      <h1 id="issue-title">The Evolution of Intelligent Home Appliances <em>2035</em></h1>
+      <p class="dek">Twelve stories about what changes when a home can move, learn and make room for new people.</p>
+      <div class="actions"><a class="action primary" href="#composable-home">Try the home</a><a class="action" href="#report">Read the report</a></div>
+    </div>
+    <figure><img class="sketch" src="assets/cover.webp" width="1200" height="400" alt="Three pencil sections of the same apartment building show a shared room bay at different docking positions."><figcaption class="fig-note">The Moving Commons · Rotterdam, 2035</figcaption></figure>
+  </section>
+
+  <section class="band" id="composable-home" aria-labelledby="lab-title">
+    <header class="section-heading">
+      <p class="label">Composable Home</p>
+      <h2 id="lab-title">A teammate checks out. What does the house do?</h2>
+      <p class="dek">In this 2035 simulation, invite a friend or a teammate into the home. Then try their key before and after they leave.</p>
+    </header>
+    <noscript><p>The interactive controls need JavaScript. The arrival, departure and operating choices are described in <a href="#the-moving-commons">The Moving Commons</a> and on pages 122–123 of the full report.</p></noscript>
+    <div class="lab" id="lab-controls" hidden>
+      <div>
+        <fieldset class="toolbar"><legend>View</legend>
+          <button type="button" data-view="sketch" aria-pressed="true">Sketch</button>
+          <button type="button" data-view="plan" aria-pressed="false">Plan</button>
+          <button type="button" data-view="3d" aria-pressed="false">3D</button>
+        </fieldset>
+        <div id="scene-stage" class="scene-stage">
+          <figure class="sketch-view" id="sketch-view"><img class="sketch" src="assets/the-moving-commons.webp" alt="The movable bay beside a fixed service spine, with a ghosted position on the far side." width="1350" height="675"></figure>
+          <div class="floor-plan" id="floor-plan" role="group" aria-label="Select a room on the plan" hidden></div>
+          <div class="scene-host" id="scene" hidden></div>
+          <div class="room-labels" id="room-labels" hidden></div>
+        </div>
+        <p id="view-message" class="lab-copy" role="status"></p>
+        <p id="house-change" class="lab-copy" role="status">The spare room and flex room are ready for the next booking.</p>
+      </div>
+      <div>
+        <fieldset class="toolbar"><legend>Household</legend>
+          <button type="button" class="actor" data-person="owner" aria-pressed="true">Safa <small>Resident</small></button>
+          <button type="button" class="actor" data-person="friend" aria-pressed="false">Leila <small>Friend</small></button>
+          <button type="button" class="actor" data-person="team" aria-pressed="false">Ren <small>Teammate</small></button>
+        </fieldset>
+        <div class="member-control"><strong id="member-status">Safa · Resident</strong><button type="button" class="lab-button" id="change-member" hidden>Join the household</button></div>
+        <label class="field"><span>Room</span><select id="room-select"></select></label>
+        <dl class="permissions" id="permission-list">
+          <div><dt>Entry <strong></strong></dt><dd><p></p></dd></div>
+          <div><dt>Device controls <strong></strong></dt><dd><p></p></dd></div>
+          <div><dt>Records <strong></strong></dt><dd><p></p></dd></div>
+        </dl>
+        <div class="lab-end"><button type="button" class="lab-button" id="try-key">Try the key</button><button type="button" class="lab-button" id="reset-home">Reset home</button></div>
+        <p id="access-result" class="result" role="status"></p>
+      </div>
+      <section id="checkout" class="checkout" aria-labelledby="checkout-title" hidden>
+        <h3 id="checkout-title">After Ren leaves</h3>
+        <p>The key has expired. The provider still runs the dock. Compare two ways the next booking could work.</p>
+        <div class="toolbar" role="group" aria-label="Post-checkout options">
+          <button type="button" data-route="transfer" aria-pressed="false">Transfer operating rights</button>
+          <button type="button" data-route="park" aria-pressed="false">Keep the bay in place</button>
+        </div>
+        <div class="outcome" id="outcome" hidden>
+          <figure><img class="sketch" id="outcome-art" alt=""><figcaption class="fig-note" id="outcome-caption"></figcaption></figure>
+          <dl aria-live="polite">
+            <dt>Who operates the dock</dt><dd id="outcome-operator"></dd>
+            <dt>What happens to the room</dt><dd id="outcome-space"></dd>
+            <dt>When this path makes sense</dt><dd id="outcome-why"></dd>
+          </dl>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="band" id="report" aria-labelledby="report-title">
+    <header class="section-heading">
+      <p class="label">The Report</p>
+      <h2 id="report-title">Two ways into 2035</h2>
+      <p class="dek">Start with a room that travels between homes, or a skill that travels between kitchens. Each case follows the evidence through the uncertainties, the world, the story, the design and a proposed field trial.</p>
+    </header>
+    <div class="cases">
+      <article class="case-entry"><img class="sketch" loading="lazy" src="assets/the-moving-commons.webp" alt="" width="1350" height="675"><h3><a href="#the-moving-commons">The Moving Commons</a></h3><p>An acoustic room used by a project team is due back. The flat next door is waiting for it.</p></article>
+      <article class="case-entry"><img class="sketch" loading="lazy" src="assets/family-decision-trees.webp" alt="" width="1350" height="675"><h3><a href="#family-decision-trees">Family Decision Trees</a></h3><p>Three generations have made the same dish. Nobody has made it in this kitchen.</p></article>
+    </div>
+    <div class="download"><a class="action primary" href="home-2035-2027-edition.pdf" download>Download the full report</a><span>English PDF · 192 pages · 28 MB · Evidence cutoff 7 December 2026</span></div>
+    <details class="study" id="report-contents">
+      <summary>Full report contents</summary>
+      <nav class="study-body" aria-label="PDF chapters">
+        <ul>
+          <li><a href="home-2035-2027-edition.pdf#page=9">Signals · p. 9</a></li>
+          <li><a href="home-2035-2027-edition.pdf#page=29">Critical Uncertainties · p. 29</a></li>
+          <li><a href="home-2035-2027-edition.pdf#page=41">Four Worlds · p. 41</a></li>
+          <li><a href="home-2035-2027-edition.pdf#page=53">Scenarios · p. 53</a></li>
+          <li><a href="home-2035-2027-edition.pdf#page=79">AI Concepts · p. 79</a></li>
+          <li><a href="home-2035-2027-edition.pdf#page=105">Roadmapping · p. 105</a></li>
+          <li><a href="home-2035-2027-edition.pdf#page=125">Evidence Review · p. 125</a></li>
+          <li><a href="home-2035-2027-edition.pdf#page=131">Source Register · p. 131</a></li>
+          <li><a href="home-2035-2027-edition.pdf#page=143">2019 Reference Archive · p. 143</a></li>
+        </ul>
+      </nav>
+    </details>
+  </section>
+
+
+<article class="case-study" id="the-moving-commons" aria-labelledby="the-moving-commons-title">
+  <header class="section-heading"><p class="label">ROTTERDAM / 2035</p><h2 id="the-moving-commons-title">The Moving Commons</h2><p class="dek">An acoustic room used by a project team is due back. The flat next door is waiting for it.</p></header>
+  <figure><img class="sketch" loading="lazy" src="assets/the-moving-commons.webp" alt="The ghosted outline on the left and the docked room on the right sit on the same building route. The service core stays in place." width="1350" height="675"><figcaption class="fig-note">The bay changes hands at a shared service spine. Pencil traces show where the room was, and where its next residents expect it.</figcaption></figure>
+  <div class="story-copy"><p>At six forty Safa’s flat is one room smaller. She can still see the shape of the door in the rug. A low cart winds past the open section of her wall with a short side of the acoustic enclosure folded down. Marek is waiting on the other side of the building’s service spine. He puts a chair where the entrance to the room will be.</p><p>That was how the booking had looked at lunchtime. The twelve-week team had a quiet place to work until six. The three people next door had it for the evening. Marek was due to interpret a live call from home. There was an hour’s margin before he needed to be on.</p><p>At five, Ren asked to keep the room until twenty past six. A teammate in another time zone had only just found an error. Safa proposed working at the kitchen table. Ren hesitated. On most evenings it worked, but the call was confidential. A scheduler showed two requests attached to the same room. It suggested releasing the team’s booking early and selling it equivalent time tomorrow. That would strand today’s call.</p><p>Safa and Marek agreed on a later handover through their shared floor roster. Marek did not have to record what his call was about. Ren accepted a shorter slot, finished the call and carried the last of the team’s equipment back to the kitchen. Then the walls belonging to that booking folded into the bay. On the shared track the bay stopped at the last loose chair leg until Ren pulled it clear and confirmed the move.</p><p>At handover the bay’s service point disconnects. Ren’s key stops working. His team’s meeting history stays with the team. Marek brings his own light and chair to the room when it docks beside his flat, and chooses who can enter. Through the wall Safa hears him testing his microphone, then silence. In the space the bay has left behind, there is an evening’s worth of room for dinner.</p></div>
+  <details class="study" id="the-moving-commons-signals"><summary>Signals and what they establish</summary><div class="study-body"><ul><li><a href="https://www.osakagas.co.jp/en/whatsnew/__icsFiles/afieldfile/2025/09/17/250605.pdf">H01 · NEXT21 residential experiments</a> <small>(Field trial)</small><p>Two apartments began new occupied experiments, including movable fittings and a semi-private multipurpose room.</p><p>These experiments do not establish reliable transfer of a room between occupied homes.</p></li><li><a href="https://csa-iot.org/newsroom/matter-1-6-enables-more-intuitive-setup-multi-ecosystem-experiences-and-context-driven-control/">T01 · Matter 1.6 Joint Fabric</a> <small>(Standard / announcement)</small><p>Multiple authorised controllers can co-administer one shared Matter network under the specification.</p><p>Published capabilities leave implementation, service contracts and cross-provider recovery to be tested.</p></li><li><a href="https://support.apple.com/en-euro/guide/iphone/iphcbaf7e8f3/ios">T04 · Scheduled guest access</a> <small>(Commercial)</small><p>Home guest controls can limit access to supported entry and security accessories by schedule.</p><p>A visitor key is distinct from legal occupancy, archive rights and control of other appliances.</p></li><li><a href="https://www.nyserda.ny.gov/-/media/Project/Nyserda/Files/About/Publications/Research-and-Technical-Reports/Clean-Heating-and-Cooling-Reports/Large-Scale-Thermal/PON-4614/25-21-Clean-Heat-for-All--Taitem-Measurement-and-Verification.pdf#page=16">E11 · Occupied window heat-pump pilot</a> <small>(Field trial)</small><p>A New York public-housing study trialled window heat pumps in 24 flats across two buildings, 12 per building. It recorded usage and performance differences.</p><p>This is a bounded equipment trial; it says less about whole-room change or performance elsewhere.</p></li></ul></div></details>
+  <details class="study" id="the-moving-commons-world"><summary>Critical uncertainties and world</summary><div class="study-body"><p>U6 asks whether substantial changes can be repeated with the building occupied. U2 asks who can recover and transfer control. U3 asks what permissions survive changes in membership.</p><p>Reconfigurable / resident-controlled. A resident body can approve moves, switch suppliers and manage common resources. Modules, replacement parts and access each have a custodian.</p><p>A room bay can travel between neighbouring homes while the building’s permanent structure and escape routes stay in place.</p></div></details>
+  <details class="study" id="the-moving-commons-concept"><summary>AI Concept · Shared Room Dock</summary><div class="study-body"><p>A reusable room bay, a fixed building interface and a resident-run allocation service.</p><figure><img class="sketch" loading="lazy" src="assets/the-moving-commons-concept.webp" alt="Follow the ghosted bay to the second dock. The enlarged edge shows where a person can stop the move." width="1350" height="600"></figure><dl class="concept-parts"><div><dt>Appliance</dt><dd>An acoustic bay with lighting, replaceable infill, a local motion stop and a plate that lists its installed functions.</dd></div><div><dt>Space</dt><dd>Neighbouring flats meet a fixed service spine. Prepared docking positions take the bay while the shared circulation path stays available.</dd></div><div><dt>Service</dt><dd>A building cooperative publishes when bays are free, who can approve a move and who inspects and repairs them.</dd></div></dl><p>AI proposes feasible allocations and flags conflicts. The dock applies the movement and interlock rules locally.</p><p>Residents approve the time and destination. A stop or failed inspection leaves the bay stationary and the common route available.</p></div></details>
+  <details class="study" id="the-moving-commons-trial"><summary>Proposed field trial</summary><div class="study-body"><dl class="trial"><dt>Who runs it</dt><dd>Resident co-op + building safety lead</dd><dt>What to compare</dt><dd>Prototype a dock at full scale. Rehearse an occupied bay, an obstructed path and an expired team key in a test bay.</dd><dt>What to try in the field</dt><dd>Move the same bay between two occupied homes. Rehearse a late handover, a power loss and a supplier exit.</dd><dt>When to proceed</dt><dd>At two sites, observe repeated transfers within a resident-agreed downtime budget. Confirm clear egress, safe stops and expired access in every scripted trial.</dd><dt>How to change course</dt><dd>Keep the bay fixed and share bookings. Reopen physical transfer after the route, dock or cost model changes.</dd></dl></div></details>
+  <p class="actions"><a class="compact-link" href="home-2035-2027-edition.pdf#page=54">Read this case in the PDF · p. 54</a><a class="compact-link" href="#report">Back to report contents</a></p>
+</article>
+<article class="case-study" id="family-decision-trees" aria-labelledby="family-decision-trees-title">
+  <header class="section-heading"><p class="label">BUSAN / 2035</p><h2 id="family-decision-trees-title">Family Decision Trees</h2><p class="dek">Three generations have made the same dish. Nobody has made it in this kitchen.</p></header>
+  <figure><img class="sketch" loading="lazy" src="assets/family-decision-trees.webp" alt="Two vessels and two grips appear under their respective kitchens. A faint line beside a hand marks the proposed movement." width="1350" height="675"><figcaption class="fig-note">The old jar, the new bowl and the same movement drawn in two places. The proposed movement is marked beside the cook’s own correction.</figcaption></figure>
+  <div class="story-copy"><p>Sun-ja’s thumb turns white for a fraction of a second at the edge of the jar. Hana has watched the old recording many times and never noticed it. In her new kitchen, holding a much lighter bowl, the ghost of Sun-ja’s hand appears just to the left of her own. The counter suggests a different grip. It also shows how little it knows about the resistance Sun-ja was feeling. The recording came from a camera propped up against a plate.</p><p>There are three pieces of the lesson. An old video shows the hands. A note in Sun-ja’s own voice explains what she waited to feel. A second take shows the two of them laughing over what happened when Hana tried to copy the movement exactly. Sun-ja agreed to share her hands and her explanation with the family. She left the conversation around the table out of the file.</p><p>A brace rises out of the worktop to hold the bowl at the angle the kitchen inferred from the old recording. It stays still while Hana thinks. When she tries the suggested grip, the counter shows that the angle matches. She feels the bowl begin to slip. Hana releases the brace and lifts the bowl. The angle was right. The pressure was wrong. On the counter, a small mark means the matching movement came from the kitchen’s guess. She replays the note from Sun-ja instead. This time she makes her own correction and records why.</p><p>Her younger neighbour Do-yun is over a month later to learn. Hana starts the lesson at the same place, then closes the ghost image after showing both movements. Do-yun tries it without the overlay and describes the point at which their wrist stops fighting the bowl. Hana asks them to show her.</p><p>Before they leave, Hana sends the agreed part of the lesson to Do-yun’s kitchen. Sun-ja’s video and note remain dated and attributable. Hana’s change has her name on it. Do-yun adds a short demonstration that Hana has to watch twice to get. The three versions sit side by side.</p></div>
+  <details class="study" id="family-decision-trees-signals"><summary>Signals and what they establish</summary><div class="study-body"><ul><li><a href="https://spec.c2pa.org/specifications/specifications/2.2/explainer/Explainer.html">K04 · Content Credentials version 2.2</a> <small>(Standard / announcement)</small><p>The specification describes assertions of media provenance and edit history.</p><p>Version 2.5 is reviewed in [X02]. A signed history still leaves truth and disagreement open.</p></li><li><a href="https://ich.unesco.org/en/Decisions/19.COM/7.b.3">K07 · Jang-making knowledge and transmission</a> <small>(Operating / documented use)</small><p>The UNESCO decision documents family and community transmission, with ingredients and practices varying across households.</p><p>The case supports social transmission. It does not validate automated coaching or digitisation.</p></li><li><a href="https://www.frontiersin.org/journals/virtual-reality/articles/10.3389/frvir.2025.1623119/full">X01 · Cooking guidance and vibrotactile feedback</a> <small>(Lab study)</small><p>An experiment measured task-specific confidence and motor imagery after simulated tactile and audiovisual cues.</p><p>It did not measure independent cutting, durable learning or teach-back in a second kitchen.</p></li></ul></div></details>
+  <details class="study" id="family-decision-trees-world"><summary>Critical uncertainties and world</summary><div class="study-body"><p>U4 asks whether a household can pass on practical knowledge when people, tools and kitchens change. U5 asks which parts of a technique a machine can actually observe or infer.</p><p>Fixed / resident-controlled. Households take permissions and parts of their records with them. Lessons, archives and invitations work across addresses.</p><p>A worktop can physically support a gesture learned in another kitchen, with an explicit record of what it measured and what it inferred.</p></div></details>
+  <details class="study" id="family-decision-trees-concept"><summary>AI Concept · Technique Transfer Worktop</summary><div class="study-body"><p>A work surface that can adapt a remembered gesture to tools of a different size and shape.</p><figure><img class="sketch" loading="lazy" src="assets/family-decision-trees-concept.webp" alt="The inferred bowl angle and the observed hand movement appear beside each other. The thumb operates the physical release." width="1350" height="600"></figure><dl class="concept-parts"><div><dt>Appliance</dt><dd>A local motion recorder and a retractable brace that can position a bowl at a set angle, with a physical release.</dd></div><div><dt>Space</dt><dd>Calibration references lie on the worktop itself. The permanent kitchen layout stays usable when the brace is lowered.</dd></div><div><dt>Service</dt><dd>A household lesson library stores the contributor’s original recording, permissions and separately attributed corrections.</dd></div></dl><p>The system estimates the relationship between the two setups and marks the parts of the movement for which it lacks direct observation.</p><p>The learner releases the brace at any time. Contributors can change access to their own recordings.</p></div></details>
+  <details class="study" id="family-decision-trees-trial"><summary>Proposed field trial</summary><div class="study-body"><dl class="trial"><dt>Who runs it</dt><dd>Skills programme + contributors</dd><dt>What to compare</dt><dd>Record one technique with tool dimensions and measured limits. Compare text, video and a worktop cue in an unfamiliar kitchen.</dd><dt>What to try in the field</dt><dd>Repeat with other tools, learners and kitchens. Test unaided performance and teach-back after four weeks.</dd><dt>When to proceed</dt><dd>Unaided performance and teach-back improve over the video baseline across the trial kitchens. An access withdrawal takes effect on the next controlled sync.</dd><dt>How to change course</dt><dd>Keep the source lesson and annotations. Use guided practice with a person where automatic adaptation fails.</dd></dl></div></details>
+  <p class="actions"><a class="compact-link" href="home-2035-2027-edition.pdf#page=56">Read this case in the PDF · p. 56</a><a class="compact-link" href="#report">Back to report contents</a></p>
+</article>
+
+  <footer class="end"><a href="../../future-insight-home.html">Explore Future Insight: Home, 2035</a><a href="#main">Back to top</a></footer>
+</main>
+</body>
+</html>
