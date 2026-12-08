@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="assets/site-chrome.css">
 <link rel="stylesheet" href="assets/work-index.css">
 <script src="assets/input-mode.js"></script>
+<script src="assets/work-channels.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&amp;family=Inter:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap">
@@ -167,77 +168,96 @@ body.tm-locked{overflow:hidden}
 <div class="tm-wrap work-index">
   <header class="work-intro">
     <h1 class="t-title">Work</h1>
-    <nav class="work-practices" aria-label="Work practices">
-      <a href="#signals-intro">Signals</a>
-      <a href="#instruments-intro">Instruments</a>
-      <a href="#worlds-intro">Worlds</a>
-    </nav>
   </header>
-
-  <section class="work-practice" id="signals-intro" aria-labelledby="signals-h">
-    <div class="work-practice-head">
-      <h2 class="t-section" id="signals-h">Signals</h2>
-      <p class="t-body">Reading where intelligence is going, in public.</p>
+  <div class="work-tv">
+    <div class="work-console">
+      <button class="work-knob" type="button" aria-label="Next channel" aria-describedby="work-tuning-help" hidden>
+        <span class="work-knob-face" aria-hidden="true"></span>
+      </button>
+      <nav class="work-practices" aria-label="Work channels">
+        <a href="#signals-intro" data-work-channel="signals-intro"><span aria-hidden="true">01</span>Signals</a>
+        <a href="#instruments-intro" data-work-channel="instruments-intro"><span aria-hidden="true">02</span>Instruments</a>
+        <a href="#worlds-intro" data-work-channel="worlds-intro"><span aria-hidden="true">03</span>Worlds</a>
+      </nav>
+      <p id="work-tuning-help" hidden>Drag to turn · Scroll over dial</p>
+      <div class="work-vents" aria-hidden="true" hidden></div>
     </div>
-    <div class="work-signals">
-      <section id="future-insight-index" aria-labelledby="future-insight-index-title">
-        <h3 class="t-heading work-subtitle" id="future-insight-index-title">Future Insight</h3>
-        <ul class="work-list work-issues">
-          <li>
-            <a class="work-entry work-issue" href="research/library-2035/">
-              <img src="research/library-2035/assets/cover-thumb.webp" width="240" height="144" alt="">
-              <span><span class="t-subhead work-name">Library 2035</span><span class="t-small work-description">What happens when a footnote becomes a place?</span></span>
-              <span aria-hidden="true" class="work-arrow">↗</span>
-            </a>
-          </li>
-          <li>
-            <a class="work-entry work-issue" href="research/gathering-2035/">
-              <img src="research/gathering-2035/assets/one-seat.webp" width="1500" height="750" alt="">
-              <span><span class="t-subhead work-name">Gathering 2035</span><span class="t-small work-description">Who gets to shape the layer over a shared place?</span></span>
-              <span aria-hidden="true" class="work-arrow">↗</span>
-            </a>
-          </li>
-          <li>
-            <a class="work-entry work-issue" href="research/home-2035/">
-              <img src="research/home-2035/assets/cover.webp" width="1200" height="400" alt="">
-              <span><span class="t-subhead work-name">Home 2035</span><span class="t-small work-description">What changes when a home can be recomposed?</span></span>
-              <span aria-hidden="true" class="work-arrow">↗</span>
-            </a>
-          </li>
-        </ul>
-      </section>
-      <section aria-labelledby="publications-h">
-        <h3 class="t-heading work-subtitle" id="publications-h">Publications</h3>
-        <ul class="work-list">
-          <li><a class="work-entry" href="#turingpost-korea" data-open="turingpost-korea"><span><span class="t-subhead work-name">Turing Post Korea</span><span class="t-small work-description">Weekly AI analysis in Korean</span></span><span aria-hidden="true" class="work-arrow">↗</span></a></li>
-          <li><a class="work-entry" href="#yomisuji" data-open="yomisuji"><span><span class="t-subhead work-name">Yomisuji <span lang="ja">読み筋</span></span><span class="t-small work-description">AI analysis in Japanese</span></span><span aria-hidden="true" class="work-arrow">↗</span></a></li>
-        </ul>
-      </section>
-    </div>
-  </section>
+    <div class="work-glass">
+      <output class="work-channel-readout" aria-label="Current channel" hidden></output>
+      <div class="work-stage">
+        <section class="work-practice" id="signals-intro" aria-labelledby="signals-h">
+          <div class="work-practice-head">
+            <h2 class="t-section" id="signals-h">Signals</h2>
+            <p class="t-body">Reading where intelligence is going, in public.</p>
+          </div>
+          <div class="work-signals">
+            <section id="future-insight-index" aria-labelledby="future-insight-index-title">
+              <h3 class="t-heading work-subtitle" id="future-insight-index-title">Future Insight</h3>
+              <ul class="work-list work-issues">
+                <li>
+                  <a class="work-entry work-issue" href="research/library-2035/">
+                    <img src="research/library-2035/assets/cover-thumb.webp" width="240" height="144" alt="">
+                    <span><span class="t-subhead work-name">Library 2035</span><span class="t-small work-description">What happens when a footnote becomes a place?</span></span>
+                    <span aria-hidden="true" class="work-arrow">↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="work-entry work-issue" href="research/gathering-2035/">
+                    <img src="research/gathering-2035/assets/one-seat.webp" width="1500" height="750" alt="">
+                    <span><span class="t-subhead work-name">Gathering 2035</span><span class="t-small work-description">Who gets to shape the layer over a shared place?</span></span>
+                    <span aria-hidden="true" class="work-arrow">↗</span>
+                  </a>
+                </li>
+                <li>
+                  <a class="work-entry work-issue" href="research/home-2035/">
+                    <img src="research/home-2035/assets/cover.webp" width="1200" height="400" alt="">
+                    <span><span class="t-subhead work-name">Home 2035</span><span class="t-small work-description">What changes when a home can be recomposed?</span></span>
+                    <span aria-hidden="true" class="work-arrow">↗</span>
+                  </a>
+                </li>
+              </ul>
+            </section>
+            <section aria-labelledby="publications-h">
+              <h3 class="t-heading work-subtitle" id="publications-h">Publications</h3>
+              <ul class="work-list">
+                <li><a class="work-entry work-publication" href="#turingpost-korea" data-open="turingpost-korea"><img src="assets/logos/turingpost-korea.png" alt=""><span><span class="t-subhead work-name">Turing Post Korea</span><span class="t-small work-description">Weekly AI analysis in Korean</span></span><span aria-hidden="true" class="work-arrow">↗</span></a></li>
+                <li><a class="work-entry work-publication" href="#yomisuji" data-open="yomisuji"><img src="assets/logos/yomisuji.jpg" alt=""><span><span class="t-subhead work-name">Yomisuji <span lang="ja">読み筋</span></span><span class="t-small work-description">AI analysis in Japanese</span></span><span aria-hidden="true" class="work-arrow">↗</span></a></li>
+              </ul>
+            </section>
+          </div>
+        </section>
 
-  <div class="work-practice-pair">
-    <section class="work-practice" id="instruments-intro" aria-labelledby="instruments-h">
-      <div class="work-practice-head">
-        <h2 class="t-section" id="instruments-h">Instruments</h2>
-        <p class="t-body">Systems for building and running AI agents.</p>
+        <section class="work-practice" id="instruments-intro" aria-labelledby="instruments-h">
+          <div class="work-practice-head">
+            <h2 class="t-section" id="instruments-h">Instruments</h2>
+            <p class="t-body">Systems for building and running AI agents.</p>
+          </div>
+          <ul class="work-list work-instruments">
+            <li><a class="work-entry work-instrument" href="#refinery" data-open="refinery"><img src="assets/work/refinery.webp" width="420" height="285" loading="lazy" alt=""><span><span class="t-subhead work-name">Re:finery</span><span class="t-small work-description">Enterprise operations with agents</span></span><span aria-hidden="true" class="work-arrow">↗</span></a></li>
+            <li><a class="work-entry work-instrument" href="#tessera" data-open="tessera"><img src="assets/work/tessera.webp" width="420" height="285" loading="lazy" alt=""><span><span class="t-subhead work-name">Tessera</span><span class="t-small work-description">A shared ontology for the enterprise</span></span><span aria-hidden="true" class="work-arrow">↗</span></a></li>
+            <li><a class="work-entry work-instrument" href="#assay" data-open="assay"><img src="assets/work/assay.webp" width="420" height="285" loading="lazy" alt=""><span><span class="t-subhead work-name">Assay</span><span class="t-small work-description">Policy checks for agent actions</span></span><span aria-hidden="true" class="work-arrow">↗</span></a></li>
+            <li><a class="work-entry work-instrument" href="#nemawashi" data-open="nemawashi"><img src="assets/work/nemawashi.webp" width="420" height="285" loading="lazy" alt=""><span><span class="t-subhead work-name">Nemawashi <span lang="ja">根回し</span></span><span class="t-small work-description">A personal agent for relationships</span></span><span aria-hidden="true" class="work-arrow">↗</span></a></li>
+          </ul>
+        </section>
+        <section class="work-practice" id="worlds-intro" aria-labelledby="worlds-h">
+          <div class="work-practice-head">
+            <h2 class="t-section" id="worlds-h">Worlds</h2>
+            <p class="t-body">Original characters and stories made with generative tools.</p>
+          </div>
+          <a class="work-world" href="#kinxdred" data-open="kinxdred">
+            <span class="work-world-art">
+              <img src="assets/work/kin.webp" alt="KIN" loading="lazy">
+              <img src="assets/work/dred.webp" alt="DRED" loading="lazy">
+            </span>
+            <span class="work-world-copy">
+              <span class="t-section work-name">KIN × DRED</span>
+              <span class="t-body work-description">KIN watches first and speaks later. DRED changes the room without moving.</span>
+              <span class="work-world-action">Explore their world <span aria-hidden="true">↗</span></span>
+            </span>
+          </a>
+        </section>
       </div>
-      <ul class="work-list">
-        <li><a class="work-entry" href="#refinery" data-open="refinery"><span><span class="t-subhead work-name">Re:finery</span><span class="t-small work-description">Enterprise operations with agents</span></span><span aria-hidden="true" class="work-arrow">↗</span></a></li>
-        <li><a class="work-entry" href="#tessera" data-open="tessera"><span><span class="t-subhead work-name">Tessera</span><span class="t-small work-description">A shared ontology for the enterprise</span></span><span aria-hidden="true" class="work-arrow">↗</span></a></li>
-        <li><a class="work-entry" href="#assay" data-open="assay"><span><span class="t-subhead work-name">Assay</span><span class="t-small work-description">Policy checks for agent actions</span></span><span aria-hidden="true" class="work-arrow">↗</span></a></li>
-        <li><a class="work-entry" href="#nemawashi" data-open="nemawashi"><span><span class="t-subhead work-name">Nemawashi <span lang="ja">根回し</span></span><span class="t-small work-description">A personal agent for relationships</span></span><span aria-hidden="true" class="work-arrow">↗</span></a></li>
-      </ul>
-    </section>
-    <section class="work-practice" id="worlds-intro" aria-labelledby="worlds-h">
-      <div class="work-practice-head">
-        <h2 class="t-section" id="worlds-h">Worlds</h2>
-        <p class="t-body">Original characters and stories made with generative tools.</p>
-      </div>
-      <ul class="work-list">
-        <li><a class="work-entry" href="#kinxdred" data-open="kinxdred"><span><span class="t-subhead work-name">KIN × DRED</span><span class="t-small work-description">Two characters, one world.</span></span><span aria-hidden="true" class="work-arrow">↗</span></a></li>
-      </ul>
-    </section>
+    </div>
   </div>
 </div>
 
@@ -1143,7 +1163,10 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
     stopVis(); current = null;
     sheet.classList.remove('open'); sheet.querySelector('.tm-sheet-text').classList.remove('paper'); document.body.classList.remove('tm-locked'); if (window.TMMap) window.TMMap.pause(false);
     document.title = TITLE;
-    if (!fromPop) history.pushState({}, '', location.pathname);
+    if (!fromPop) {
+      var workChannel = document.querySelector('[data-work-channel][aria-current]');
+      history.pushState({}, '', location.pathname + location.search + (workChannel ? workChannel.hash : ''));
+    }
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   function step(d) { if (!current) return; var i = ids.indexOf(current); show(ids[(i + d + ids.length) % ids.length], false); history.replaceState({ tm: current }, '', '#' + current); }

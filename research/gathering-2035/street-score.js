@@ -3,8 +3,8 @@
 const root = document.getElementById('street-score');
 const byId = id => root.querySelector(`#${id}`);
 const listeners = [
-  { id: 'a', name: 'Rhythm A', beat: [0, 2, 5, 6], pitch: 164, lifetime: .13 },
-  { id: 'b', name: 'Rhythm B', beat: [1, 3, 4, 7], pitch: 358, lifetime: .075 },
+  { id: 'a', name: 'Rhythm A · Rim & shaker', track: 'rim', pan: -.18 },
+  { id: 'b', name: 'Rhythm B · Vibraphone', track: 'vibes', pan: .18 },
 ];
 
 function initialSet() {
@@ -16,47 +16,157 @@ function initialSet() {
 }
 
 let state = initialSet();
+const barSeconds = 4 * 60 / 96;
+const phraseBars = 16;
+const tracks = [{ id: 'backing', track: 'backing', pan: 0 }, ...listeners];
+const audioStatus = byId('audio-status');
 let context;
-const notes = new Set();
+let bufferPromise;
+let playback;
+let audioMode;
 let audioVersion = 0;
+let liveTimer;
+let pendingCue = false;
 
 function record(message) {
   state.log.unshift({ bar: state.bars, message });
   state.log.length = Math.min(state.log.length, 6);
 }
 
-function finishSound() {
-  audioVersion += 1;
-  for (const tone of notes) tone.stop();
-  notes.clear();
+function setAudioStatus(message = '', mode) {
+  audioMode = mode;
+  audioStatus.textContent = message;
+  audioStatus.hidden = !message;
+  byId('listen-groove').textContent = mode === 'groove' ? 'Stop listening' : 'Listen to the track';
+  byId('play-live').textContent = mode === 'live' ? 'Pause set' : 'Play live set';
+  byId('preview-replay').textContent = mode === 'replay' ? 'Stop replay' : 'Listen to replay';
 }
 
-async function playBar(ids) {
-  if (!byId('sound').checked) return;
+function finishSound() {
+  audioVersion += 1;
+  clearTimeout(liveTimer);
+  pendingCue = false;
+  if (playback) {
+    const { sources, gain } = playback;
+    const now = context.currentTime;
+    gain.gain.cancelAndHoldAtTime(now);
+    gain.gain.linearRampToValueAtTime(0, now + .012);
+    for (const source of sources) source.stop(now + .013);
+    playback = undefined;
+  }
+  setAudioStatus();
+  render();
+}
+
+function loadScore() {
+  bufferPromise ??= Promise.all(tracks.map(async ({ track }) => {
+    const response = await fetch(`assets/street-score/after-hours-${track}.flac`);
+    if (!response.ok) throw new Error(`Could not load ${track}`);
+    return context.decodeAudioData(await response.arrayBuffer());
+  })).catch(error => {
+    bufferPromise = undefined;
+    throw error;
+  });
+  return bufferPromise;
+}
+
+async function playScore(ids, firstBar, bars, mode) {
   finishSound();
   const version = audioVersion;
-  context ??= new AudioContext();
-  await context.resume();
-  if (version !== audioVersion) return;
-  const start = context.currentTime + .025;
-  for (const listener of listeners.filter(item => ids.includes(item.id))) {
-    for (const beat of listener.beat) {
-      const position = start + .18 * beat;
-      const tone = context.createOscillator();
+  const live = mode === 'live';
+  const message = {
+    replay: 'Playing the cleared replay',
+    groove: 'Playing the full arrangement',
+    live: 'Live set playing',
+    bar: `Playing bar ${firstBar + 1}`,
+  }[mode];
+  setAudioStatus('Loading music…', mode);
+  render();
+  try {
+    const AudioEngine = window.AudioContext || window.webkitAudioContext;
+    context ??= new AudioEngine();
+    const [, buffers] = await Promise.all([context.resume(), loadScore()]);
+    if (version !== audioVersion) return;
+
+    const start = context.currentTime + .048;
+    const offset = (firstBar % phraseBars) * barSeconds;
+    const duration = bars * barSeconds;
+    const gain = context.createGain();
+    gain.gain.setValueAtTime(0, start);
+    gain.gain.linearRampToValueAtTime(.9, start + .008);
+    if (!live) {
+      gain.gain.setValueAtTime(.9, start + duration - .02);
+      gain.gain.linearRampToValueAtTime(0, start + duration);
+    }
+    gain.connect(context.destination);
+    const sources = new Set();
+    const levels = new Map();
+    playback = { sources, gain, levels };
+    for (const [index, { id, pan }] of tracks.entries()) {
+      if (!live && mode !== 'groove' && id !== 'backing' && !ids.includes(id)) continue;
+      const source = context.createBufferSource();
+      source.buffer = buffers[index];
+      source.loop = true;
       const level = context.createGain();
-      tone.type = listener.id === 'a' ? 'sine' : 'triangle';
-      tone.frequency.setValueAtTime(listener.pitch, position);
-      tone.frequency.exponentialRampToValueAtTime(listener.pitch * .66, position + listener.lifetime);
-      level.gain.setValueAtTime(.0001, position);
-      level.gain.exponentialRampToValueAtTime(.09, position + .012);
-      level.gain.exponentialRampToValueAtTime(.0001, position + listener.lifetime);
-      tone.connect(level).connect(context.destination);
-      tone.start(position);
-      tone.stop(position + listener.lifetime + .015);
-      notes.add(tone);
-      tone.addEventListener('ended', () => { notes.delete(tone); tone.disconnect(); level.disconnect(); });
+      const delayBars = id === 'a' ? 2 : 4;
+      level.gain.value = Number(id === 'backing' || (mode !== 'groove' && ids.includes(id)));
+      if (mode === 'groove' && id !== 'backing') {
+        level.gain.setValueAtTime(0, start + delayBars * barSeconds);
+        level.gain.linearRampToValueAtTime(1, start + delayBars * barSeconds + .085);
+      }
+      levels.set(id, level);
+      level.connect(gain);
+      let panner;
+      if (pan && context.createStereoPanner) {
+        panner = context.createStereoPanner();
+        panner.pan.value = pan;
+        source.connect(panner).connect(level);
+      } else {
+        source.connect(level);
+      }
+      sources.add(source);
+      source.addEventListener('ended', () => {
+        source.disconnect();
+        panner?.disconnect();
+        level.disconnect();
+        sources.delete(source);
+        if (sources.size) return;
+        gain.disconnect();
+        if (version !== audioVersion) return;
+        playback = undefined;
+        setAudioStatus();
+      }, { once: true });
+      if (live) source.start(start, offset);
+      else source.start(start, offset, duration);
+    }
+    setAudioStatus(message, mode);
+    if (live) scheduleDownbeat(start, version);
+    render();
+  } catch {
+    if (version === audioVersion) {
+      finishSound();
+      setAudioStatus('Music could not start. Try listening again.');
     }
   }
+}
+
+function scheduleDownbeat(at, version) {
+  liveTimer = setTimeout(() => {
+    if (version !== audioVersion) return;
+    const cue = pendingCue;
+    pendingCue = false;
+    nextBar(cue, true);
+    scheduleDownbeat(at + barSeconds, version);
+  }, Math.max(0, (at - context.currentTime) * 1000));
+}
+
+function listen(ids, mode) {
+  if (audioMode === mode) {
+    finishSound();
+    return;
+  }
+  byId('sound').checked = true;
+  void playScore(ids, 0, phraseBars, mode);
 }
 
 function offer(id) {
@@ -66,7 +176,7 @@ function offer(id) {
   render();
 }
 
-function nextBar(cue) {
+function nextBar(cue, continuous = false) {
   if (state.ended) return;
   const newlyCued = cue ? [...state.offered] : [];
   if (cue) {
@@ -74,15 +184,21 @@ function nextBar(cue) {
     state.offered.clear();
     state.projection = state.permit && state.live.size > 0;
   }
-  if (state.live.size === 0) return;
+  if (!continuous && state.live.size === 0) return;
 
   state.bars += 1;
+  if (continuous && newlyCued.length) {
+    for (const id of newlyCued) {
+      const level = playback.levels.get(id);
+      level.gain.setTargetAtTime(1, context.currentTime, .009);
+    }
+  }
   for (const id of state.live) state.played.add(id);
   if (state.projection) state.wallBars += 1;
   if (newlyCued.length) record(`Performer cued ${newlyCued.map(id => id.toUpperCase()).join(' and ')} on the downbeat.`);
-  record(state.projection ? 'Loop played on the wall and live speaker.' : 'Loop played on the live speaker only.');
+  if (state.live.size) record(state.projection ? 'Loop played on the wall and live speaker.' : 'Loop played on the live speaker only.');
   render();
-  void playBar([...state.live]);
+  if (!continuous && byId('sound').checked) void playScore([...state.live], state.bars - 1, 1, 'bar');
 }
 
 function setPermit(permit) {
@@ -107,6 +223,7 @@ function replayIds() {
 }
 
 function render() {
+  const running = audioMode === 'live';
   const isLive = !state.ended && state.live.size > 0;
   const replay = state.ended ? replayIds() : [];
   const frame = state.projection ? 'live' : isLive ? 'speaker' : 'off';
@@ -119,7 +236,7 @@ function render() {
   byId('scene-title').textContent = frame === 'off' && !state.ended && !state.permit ? 'Wall permit withheld' : caption[0];
   byId('scene-description').textContent = frame === 'off' && !state.ended && !state.permit ? 'The performer can cue a contribution on the speaker. Wall projection requires the steward’s permission and a cue.' : caption[1];
   byId('wall-status').textContent = state.projection ? 'On' : 'Off';
-  byId('speaker-status').textContent = isLive ? 'Playing' : 'Off';
+  byId('speaker-status').textContent = (running && playback) || isLive ? 'Playing' : 'Off';
   byId('wall-bars').textContent = state.wallBars;
   byId('set-status').textContent = state.ended ? 'Closed' : state.bars ? `Bar ${state.bars}` : 'Ready';
   byId('set-status').dataset.on = isLive;
@@ -133,9 +250,11 @@ function render() {
     byId(`offer-${id}`).disabled = state.ended || state.offered.has(id) || state.live.has(id);
     byId(`replay-${id}`).disabled = state.ended;
   }
-  byId('cue').disabled = state.ended || (state.offered.size === 0 && !(isLive && state.permit && !state.projection));
-  byId('advance').disabled = !isLive;
-  byId('end').disabled = state.ended || !isLive;
+  byId('play-live').disabled = state.ended;
+  byId('cue').textContent = pendingCue ? 'Cue queued' : 'Cue next bar';
+  byId('cue').disabled = state.ended || pendingCue || (state.offered.size === 0 && !(isLive && state.permit && !state.projection));
+  byId('advance').disabled = running || !isLive;
+  byId('end').disabled = state.ended || state.bars === 0;
   byId('revoke').disabled = state.ended || !state.permit;
   byId('restore').disabled = state.ended || state.permit;
 
@@ -165,16 +284,38 @@ for (const item of listeners) {
     render();
   });
 }
-byId('cue').addEventListener('click', () => nextBar(true));
+byId('play-live').addEventListener('click', () => {
+  if (audioMode === 'live') {
+    // A paused set needs a fresh cue before it projects again.
+    state.projection = false;
+    finishSound();
+    return;
+  }
+  byId('sound').checked = true;
+  void playScore([...state.live], state.bars, phraseBars, 'live');
+});
+byId('cue').addEventListener('click', () => {
+  if (audioMode === 'live') {
+    pendingCue = true;
+    render();
+  } else {
+    nextBar(true);
+  }
+});
 byId('advance').addEventListener('click', () => nextBar(false));
 byId('revoke').addEventListener('click', () => setPermit(false));
 byId('restore').addEventListener('click', () => setPermit(true));
 byId('end').addEventListener('click', end);
-byId('sound').addEventListener('change', () => { if (!byId('sound').checked) finishSound(); });
-byId('preview-replay').addEventListener('click', () => {
-  byId('sound').checked = true;
-  void playBar(replayIds());
+byId('sound').addEventListener('change', () => {
+  if (byId('sound').checked) return;
+  if (audioMode === 'live') state.projection = false;
+  finishSound();
 });
+byId('listen-groove').addEventListener('click', () => {
+  if (audioMode === 'live') state.projection = false;
+  listen([], 'groove');
+});
+byId('preview-replay').addEventListener('click', () => listen(replayIds(), 'replay'));
 byId('reset').addEventListener('click', () => {
   finishSound();
   state = initialSet();

@@ -58,13 +58,15 @@
           <div>
             <p class="eyebrow">Hongdae · Interactive scenario</p>
             <h2 id="demo-title">Street Score</h2>
-            <p>Two listeners offer rhythms. The busker can use them in the set. Try what happens when the wall steward withdraws projection permission.</p>
+            <p>Mix audience percussion and vibraphone into <em>After Hours</em>, a 16-bar groove at 96 BPM. Revoke the wall permit while the set is playing.</p>
           </div>
           <div class="utility">
             <label class="check"><input type="checkbox" id="sound"> Play sound</label>
+            <button type="button" id="listen-groove">Listen to the track</button>
             <button type="button" id="reset">Reset</button>
           </div>
         </header>
+        <p class="detail" id="audio-status" role="status" hidden></p>
         <noscript><p>The demo requires JavaScript. The same sequence is illustrated in <a href="assets/gathering-2035-report.pdf#page=79">One wall, three states</a> in the report.</p></noscript>
         <div id="street-score-engine" hidden>
 <div class="workspace">
@@ -89,23 +91,24 @@
         <div class="source">
           <strong>Listener A</strong><p id="status-a"></p>
           <label class="check"><input type="checkbox" id="replay-a" checked> Allow replay</label>
-          <button type="button" id="offer-a">Offer rhythm A</button>
+          <button type="button" id="offer-a">Offer rim &amp; shaker</button>
         </div>
         <div class="source">
           <strong>Listener B</strong><p id="status-b"></p>
           <label class="check"><input type="checkbox" id="replay-b"> Allow replay</label>
-          <button type="button" id="offer-b">Offer rhythm B</button>
+          <button type="button" id="offer-b">Offer vibraphone</button>
         </div>
       </div>
     </div>
     <div class="group" aria-labelledby="performer-title">
       <div class="group-title"><h3 id="performer-title">Performer</h3><span class="badge" id="set-status"></span></div>
       <div class="actions">
-        <button type="button" id="cue" class="primary">Cue next bar</button>
+        <button type="button" id="play-live" class="primary">Play live set</button>
+        <button type="button" id="cue">Cue next bar</button>
         <button type="button" id="advance">Advance one bar</button>
         <button type="button" id="end">End set</button>
       </div>
-      <p class="detail">Cue brings offered loops in on the next downbeat. Each action steps the set by one bar.</p>
+      <p class="detail">Play the set continuously or advance one bar at a time. Cue brings offered loops in on a downbeat.</p>
     </div>
     <div class="group" aria-labelledby="steward-title">
       <div class="group-title"><h3 id="steward-title">Wall steward</h3><span class="badge" id="permit-status"></span></div>
