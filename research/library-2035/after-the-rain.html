@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After the Rain · Library 2035</title>
+<style>
+@view-transition { navigation: auto; }
+@font-face {
+  font-family: 'Library Garamond';
+  src: url('../home-2035/assets/fonts/garamond-title.woff') format('woff');
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --ink: #242331; --muted: #5f5a68; --paper: #faf8f2; --surface: #ffffff;
+  --line: #d9d2c7; --indigo: #413767; --blue: #1f6678; --amber: #9d5c24;
+  --serif: 'Library Garamond', Georgia, serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; }
+button,input,textarea { font: inherit; }
+button { cursor:pointer; }
+button:disabled { cursor: default; opacity: .48; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #88611b; outline-offset: 3px; }
+h1,h2,h3,p,blockquote { margin: 0; }
+h1,h2 { font-family: var(--serif); line-height: 1.16; }
+.wrap { width: min(1172px,calc(100% - 64px)); margin-inline: auto; }
+.masthead { border-bottom: 1px solid var(--line); }
+.masthead .wrap { min-height: 68px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.wordmark { font: normal 1.55rem/1 Georgia,serif; letter-spacing:-.035em; }
+.wordmark em { font-weight: normal; color:var(--indigo); }
+.button { border: 1px solid #c8bfb5; padding: .54rem .85rem; min-height: 44px; background: var(--surface); color: var(--ink); border-radius: 4px; white-space: nowrap; }
+.button:hover:not(:disabled) { border-color:var(--indigo); background:#f5f1f9; }
+.button.primary { background:var(--indigo); border-color:var(--indigo); color:white; }
+.button.primary:hover:not(:disabled) { background:#30274f; }
+.button.subtle { background:transparent; }
+.opening { display:grid; grid-template-columns: 1fr 1fr; align-items:center; gap:48px; padding:45px 0 33px; }
+.kicker { color:var(--amber); margin-bottom:9px; font-size:.82rem; }
+h1 { font-size:clamp(3rem,6vw,4.85rem); letter-spacing:-.07em; }
+.opening-copy { color:var(--muted); margin-top:13px; }
+.book-line { padding: 19px 23px 20px; border:1px solid var(--line); border-left:3px solid var(--amber); background:var(--surface); }
+.minor { color:var(--muted); font-size:.83rem; }
+.book-line blockquote, .return-quote { font:1.9rem/1.45 var(--serif); letter-spacing:-.035em; }
+.book-line > p:last-child { margin-top:4px; }
+sup { color:var(--indigo); font: .62em -apple-system,sans-serif; margin-left:.28em; }
+.comparison { border-top:1px solid var(--line); padding-top:21px; }
+.section-head { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; justify-content:space-between; margin-bottom:16px; }
+h2 { font-size:clamp(1.8rem,3vw,2.42rem); letter-spacing:-.055em; }
+.conditions { display:flex; flex-wrap:wrap; gap:5px; }
+.conditions .button { padding:.5rem .72rem; }
+.conditions .button[aria-pressed=true] { background:var(--indigo); color:white; border-color:var(--indigo); }
+.condition-copy { margin-bottom:14px; color:var(--muted); }
+.controls { display:grid; grid-template-columns:auto auto 1fr auto; align-items:center; gap:9px; padding:10px 12px; background:#f0ece3; border:1px solid var(--line); border-radius:5px; margin-bottom:12px; }
+.controls input { width:100%; accent-color:var(--indigo); min-height:36px; }
+.time { min-width:4em; text-align:right; color:var(--indigo); font-variant-numeric:tabular-nums; }
+.play-status { min-width: 4.8em; }
+.views { display:grid; gap:12px; }
+body[data-mode="pair"] .views { grid-template-columns:1fr 1fr; }
+.viewer { min-width:0; background:#fdfbf6; border:1px solid var(--line); border-radius:5px; overflow:hidden; }
+.viewport-head,.viewer-controls { display:flex; flex-wrap:wrap; justify-content:space-between; gap:7px 12px; align-items:center; padding:8px 12px; background:var(--surface); }
+.viewport-head h3,.section-label { font:600 .94rem/1.5 -apple-system,sans-serif; }
+.key { display:flex; flex-wrap:wrap; column-gap:12px; color:var(--muted); font-size:.81rem; }
+.key span:not(:last-child) { white-space:nowrap; }
+.key i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:4px; }
+.key .soil { background:#818262; }
+.key .paving { background:#5e5f72; }
+.key .water { background:#1683a1; }
+.view { display:block; width:100%; height:clamp(310px,31vw,411px); cursor:grab; touch-action:pan-y; background:#fdfbf6; }
+body[data-mode="pair"] .view { height:clamp(222px,23vw,330px); }
+.view:active { cursor:grabbing; }
+.view:focus-visible { outline-offset:-4px; }
+.viewer-controls { border-top:1px solid var(--line); }
+.preset-group { display:flex; flex-wrap:wrap; gap:5px; }
+.viewer-controls .button { min-height:38px; padding:.29rem .56rem; font-size:.84rem; }
+.viewer-controls .button[aria-pressed=true] { border-color:var(--indigo); background:#f5f1f9; color:var(--indigo); }
+.inline-error { padding:1rem; border:1px solid #bfa789; border-radius:5px; background:#fcf3e6; }
+.paper { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.sheet { margin:0; padding:11px 11px 14px; border:1px solid var(--line); background:var(--surface); border-radius:5px; }
+.sheet h3 { font-size:1rem; margin:0 5px 6px; }
+.sheet canvas { display:block; width:100%; height:auto; }
+.paper-actions { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:14px; }
+.note-zone { margin:21px 0 12px; }
+.comparison { padding-bottom:28px; }
+.comparison a.button { text-decoration:none; display:inline-flex; align-items:center; }
+.note-zone h3 { font-size:.99rem; margin-bottom:10px; }
+.note-columns { display:grid; gap:12px; grid-template-columns:1fr; }
+body[data-mode="pair"] .note-columns { grid-template-columns:1fr 1fr; }
+.note-form { display:grid; grid-template-columns:1fr auto; gap:6px; }
+.note-form label { grid-column:1/-1; color:var(--muted); font-size:.84rem; }
+input[type=text],textarea { border:1px solid #c8bfb5; background:var(--surface); color:var(--ink); border-radius:4px; padding:.54rem .65rem; min-width:0; }
+.note-list { margin:10px 0 0; padding-left:22px; }
+.note-list li { font-size:.93rem; margin:4px 0; overflow-wrap:anywhere; }
+.note-list small { margin-left:7px; color:var(--muted); }
+.note-list button { margin-left:9px; background:transparent; border:0; color:var(--indigo); text-decoration:underline; min-height:32px; }
+.return { border-top:1px solid var(--line); padding-top:27px; padding-bottom:32px; }
+.return-quote { margin:8px 0 11px; }
+.answers { display:grid; grid-template-columns:1fr 1fr; gap:15px 17px; margin:16px 0; }
+.answers label { display:block; font-weight:620; font-size:.92rem; }
+.answers textarea { display:block; width:100%; min-height:87px; margin-top:6px; resize:vertical; font-weight:normal; }
+.answers textarea:invalid:not(:focus) { box-shadow:none; }
+.answers .full { grid-column:1/-1; }
+.save-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.status { margin-top:8px; min-height:1.55em; color:var(--indigo); }
+.study { margin-bottom:45px; border-top:1px solid var(--line); padding-top:13px; color:var(--muted); }
+.study summary { cursor:pointer; color:var(--ink); }
+.study ol { margin:12px 0 0; padding-left:22px; }
+.study li { margin:.35em 0; }
+dialog { border:1px solid var(--line); border-radius:6px; max-width:min(500px,calc(100% - 32px)); padding:23px; color:var(--ink); background:var(--paper); }
+dialog::backdrop { background:#211a2c66; }
+dialog p { margin:10px 0; }
+.dialog-actions { display:flex; flex-wrap:wrap; gap:8px; }
+footer { border-top:1px solid var(--line); padding:17px 0 23px; color:var(--muted); font-size:.83rem; }
+.print-only { display:none; }
+@media(max-width:820px) { .wrap { width:calc(100% - 36px); } .opening { gap:22px; padding-top:29px; } }
+@media(max-width:660px) {
+  .opening,.paper,body[data-mode="pair"] .views,body[data-mode="pair"] .note-columns,.answers { grid-template-columns:1fr; }
+  .opening { gap:16px; }
+  .section-head { align-items:flex-start; margin-bottom:9px; }
+  .view,body[data-mode="pair"] .view { height:250px; }
+  .controls { grid-template-columns:auto auto 1fr auto; gap:5px; padding:7px; }
+  .controls .button { padding:.28rem .43rem; }
+  .time { min-width:3.35em; font-size:.86rem; }
+  .button { white-space:normal; }
+}
+@media print {
+  @page { size:A4 portrait; margin:13mm; }
+  body { background:white; color:black; font-size:11pt; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .wrap { width:100%; }
+  .masthead,.opening .opening-copy,.comparison .section-head,.condition-copy,.controls,.views,.paper-actions,
+  .note-zone,.return,.study,footer,.inline-error { display:none !important; }
+  .opening { display:block; padding:0 0 12px; }
+  .opening h1 { font-size:35pt; margin:0 0 12px; }
+  .opening .kicker { display:none; }
+  .book-line { padding:10px 15px; }
+  .comparison { border:0; padding:0; }
+  #paper { display:grid !important; grid-template-columns:1fr 1fr; gap:8px; }
+  .sheet { border-radius:0; break-inside:avoid; }
+  .print-only { display:block; margin-top:24px; }
+  .blank { border-bottom:1px solid #aaa; height:25pt; }
+}
+</style>
+</head>
+<body data-mode="solo">
+<header class="masthead"><div class="wrap">
+  <span class="wordmark">Library <em>2035</em></span>
+  <button class="button subtle" id="open-record" type="button">Open record</button>
+</div></header>
+<main class="wrap">
+  <section class="opening" aria-labelledby="title">
+    <div><p class="kicker">Reading demo</p><h1 id="title">After the Rain</h1>
+      <p class="opening-copy">Compare two yards after the same rain.</p></div>
+    <div class="book-line"><p class="minor">Read the line</p><blockquote>The water is gone.<sup>1</sup><sup>2</sup></blockquote>
+      <p class="minor">1 Soil · 2 Paving</p></div>
+  </section>
+
+  <section class="comparison" aria-labelledby="compare-title">
+    <div class="section-head">
+      <h2 id="compare-title">Compare the two footnotes</h2>
+      <div class="conditions" role="group" aria-label="Reading mode">
+        <button class="button" data-mode="paper" aria-pressed="false">Still sections</button>
+        <button class="button" data-mode="solo" aria-pressed="true">Individual 3D</button>
+        <button class="button" data-mode="pair" aria-pressed="false">Two-reader 3D</button>
+      </div>
+    </div>
+    <p class="condition-copy" id="condition-copy"></p>
+    <div class="controls" id="controls">
+      <button class="button primary play-status" id="play" type="button">Play</button>
+      <button class="button" id="rewind" type="button">Reset</button>
+      <input id="time" type="range" min="0" max="10" value="0" step="0.1" aria-label="Time in the model">
+      <output class="time" id="time-label" for="time">0.0 s</output>
+    </div>
+    <div class="views" id="views"></div>
+    <p class="inline-error" id="scene-error" role="status" hidden>3D is unavailable in this browser. The still sections remain available.</p>
+    <div class="paper" id="paper" hidden>
+      <figure class="sheet"><h3>1. Soil yard</h3><canvas id="paper-soil" width="950" height="618" role="img" aria-label="Still view of the soil section. Water travels below the surface."></canvas></figure>
+      <figure class="sheet"><h3>2. Paved yard</h3><canvas id="paper-paving" width="950" height="618" role="img" aria-label="Still view of the paved section. Water runs to a drain beside the yard."></canvas></figure>
+    </div>
+    <div class="paper-actions" id="paper-actions" hidden>
+      <button class="button" id="print-paper">Print sections</button><span class="minor">Print the two sections and space for your notes on one page.</span>
+    </div>
+    <section class="note-zone" aria-labelledby="note-title">
+      <h3 id="note-title">What did you notice?</h3>
+      <div class="note-columns">
+        <form id="note-a" class="note-form" data-reader="A">
+          <label for="clue-a">Reader A’s observation</label>
+          <input type="text" id="clue-a" name="clue" maxlength="280" required autocomplete="off">
+          <button class="button" type="submit">Add observation</button>
+        </form>
+        <form id="note-b" class="note-form" data-reader="B" hidden>
+          <label for="clue-b">Reader B’s observation</label>
+          <input type="text" id="clue-b" name="clue" maxlength="280" required autocomplete="off">
+          <button class="button" type="submit">Add observation</button>
+        </form>
+      </div>
+      <ul class="note-list" id="notes" aria-label="Saved observations"></ul>
+      <p class="minor" id="note-feedback" role="status"></p>
+    </section>
+    <p class="paper-actions"><a class="button subtle" href="#return-title">Return to the sentence</a></p>
+  </section>
+
+  <section class="return" aria-labelledby="return-title">
+    <h2 id="return-title">Return to the sentence</h2>
+    <blockquote class="return-quote">The water is gone.</blockquote>
+    <p>What does the line mean in each yard? What did you see that supports your reading?</p>
+    <form id="reading-form">
+      <div class="answers">
+        <label>Soil yard<textarea name="soil" maxlength="1200"></textarea></label>
+        <label>Paved yard<textarea name="paving" maxlength="1200"></textarea></label>
+        <label class="full" id="partner-question" hidden>What did you look at again after hearing the other reader?<textarea name="partner" maxlength="1200"></textarea></label>
+      </div>
+      <div class="save-row">
+        <button class="button primary" type="submit">Save record</button>
+        <button class="button" id="download" type="button">Download record</button>
+      </div>
+      <p class="status" role="status" id="save-status"></p>
+    </form>
+  </section>
+  <details class="study">
+    <summary>Reading on a laptop</summary>
+    <ol>
+      <li>Compare the still sections, then move through time in the 3D view.</li>
+      <li>In the two-reader view, pause at the same moment and choose different angles.</li>
+      <li>Return to the sentence and compare your readings. Save an observation to return to its scene.</li>
+    </ol>
+  </details>
+  <section class="print-only">
+    <h2>Return to the sentence</h2>
+    <p>What does the line mean in each yard? What did you see that supports your reading?</p>
+    <p>Soil yard</p><div class="blank"></div><div class="blank"></div>
+    <p>Paved yard</p><div class="blank"></div><div class="blank"></div>
+  </section>
+</main>
+<footer><p class="wrap">A simplified water model for the Library 2035 reading scenario.</p></footer>
+
+<dialog id="record-dialog" aria-labelledby="record-heading">
+  <h2 id="record-heading">Open record</h2>
+  <p>Reopen the last record saved in this browser, or open a downloaded record file.</p>
+  <div class="dialog-actions">
+    <button class="button primary" id="reopen">Open last saved record</button>
+    <button class="button" id="choose-file">Choose record file</button>
+    <button class="button subtle" id="close-dialog">Close</button>
+  </div>
+  <p class="status" id="record-status" role="status"></p>
+  <input id="record-file" type="file" accept=".json,application/json" hidden>
+</dialog>
+
+<template id="view-template">
+  <article class="viewer">
+    <div class="viewport-head">
+      <h3></h3>
+      <div class="key"><span><i class="soil"></i>Soil yard</span><span><i class="paving"></i>Paved yard</span><span><i class="water"></i>Water path</span></div>
+    </div>
+    <canvas class="view" tabindex="0" aria-label="3D section. Drag or press the arrow keys to change viewpoint."></canvas>
+    <div class="viewer-controls">
+      <div class="preset-group" role="group" aria-label="Choose a viewpoint">
+        <button type="button" class="button" data-view="oblique" aria-pressed="true">Oblique</button>
+        <button type="button" class="button" data-view="section" aria-pressed="false">Section</button>
+        <button type="button" class="button" data-view="overhead" aria-pressed="false">From above</button>
+      </div>
+      <span class="minor">Drag to look around</span>
+    </div>
+  </article>
+</template>
+<script src="../../assets/three.min.js"></script>
+<script src="after-the-rain.js"></script>
+</body>
+</html>

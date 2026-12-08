@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library 2035 · True Machines</title>
+  <meta name="description" content="What happens when a footnote becomes a place? A Future Insight report on reading, AI and the public library in 2035.">
+  <link rel="canonical" href="https://truemachines.ai/research/library-2035/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="True Machines">
+  <meta property="og:title" content="Library 2035 · True Machines">
+  <meta property="og:description" content="One sentence opens into sound, a material comparison or a room. Explore four futures for the public library.">
+  <meta property="og:url" content="https://truemachines.ai/research/library-2035/">
+  <meta property="og:image" content="https://truemachines.ai/research/library-2035/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A hand turns the page of a book. A line leads to a cutaway and a shared library worktable.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../assets/color.css">
+  <link rel="stylesheet" href="../../assets/site-chrome.css">
+  <style>@view-transition { navigation: auto; }</style>
+  <link rel="stylesheet" href="library.css">
+  <script src="library.js" defer></script>
+</head>
+<body class="report-page">
+  <a class="skip" href="#reading">Skip to the study</a>
+  <header class="library-header">
+    <div class="tm-primary">
+      <a class="tm-brand" href="../../" aria-label="True Machines, home">true machines</a>
+      <nav class="tm-primary-links" aria-label="Primary">
+        <a href="../../projects.html">Work</a>
+        <a href="../../projects.html#future-insight-index">Future Insight</a>
+      </nav>
+    </div>
+  </header>
+  <main class="library-main" id="reading">
+    <div class="library-wrap">
+      <section class="library-hero" aria-labelledby="library-title">
+        <div>
+          <p class="eyebrow">Future Insight</p>
+          <h1 id="library-title">Library 2035</h1>
+          <p class="hero-question">What happens when a footnote becomes a place?</p>
+          <p class="hero-deck">Four futures for a public library where a sentence can open a sound, a physical sample or a room.</p>
+          <div class="actions">
+            <a class="action primary" href="#after-the-rain">Read the scene</a>
+            <a class="text-link" href="assets/library-2035-report.pdf" download>Download the report</a>
+          </div>
+        </div>
+        <img class="hero-art" src="assets/cover.webp" width="1200" height="800" alt="An open book leads to a section of ground, a shared library table and two people on a marked route.">
+      </section>
+
+      <section class="library-section" id="after-the-rain" aria-labelledby="rain-title">
+        <div class="section-lead">
+          <h2 id="rain-title">After the Rain</h2>
+          <p>Two yards received the same rain. In each, the surface is dry by the end of the scene.</p>
+        </div>
+        <figure class="rain-reading">
+          <img src="assets/after-rain.webp" width="1200" height="800" loading="lazy" alt="Two footnotes link the same sentence to cutaways of soil and paving, shown side by side on a library table.">
+          <figcaption>
+            <blockquote>“The water is gone.”<sup>1</sup><sup>2</sup></blockquote>
+            <ol>
+              <li><strong>Soil</strong><span>Follow the water below the surface.</span></li>
+              <li><strong>Paving</strong><span>Find where the water leaves the yard.</span></li>
+            </ol>
+            <p>Look at both sections. Then read the sentence again.</p>
+          </figcaption>
+        </figure>
+        <div class="actions demo-actions">
+          <button class="action primary" id="toggle-demo" type="button" aria-expanded="false" aria-controls="demo-panel" hidden>Explore in 3D</button>
+          <a class="text-link" href="assets/library-2035-report.pdf#page=97">Read When a Footnote Becomes a Place</a>
+          <noscript><a class="text-link" href="after-the-rain.html">Open the reading demo</a></noscript>
+        </div>
+        <div id="demo-panel" hidden>
+          <iframe id="reading-demo" title="After the Rain · Interactive reading demo" data-source="after-the-rain.html" allow="fullscreen"></iframe>
+          <a class="text-link" href="after-the-rain.html">Open the demo on its own page</a>
+        </div>
+      </section>
+
+      <section class="library-section" id="four-worlds" aria-labelledby="worlds-title">
+        <div class="section-lead">
+          <h2 id="worlds-title">One sentence, four worlds</h2>
+          <p>Choose where you read and what has to be in place to reopen the experience.</p>
+        </div>
+        <div class="worlds-layout">
+          <table class="world-matrix">
+            <caption>Where can you read it, and who can reopen it?</caption>
+            <thead><tr><td></td><th scope="col">Take it home</th><th scope="col">Go to a dedicated place</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">The library can reopen it</th>
+                <td><button type="button" disabled data-world="home" aria-pressed="true" aria-controls="world-detail">The Library at Home</button></td>
+                <td><button type="button" disabled data-world="shared" aria-pressed="false" aria-controls="world-detail">The Shared Reading Room</button></td>
+              </tr>
+              <tr><th scope="row">Access has a term</th>
+                <td><button type="button" disabled data-world="subscription" aria-pressed="false" aria-controls="world-detail">The Subscription Library</button></td>
+                <td><button type="button" disabled data-world="hall" aria-pressed="false" aria-controls="world-detail">The Immersive Hall</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="world-detail" id="world-detail" aria-live="polite">
+            <img id="world-image" src="assets/world-home.webp" width="770" height="504" loading="lazy" alt="A reader opens two small AR cutaways above a book at a kitchen table.">
+            <h3 id="world-name">The Library at Home</h3>
+            <p id="world-description">Open the two models at an ordinary kitchen table. A library-held copy gives you a way back when your device changes.</p>
+            <a class="text-link" id="world-report-link" href="assets/library-2035-report.pdf#page=71">Read this world in the report</a>
+          </div>
+        </div>
+        <noscript><p><a class="text-link" href="assets/library-2035-report.pdf#page=69">Read all four worlds in the report</a></p></noscript>
+      </section>
+
+      <section class="library-section" id="reading-stories" aria-labelledby="stories-title">
+        <div class="section-lead">
+          <h2 id="stories-title">Eight acts of reading</h2>
+          <p>Each story pairs a different reading action with the concept that makes it possible.</p>
+        </div>
+        <ol class="stories">
+          <li><div><h3>Words from Home</h3><p>A child and her grandfather hear three voices behind one printed word.</p></div><div class="story-actions"><a href="assets/library-2035-report.pdf#page=106" aria-label="Read Words from Home">Story</a><a href="assets/library-2035-report.pdf#page=142" aria-label="Read the Word Companion concept">AI concept</a></div></li>
+          <li><div><h3>The Joint Won’t Fit</h3><p>A physical wood sample changes how a reader understands a diagram.</p></div><div class="story-actions"><a href="assets/library-2035-report.pdf#page=110" aria-label="Read The Joint Won’t Fit">Story</a><a href="assets/library-2035-report.pdf#page=145" aria-label="Read the Metamorphasurface Bench concept">AI concept</a></div></li>
+          <li><div><h3>Notes in a Locked Room</h3><p>A book club leaves a note on the lamp that made them reread the scene.</p></div><div class="story-actions"><a href="assets/library-2035-report.pdf#page=114" aria-label="Read Notes in a Locked Room">Story</a><a href="assets/library-2035-report.pdf#page=148" aria-label="Read the Spatial Marginalia concept">AI concept</a></div></li>
+          <li><div><h3>Twelve Steps</h3><p>Two readers walk different routes and cross on the same beat.</p></div><div class="story-actions"><a href="assets/library-2035-report.pdf#page=118" aria-label="Read Twelve Steps">Story</a><a href="assets/library-2035-report.pdf#page=151" aria-label="Read the Two-Path Score Room concept">AI concept</a></div></li>
+          <li><div><h3>The River Between the Lines</h3><p>A riverbank hides a different part of the story from each viewpoint.</p></div><div class="story-actions"><a href="assets/library-2035-report.pdf#page=122" aria-label="Read The River Between the Lines">Story</a><a href="assets/library-2035-report.pdf#page=154" aria-label="Read the Reversible Section concept">AI concept</a></div></li>
+          <li><div><h3>The Missing Leaf</h3><p>A reader and conservator disagree about one faint mark on a manuscript.</p></div><div class="story-actions"><a href="assets/library-2035-report.pdf#page=126" aria-label="Read The Missing Leaf">Story</a><a href="assets/library-2035-report.pdf#page=157" aria-label="Read the Conservation Reading Desk concept">AI concept</a></div></li>
+          <li><div><h3>The Night Forest</h3><p>A reader hears the same moment from two different listening positions.</p></div><div class="story-actions"><a href="assets/library-2035-report.pdf#page=130" aria-label="Read The Night Forest">Story</a><a href="assets/library-2035-report.pdf#page=160" aria-label="Read the Listening Position concept">AI concept</a></div></li>
+          <li><div><h3>The Last Train</h3><p>Two readers bring different clocks and clues to the same table.</p></div><div class="story-actions"><a href="assets/library-2035-report.pdf#page=134" aria-label="Read The Last Train">Story</a><a href="assets/library-2035-report.pdf#page=163" aria-label="Read the Common Clock Table concept">AI concept</a></div></li>
+        </ol>
+      </section>
+
+      <section class="library-section report-layout" id="report" aria-labelledby="report-title">
+        <div>
+          <h2 id="report-title">Read the report</h2>
+          <p>32 signals, six critical uncertainties, four 2035 worlds, eight scenarios and eight AI concepts.</p>
+          <div class="actions">
+            <a class="action primary" href="assets/library-2035-report.pdf" download>Download PDF</a>
+            <a class="text-link" href="assets/library-2035-report.pdf">Open PDF</a>
+          </div>
+          <p class="file-note">English report draft · 184 pages · 42 MB</p>
+        </div>
+        <nav class="report-chapters" aria-label="Report chapters">
+          <a href="assets/library-2035-report.pdf#page=9"><span>Signals</span><span>9</span></a>
+          <a href="assets/library-2035-report.pdf#page=49"><span>Critical Uncertainties</span><span>49</span></a>
+          <a href="assets/library-2035-report.pdf#page=69"><span>Four Worlds</span><span>69</span></a>
+          <a href="assets/library-2035-report.pdf#page=97"><span>When a Footnote Becomes a Place</span><span>97</span></a>
+          <a href="assets/library-2035-report.pdf#page=106"><span>Scenarios</span><span>106</span></a>
+          <a href="assets/library-2035-report.pdf#page=138"><span>AI Concepts</span><span>138</span></a>
+          <a href="assets/library-2035-report.pdf#page=166"><span>Pathways and Implications</span><span>166</span></a>
+          <a href="assets/library-2035-report.pdf#page=178"><span>Sources and Trace Index</span><span>178</span></a>
+        </nav>
+      </section>
+
+      <footer class="library-footer" aria-label="More from Future Insight">
+        <a class="text-link" href="../../projects.html#future-insight-index">Future Insight</a>
+        <a class="text-link" href="../home-2035/">Home 2035</a>
+        <a class="text-link" href="../gathering-2035/">Gathering 2035</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
