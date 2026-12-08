@@ -1,6 +1,5 @@
 @font-face { font-family: 'EB Garamond'; src: url('assets/title.ttf') format('truetype'); font-display: swap; }
 @font-face { font-family: 'Instrument Sans'; src: url('assets/body.ttf') format('truetype'); font-display: swap; }
-@view-transition { navigation: auto; }
 
 * { box-sizing: border-box; }
 body { margin: 0; font: 1rem/1.55 'Instrument Sans', system-ui, sans-serif; }
