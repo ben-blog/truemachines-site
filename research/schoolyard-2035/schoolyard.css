@@ -1,0 +1,156 @@
+@view-transition { navigation: auto; }
+
+@font-face {
+  font-family: "Report Garamond";
+  src: url("../home-2035/assets/fonts/garamond-book.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Report Garamond";
+  src: url("../home-2035/assets/fonts/garamond-title.woff") format("woff");
+  font-weight: 600;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--text-1);
+  background: var(--bg);
+  font: 400 1rem/1.5 system-ui, sans-serif;
+}
+a { color: inherit; text-underline-offset: .22em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+[hidden] { display: none !important; }
+.masthead { background: var(--surface); padding-block: 8px; }
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  left: 12px;
+  top: 12px;
+  padding: .5rem .8rem;
+  background: var(--bg);
+  transform: translateY(-180%);
+}
+.skip-link:focus { transform: translateY(0); }
+.report-wrap {
+  width: min(1120px, calc(100% - 2 * var(--tm-gutter)));
+  margin: 0 auto;
+}
+.paper { background: var(--bg); color: var(--text-1); }
+.report-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .96fr);
+  gap: clamp(24px, 4.5vw, 62px);
+  align-items: center;
+  padding-block: clamp(40px, 6vw, 92px) clamp(36px, 6vw, 72px);
+  border-bottom: 1px solid var(--line-2);
+}
+.eyebrow, .folios {
+  color: var(--text-3);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.eyebrow { margin: 0 0 .95rem; }
+h1, h2, h3, .subtitle { font-family: "Report Garamond", Georgia, serif; }
+h1 {
+  margin: 0;
+  font-size: clamp(3.25rem, 6.2vw, 6.4rem);
+  line-height: .95;
+  font-weight: 600;
+  letter-spacing: -.045em;
+}
+h1 em { color: var(--accent); font-style: normal; white-space: nowrap; }
+.subtitle { font-size: clamp(1.45rem, 2.7vw, 2.05rem); line-height: 1.12; margin: .65rem 0 .85rem; }
+.dek { color: var(--text-2); max-width: 42ch; margin: 0 0 1.55rem; }
+.report-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  min-height: 46px;
+  padding: .62rem .94rem;
+  border: 1px solid var(--line-2);
+  font-size: .94rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.action:hover { background: var(--surface); }
+.action-primary { border-color: var(--accent); background: var(--accent-deep); color: var(--on-accent-deep); }
+.action-primary:hover { background: var(--text-1); color: var(--bg); }
+.file-note { margin: .63rem 0 0; color: var(--text-3); font-size: .8rem; }
+.hero-figure img { width: 100%; border: 1px solid var(--line-1); }
+.hero-figure figcaption { margin-top: .7rem; color: var(--text-3); font: 400 1.08rem/1.3 "Report Garamond", Georgia, serif; }
+.spread-section, .report-index { padding-block: clamp(30px, 5vw, 60px); }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 2rem; }
+.section-head h2, .report-index h2 { margin: 0; font-size: clamp(2.25rem, 4vw, 3.4rem); font-weight: 600; line-height: .98; }
+.section-head p { margin: 0; color: var(--text-3); font-size: .9rem; }
+.spread-nav {
+  display: flex;
+  flex-wrap: wrap;
+  margin-block: 1.1rem 1.35rem;
+  gap: .35rem 1rem;
+  border-block: 1px solid var(--line-2);
+}
+.spread-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .2rem .52rem;
+  border-bottom: 2px solid transparent;
+  color: var(--text-2);
+  font-size: .91rem;
+  text-decoration: none;
+}
+.spread-nav a:hover, .spread-nav a[aria-current="location"] { border-bottom-color: var(--accent); color: var(--accent); }
+.preview + .preview { margin-top: 2.5rem; }
+.preview[hidden] + .preview { margin-top: 0; }
+.preview-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; }
+.preview-heading h3 { font-size: clamp(1.8rem, 3.2vw, 2.55rem); font-weight: 600; line-height: 1; margin: 0; }
+.folios { margin: 0; }
+.preview-caption { margin: .45rem 0 1rem; color: var(--text-2); max-width: 75ch; font-size: .94rem; }
+.spread { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.spread a { display: block; background: var(--surface); box-shadow: 0 0 0 1px var(--line-1); }
+.spread a:hover { box-shadow: 0 0 0 1px var(--accent); }
+.spread img { width: 100%; }
+.page-link { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; margin-top: .5rem; color: var(--accent); }
+.report-index {
+  border-top: 1px solid var(--line-2);
+  display: grid;
+  grid-template-columns: minmax(0, .7fr) minmax(0, 1fr);
+  gap: 1.5rem 2rem;
+}
+.report-index nav { border-top: 1px solid var(--line-2); }
+.report-index a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding-block: .5rem;
+  border-bottom: 1px solid var(--line-2);
+  text-decoration: none;
+}
+.report-index a:hover { color: var(--accent); }
+.report-index a span + span { color: var(--text-3); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.report-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .65rem 1rem;
+  padding: 1.25rem 0 2rem;
+  border-top: 1px solid var(--line-2);
+  color: var(--text-3);
+}
+@media (max-width: 730px) {
+  .report-hero, .report-index { grid-template-columns: 1fr; }
+  .hero-figure { max-width: 33rem; }
+  .spread { grid-template-columns: 1fr; }
+}
