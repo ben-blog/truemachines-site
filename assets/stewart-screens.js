@@ -2,6 +2,7 @@
 
 /* Stewart, "Screens": the working pages themselves, live, scaled to fit beside the text. */
 (function () {
+  const V = (document.currentScript.src.split('?')[1] || ''); // the page's stamp, passed on to the frame
   // the four menus, and the screen each one opens on
   const menus = [['AI-native engineering', 'definition'], ['What is Stewart', 'what'], ['Unified SoT', 'schema'], ['Runtime', 'zones']];
   // every screen: the menu it belongs to, and a line about it
@@ -42,7 +43,7 @@
       say.textContent = screens[id][1];
       full.href = cover.href = 'stewart/index.html#' + id;
     }
-    function go(id) { mark(id); frame.src = 'stewart/index.html?embed#' + id; }
+    function go(id) { mark(id); frame.src = 'stewart/index.html?embed&' + V + '#' + id; }
     function fit() {
       const free = wrap.clientHeight - tabs.offsetHeight - foot.offsetHeight - 32 - parseFloat(getComputedStyle(wrap).paddingTop) - parseFloat(getComputedStyle(wrap).paddingBottom);
       const inner = wrap.clientWidth - parseFloat(getComputedStyle(wrap).paddingLeft) * 2;
