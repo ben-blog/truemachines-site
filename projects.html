@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="assets/type.css">
 <link rel="stylesheet" href="assets/site-chrome.css">
 <link rel="stylesheet" href="assets/work-index.css">
+<link rel="stylesheet" href="assets/nemawashi-preview.css">
 <script src="assets/input-mode.js"></script>
 <script src="assets/work-channels.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -417,6 +418,7 @@ body.tm-locked{overflow:hidden}
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 620px">
 <p class="t-subhead">In gardening, nemawashi is the work around a tree&#x27;s roots before it is moved; in Japan it is also the quiet groundwork done with people before anything is decided. Nemawashi does that groundwork for the people you meet.</p>
 <p class="t-body dim">A personal agent for relationships. It keeps an understanding of each person you have met: who they are, what is happening with them now, and what they mean to you. From that it brings up the next move, a follow-up, a word of congratulations, an introduction, a briefing before you meet. What it writes stays a draft until you confirm it, and nothing goes out without your approval.</p>
+<div><button type="button" class="tm-ghost t-body" data-nemawashi-interface>Preview the interface (EN / 日本語) →</button></div>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px"><span class="t-label dim">In development</span></div>
 <div style="display: flex; flex-direction: column; gap: 14px"><p class="t-label dim">What you are seeing</p><ol class="tm-notes"><li class="t-small"><span class="t-label">01</span>Each standing piece is a person you have met. The threads between them are what connects them: a company, a meeting, an introduction.</li><li class="t-small"><span class="t-label">02</span>The rings around each person are how well they are understood, and they widen as the agent learns more.</li><li class="t-small"><span class="t-label">03</span>When the moment comes, the light runs to one person: the next right move, offered as a draft for you to take or leave.</li></ol></div>
 
@@ -551,47 +553,64 @@ float snoise(vec3 v){
 
   _boot() {
     const tm = this._tm;
-    if (!tm || tm.dead || tm.raf) return;
-    tm.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    tm.onMove = (e) => { tm.px = e.clientX; tm.py = e.clientY; };
-    window.addEventListener('pointermove', tm.onMove, { passive: true });
-    let last = performance.now();
-    const loop = (now) => {
-      if (tm.dead) return;
-      tm.raf = requestAnimationFrame(loop);
-      const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
-      last = now;
-      if (!tm.scenes.length) return;
-      tm.time += dt * (this.props.motion ?? 1) * (tm.reduced ? 0.2 : 1);
-      tm.accent = this._rgb(this.props.accent ?? '#c2a0ee');
-      for (const s of tm.scenes) {
-        const c = s.canvas;
-        const w = c.clientWidth, h = c.clientHeight;
-        if (!w || !h) continue;
-        if (w !== s.w || h !== s.h) { s.w = w; s.h = h; s.renderer.setSize(w, h, false); s.resize(w, h); }
-        const r = c.getBoundingClientRect();
-        const nx = ((tm.px - r.left) / r.width) * 2 - 1;
-        const ny = -(((tm.py - r.top) / r.height) * 2 - 1);
-        s.update({ t: tm.time, dt: dt, nx: nx, ny: ny, inside: Math.abs(nx) <= 1 && Math.abs(ny) <= 1, rect: r });
-        s.renderer.render(s.scene, s.camera);
-      }
-    };
-    tm.raf = requestAnimationFrame(loop);
+    if (!tm || tm.dead) return;
+    if (!tm.onMove) {
+      tm.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      tm.onMove = (e) => { tm.px = e.clientX; tm.py = e.clientY; };
+      window.addEventListener('pointermove', tm.onMove, { passive: true });
+      let last = performance.now();
+      const loop = (now) => {
+        if (tm.dead) return;
+        if (!tm.scenes.some((s) => !s.paused)) { tm.raf = 0; return; }
+        tm.raf = requestAnimationFrame(loop);
+        const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
+        last = now;
+        if (!tm.scenes.length) return;
+        tm.time += dt * (this.props.motion ?? 1) * (tm.reduced ? 0.2 : 1);
+        tm.accent = this._rgb(this.props.accent ?? '#c2a0ee');
+        for (const s of tm.scenes) {
+          if (s.paused) continue;
+          const c = s.canvas;
+          const w = c.clientWidth, h = c.clientHeight;
+          if (!w || !h) continue;
+          if (w !== s.w || h !== s.h) { s.w = w; s.h = h; s.renderer.setSize(w, h, false); s.resize(w, h); }
+          const r = c.getBoundingClientRect();
+          const nx = ((tm.px - r.left) / r.width) * 2 - 1;
+          const ny = -(((tm.py - r.top) / r.height) * 2 - 1);
+          s.update({ t: tm.time, dt: dt, nx: nx, ny: ny, inside: Math.abs(nx) <= 1 && Math.abs(ny) <= 1, rect: r });
+          s.renderer.render(s.scene, s.camera);
+        }
+      };
+      tm._loop = loop;
+    }
+    if (!tm.raf) tm.raf = requestAnimationFrame(tm._loop);
   }
 
-  /* Mount one scene into a canvas. Returns a handle with stop(). Only mounted scenes render. */
+  _haltLoop() {
+    const tm = this._tm;
+    if (!tm || tm.dead || tm.scenes.some((s) => !s.paused)) return;
+    if (tm.raf) { cancelAnimationFrame(tm.raf); tm.raf = 0; }
+  }
+
+  /* Mount one scene into a canvas. Returns a handle with stop(), pause() and resume(). Only mounted scenes render. */
   mount(canvas, name) {
     const tm = this._tm;
     const fn = { refinery: '_refineryScene', tessera: '_tesseraScene', assay: '_torenScene', nemawashi: '_nemawashiScene' }[name];
     if (!fn || !window.THREE) return null;
     let s;
     try { s = this[fn](canvas); } catch (e) { console.warn('[truemachines] scene unavailable: ' + name, e); return null; }
+    s.paused = false;
     tm.scenes.push(s);
     this._boot();
-    return { stop: () => {
-      const i = tm.scenes.indexOf(s); if (i >= 0) tm.scenes.splice(i, 1);
-      try { s.dispose && s.dispose(); s.renderer.dispose(); s.renderer.forceContextLoss(); } catch (e) {}
-    } };
+    const self = this;
+    return {
+      stop: () => {
+        const i = tm.scenes.indexOf(s); if (i >= 0) tm.scenes.splice(i, 1);
+        try { s.dispose && s.dispose(); s.renderer.dispose(); s.renderer.forceContextLoss(); } catch (e) {}
+      },
+      pause: () => { s.paused = true; self._haltLoop(); },
+      resume: () => { s.paused = false; s.w = 0; s.h = 0; self._boot(); }
+    };
   }
 
   _k(dt, rate) {
@@ -1160,6 +1179,7 @@ const inst = new TMScenes(); inst._setup();
 window.TMScene = { mount: (c, n) => inst.mount(c, n) };
 })();
 </script>
+<script src="assets/nemawashi-preview.js"></script>
 <script>
 (function () {
   var sheet = document.querySelector('[data-sheet]');
@@ -1167,10 +1187,81 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
   var body = sheet.querySelector('[data-sheet-body]'), vis = sheet.querySelector('[data-sheet-vis]'), pos = sheet.querySelector('[data-sheet-pos]');
   var items = Array.prototype.slice.call(document.querySelectorAll('.tm-item'));
   var ids = items.map(function (a) { return a.id; });
-  var handle = null, current = null, lastFocus = null, noteTimer = 0;
+  var handle = null, current = null, lastFocus = null, noteTimer = 0, nwMode = 'concept';
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!vis.id) vis.id = 'tm-sheet-vis';
 
-  function stopVis() { if (handle && handle.stop) handle.stop(); handle = null; vis.innerHTML = ''; clearInterval(noteTimer); }
+  function stopVis() {
+    var preview = vis.querySelector('[data-nw-root]');
+    if (preview && preview._nw) { preview._nw.destroy(); preview._nw = null; }
+    if (handle && handle.stop) handle.stop();
+    handle = null;
+    vis.innerHTML = '';
+    vis.removeAttribute('data-mode');
+    sheet.classList.remove('nw-interface');
+    nwMode = 'concept';
+    clearInterval(noteTimer);
+  }
+
+  function syncPreviewControl() {
+    var buttons = vis.querySelectorAll('.nw-mode button');
+    Array.prototype.forEach.call(buttons, function (b) {
+      var on = b.getAttribute('data-mode') === nwMode;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    var cta = body.querySelector('[data-nemawashi-interface]');
+    if (cta) cta.setAttribute('aria-pressed', nwMode === 'interface' ? 'true' : 'false');
+  }
+
+  function setNwMode(mode) {
+    if (current !== 'nemawashi') return;
+    nwMode = mode === 'interface' ? 'interface' : 'concept';
+    var preview = vis.querySelector('[data-nw-root]');
+    var conceptOn = nwMode === 'concept';
+    sheet.classList.toggle('nw-interface', !conceptOn);
+    vis.setAttribute('data-mode', nwMode);
+    if (preview) preview.hidden = conceptOn;
+    if (!conceptOn && preview && !preview._nw && window.NemawashiPreview) preview._nw = window.NemawashiPreview.mount(preview);
+    syncPreviewControl();
+    if (conceptOn) { if (handle && handle.resume) handle.resume(); }
+    else if (handle && handle.pause) handle.pause();
+  }
+
+  function mountNemawashiChrome() {
+    var bar = document.createElement('div');
+    bar.className = 'nw-mode';
+    bar.setAttribute('role', 'tablist');
+    bar.setAttribute('aria-label', 'Nemawashi view');
+    [['concept', 'Concept', true], ['interface', 'Interface', false]].forEach(function (item) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 't-small';
+      b.id = 'nw-mode-' + item[0];
+      b.setAttribute('role', 'tab');
+      b.setAttribute('data-mode', item[0]);
+      b.setAttribute('aria-selected', item[2] ? 'true' : 'false');
+      b.tabIndex = item[2] ? 0 : -1;
+      b.textContent = item[1];
+      b.addEventListener('click', function () { setNwMode(item[0]); });
+      bar.appendChild(b);
+    });
+    bar.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      e.stopPropagation();
+      setNwMode(nwMode === 'concept' ? 'interface' : 'concept');
+      var on = bar.querySelector('[aria-selected="true"]');
+      if (on) on.focus();
+    });
+    var preview = document.createElement('div');
+    preview.className = 'nw-preview';
+    preview.setAttribute('data-nw-root', '');
+    preview.hidden = true;
+    vis.appendChild(preview);
+    vis.appendChild(bar);
+    vis.setAttribute('data-mode', 'concept');
+  }
   function show(id, push) {
     var a = document.getElementById(id);
     if (!a || ids.indexOf(id) < 0) return;
@@ -1186,7 +1277,12 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
     var scene = a.getAttribute('data-scene');
     if (scene) {
       var c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); vis.appendChild(c);
-      requestAnimationFrame(function () { if (current === id && window.TMScene) handle = window.TMScene.mount(c, scene); });
+      if (scene === 'nemawashi') mountNemawashiChrome();
+      requestAnimationFrame(function () {
+        if (current !== id || !window.TMScene) return;
+        handle = window.TMScene.mount(c, scene);
+        if (scene === 'nemawashi' && nwMode === 'interface' && handle && handle.pause) handle.pause();
+      });
     } else if (a.hasAttribute('data-panel')) {
       var t = a.querySelector('template'); if (t) vis.innerHTML = t.innerHTML;
     }
@@ -1197,6 +1293,15 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
       Array.prototype.forEach.call(notes, function (li, j) { li.addEventListener('mouseenter', function () { clearInterval(noteTimer); Array.prototype.forEach.call(notes, function (x) { x.classList.remove('on'); }); li.classList.add('on'); }); });
     }
     body.querySelectorAll('[data-open]').forEach(function (el) { el.addEventListener('click', function (e) { e.preventDefault(); open(el.getAttribute('data-open')); }); });
+    var openPreview = body.querySelector('[data-nemawashi-interface]');
+    if (openPreview) {
+      openPreview.setAttribute('aria-controls', vis.id);
+      openPreview.addEventListener('click', function () {
+        setNwMode('interface');
+        var iface = vis.querySelector('#nw-mode-interface');
+        if (iface) iface.focus();
+      });
+    }
     if (!sheet.classList.contains('open')) { lastFocus = document.activeElement; sheet.classList.add('open'); document.body.classList.add('tm-locked'); if (window.TMMap) window.TMMap.pause(true); }
     sheet.querySelector('.tm-sheet-text').scrollTop = 0;
     var ht = sheet.querySelector('#tm-sheet-title'); (ht || sheet.querySelector('[data-close]')).focus({ preventScroll: true });
@@ -1231,10 +1336,13 @@ window.TMScene = { mount: (c, n) => inst.mount(c, n) };
   document.addEventListener('keydown', function (e) {
     if (!sheet.classList.contains('open')) return;
     if (e.key === 'Escape') close(false);
+    else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && e.target.closest && e.target.closest('.nw-mode, .nw-preview')) return;
     else if (e.key === 'ArrowRight') step(1);
     else if (e.key === 'ArrowLeft') step(-1);
     else if (e.key === 'Tab') {
-      var f = sheet.querySelectorAll('a[href], button'); if (!f.length) return;
+      var nodes = sheet.querySelectorAll('a[href], button');
+      var f = Array.prototype.filter.call(nodes, function (el) { return !el.closest('[hidden]'); });
+      if (!f.length) return;
       var first = f[0], last = f[f.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
