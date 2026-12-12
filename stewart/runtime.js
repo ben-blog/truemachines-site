@@ -22,7 +22,7 @@ CACHE:{t:'b',x:877,y:391,w:142,h:44,c:GR,a:'Memory cache',b:'Frequent docs, valu
 CON:{t:'b',x:725,y:468,w:142,h:44,c:NE,a:'DW · contracts',b:'Start date · terms',i:'Finds the plan and start date to select the terms version. Queried before the baseline and values, because answers depend on the start date. Metrics and scores are also read here.'},
 RAG:{t:'b',x:725,y:391,w:142,h:44,c:MG,a:'RAG index',b:'terms, manuals',i:'For citing and quoting original text only. Re-indexed only when source material changes. For numbers and judgments, Canonical and the business baseline take precedence.'},
 BIZ:{t:'b',x:877,y:468,w:142,h:44,c:NE,a:'Business systems',b:'Apply · record · send',i:'Order system, call records, document repository and notice delivery. Registration and sending happen here as well as lookup, only through registered business Tools.'},
-EACP:{t:'j',x:801,y:538,w:232,h:60,c:RD,a:'EACP',b:'decides for all zones',i:'Enterprise Agent Control Plane. Decides every call for each zone’s MCP Gateway: checks identity, scope and action, returns Allow, Needs approval or Block, and writes the audit log. No initiative can turn its rules off.'},
+Assay:{t:'j',x:801,y:538,w:232,h:60,c:RD,a:'Assay',b:'decides for all zones',i:'The control layer for AI agents. Decides every call for each zone’s MCP Gateway: checks identity, scope and action, returns Allow, Needs approval or Block, and writes the audit log. No initiative can turn its rules off.'},
 RQA:{t:'a',x:189,y:113.2,w:106,h:73.8,c:INK,a:'Requirements Definition',as:'Requirements',i:'Works with the business to define requirements and acceptance cases. Responsible for the Requirement document. Has its own harness and Guardrail.'},
 FDA:{t:'a',x:305,y:113.2,w:106,h:73.8,c:INK,a:'Functional Design',as:'Functional',i:'Creates the Composition, Scenario, data model, Knowledge Source, evaluation cases and Prototype candidates, working with the solution designer.'},
 CDA:{t:'a',x:479,y:113.2,w:220,h:73.8,c:INK,a:'Coding agent',i:'Writes technical specs, the build plan and code, and fixes them until tests pass. Works in isolation and uses the Development MCP Gateway only for outside systems. Cannot change acceptance tests. The solution designer finalizes.'},
@@ -43,23 +43,23 @@ SRC:{t:'b',st:1,x:74,y:510,w:108,h:54.1,c:NE,a:'Source material',as:'Sources',b:
 NRM:{t:'b',x:246,y:510,w:180,h:54.1,c:VI,a:'Values · indexing',b:'Extract · parse text',i:'Values are extracted from contract terms, price lists and standard codes, their conditions are fixed, and they enter Canonical once the baseline owner and the business approve. Original text is parsed into the RAG index.'},
 GW1:{t:'m',x:504,y:510,w:228,h:84,c:RD,a:'Development MCP Gateway',ls:['Git · CI · standards','Metadata · dev DB (read) · PRs'],i:'Tool access for every development agent: Git, CI, standards, metadata and dev/test DBs (read-only, synthetic or masked data). Writes only to the agent’s own branch. No customer data or production systems.'},
 AG:{t:'o',x:1180,y:255,w:384,h:358,c:INK,a:'Assigned agent',b:'selected one, expanded',l:1,i:'Each action has its own agent. The structure is the same; the baseline loaded as Skills and the Tools differ. Defined by an Agent Spec, and only versions that pass evaluation go live.'},
-HAR:{t:'o',x:1180,y:269,w:368,h:314,c:BL,a:'Harness',b:'one per agent',l:1,i:'The runtime around the model that keeps its work on track: Skills, context, Tool call order, Guardrails and limits. Whether a call is allowed is decided by the EACP.'},
+HAR:{t:'o',x:1180,y:269,w:368,h:314,c:BL,a:'Harness',b:'one per agent',l:1,i:'The runtime around the model that keeps its work on track: Skills, context, Tool call order, Guardrails and limits. Whether a call is allowed is decided by Assay.'},
 SKL:{t:'b',x:1186,y:181,w:336,h:62,c:GR,a:'Skill = baseline step',b:'Step: order · Norm: criteria · Term: words',hl:1,i:'Loads the step, its Norms and its Terms as one bundle, through the Field MCP Gateway. Example: call review within the quality check '+c('PD-012#S03')+', judged against '+c('N-031')+'. When the baseline changes, the next run uses the new version.'},
 CTX:{t:'b',x:1099,y:252,w:162,h:52,c:BL,a:'Context',b:'Instr. · Skill · memory',i:'Combines the Instruction, the baseline loaded as a Skill, the Business Wiki and session memory within the token budget.'},
 GI:{t:'b',x:1273,y:252,w:162,h:52,c:BL,a:'Guardrail: input',b:'Isolate text',gd:1,i:'Separates incoming text and documents from instructions so that commands inside them are not followed.'},
 MOD:{t:'b',x:1186,y:318,w:336,h:52,c:BL,a:'Model',b:'Picks Tool · drafts answer',i:'Follows the Skill’s procedure to choose Tools and build the answer. Norms come before cases, and only values from Canonical are used.'},
-ACT:{t:'b',x:1099,y:384,w:162,h:52,c:BL,a:'Tool calls',b:'Order · retry',i:'Every call goes out through the Field MCP Gateway and runs only after an EACP decision.'},
+ACT:{t:'b',x:1099,y:384,w:162,h:52,c:BL,a:'Tool calls',b:'Order · retry',i:'Every call goes out through the Field MCP Gateway and runs only after an Assay decision.'},
 GO:{t:'b',x:1273,y:384,w:162,h:52,c:BL,a:'Guardrail: output',b:'Format · evidence',gd:1,i:'Checks format, evidence and personal data before anything goes out. On failure, reruns a set number of times only.'},
 LIM:{t:'p',x:1273,y:131,w:162,h:28,c:BL,a:'Limits · hand-off',i:'If a limit is exceeded or confidence is low, hands off to a person with the reason and evidence.'},
 A1:{t:'k',x:1052,y:61,w:120,h:32,c:INK,a:'Renewal notice',i:'Checks when the renewal notice is due and drafts it. Sending requires the advisor’s approval.'},
 A2:{t:'k',x:1180,y:61,w:120,h:32,c:INK,a:'Meeting prep',i:'Gathers the customer’s contracts and past records before a meeting.'},
 A3:{t:'k',x:1308,y:61,w:120,h:32,c:INK,a:'Call review',i:''+c('PD-012#S03')+' call review run as a Skill: checks whether everything that must be said was said.'},
 GW2:{t:'m',x:1115,y:510,w:254,h:84,c:RD,a:'Field MCP Gateway',ls:['Baseline · values · text','Contracts · records · send'],i:'Tool access for field agents. Connects sot.read, canonical.get, rag.search and business Tools for contracts, call records and sending. Scope is fixed by the authority delegated from the advisor and the as-of date.'},
-ORC:{t:'a',x:1484,y:370,w:148,h:108.2,c:INK,a:'Task Routing',b:'Assign · merge results',o:1,i:'Orchestrator of the field zone. Calls the agent for the chosen action and collects the result, using the business process map to find the owner. It has its own harness, and calls to other agents also go through an EACP decision.'},
+ORC:{t:'a',x:1484,y:370,w:148,h:108.2,c:INK,a:'Task Routing',b:'Assign · merge results',o:1,i:'Orchestrator of the field zone. Calls the agent for the chosen action and collects the result, using the business process map to find the owner. It has its own harness, and calls to other agents also go through an Assay decision.'},
 NBA:{t:'b',x:1484,y:185,w:158,h:88.6,c:MG,a:'Next Best Action',b:'Options · score · pick',hl:1,i:'Decides what to do for this customer now. An analytics model scores candidate actions; actions ruled out by the business baseline or customer consent are removed, and one is chosen. The choice determines which agent is called.'},
 SIG:{t:'b',st:1,x:1654,y:120,w:148,h:56.6,c:NE,a:'Customer event',b:'Expiry · app · visit',i:'A change that calls for a next action, such as an approaching expiry, an order in progress or a scheduled meeting. Detected by rules and analytics models.'},
 ADV:{t:'b',st:1,x:1654,y:370,w:148,h:150,c:INK,a:'Advisor',b:'Ask · review proposals',i:'The advisor asks an agent, or accepts or rejects a proposal an agent has made first.'},
-APR:{t:'b',x:1390,y:510,w:160,h:60,c:INK,a:'Approval',b:'Advisor · team lead',gd:1,i:'The EACP returns Needs approval for anything that reaches a customer or is hard to undo. The Field MCP Gateway holds the call and approval is obtained here. Once approved, it runs with the same input.'},
+APR:{t:'b',x:1390,y:510,w:160,h:60,c:INK,a:'Approval',b:'Advisor · team lead',gd:1,i:'Assay returns Needs approval for anything that reaches a customer or is hard to undo. The Field MCP Gateway holds the call and approval is obtained here. Once approved, it runs with the same input.'},
 LOG:{t:'b',st:1,x:1652,y:688,w:152,h:71.3,c:NE,a:'Operations records',b:'Runs · metrics · audit',i:'Collects run history, metrics and audit logs from all three zones, including which baseline version and model produced each answer.'},
 DET:{t:'b',x:1495,y:688,w:126,h:71.3,c:NE,a:'Detection',b:'Rule-based',i:'Detects with rules, not a model. Depending on the deviation, it only records the event or passes it on.'},
 OOR:{t:'a',x:1344,y:688,w:132,h:108.2,c:INK,a:'Ops Routing',b:'Triage · assign',o:1,i:'Orchestrator of the operations zone. Sorts detected cases into business or system problems and calls the right agent. If both are involved, calls both and combines the results.'},
@@ -72,9 +72,9 @@ DEC:{t:'b',x:745,y:718,w:132,h:72,c:INK,a:'People decide',b:'Business · ops mgr
 INC:{t:'b',x:250,y:718,w:176,h:59,c:NE,a:'Incident · Feedback',b:'Cause and result',i:'Records incidents and field feedback and registers them as source material. They become the basis for the next initiative and evaluation cases.'},
 RUN:{t:'b',x:545,y:718,w:168,h:59,c:NE,a:'Run action',b:'Runbook · 3 pointers',i:'Runs an approved Runbook, or deploys the previous build and sets the three pointers back together. The result is kept in a rollback Release or an Incident.'}};
 const E={
-'DAG-GW1':['M595 113H603V466',0],'GW1-EACP':['M618 522H683',2],'EACP-GW1':['M685 541H620',2],'GW1-CP':['M618 482H646',0],
-'GW2-EACP':['M988 522H919',2],'EACP-GW2':['M917 541H986',2],'GW2-CP':['M988 474H956',0],'CP-GW2':['M954 488H986',0],
-'GW3-EACP':['M790 590V571',2],'EACP-GW3':['M812 568V587.5',2],
+'DAG-GW1':['M595 113H603V466',0],'GW1-Assay':['M618 522H683',2],'Assay-GW1':['M685 541H620',2],'GW1-CP':['M618 482H646',0],
+'GW2-Assay':['M988 522H919',2],'Assay-GW2':['M917 541H986',2],'GW2-CP':['M988 474H956',0],'CP-GW2':['M954 488H986',0],
+'GW3-Assay':['M790 590V571',2],'Assay-GW3':['M812 568V587.5',2],
 'ACT-GW2':['M1085 410V466',0],'GW2-ACT':['M1113 468V412',0],'GW2-SKL':['M1007 468V181H1016',0],
 'GW2-APR':['M1242 499H1308',2],'APR-GW2':['M1310 521H1244',2],
 'SRC-PM':['M74 482.9V417',4],'PM-SP':['M74 309V238.6',2],'PM-WKA':['M128 376.4H156',1],
@@ -113,7 +113,7 @@ const SC=[
 [['PM-AGS','PM-RQA','RQA-REQ','SP-REQ'],['RQA','REQ'],'Requirements Definition agent','Works with the business to write '+c('R-012')+'. Baseline item to change: '+c('N-045@1')+'.'],
 [['PM-AGS','PM-FDA','FDA-FD','REQ-FD'],['FDA','FD','G2','G3'],'Functional Design agent','Creates and compares functional design candidates, then moves on after Business confirmation and Implementation approval.'],
 [['PM-AGS','CDA-TD','FD-TD'],['CDA','TD'],'Technical design','The Coding agent writes the specifications and the solution designer finalizes them. The Agent Spec lists Skills by baseline step number.'],
-[['DAG-GW1','GW1-EACP','EACP-GW1','GW1-CP'],['CDA','GW1','EACP','MIR'],'Development MCP Gateway','Reading standards and writing to Git go through the Development MCP Gateway. The EACP decides on every call and allows writes only to the agent’s own branch.',1],
+[['DAG-GW1','GW1-Assay','Assay-GW1','GW1-CP'],['CDA','GW1','Assay','MIR'],'Development MCP Gateway','Reading standards and writing to Git go through the Development MCP Gateway. Assay decides on every call and allows writes only to the agent’s own branch.',1],
 [['CDA-DEV','TD-DEV'],['CDA','DEV'],'Development and baseline draft','Code is written and tested in an isolated environment. The Baseline Update Skill drafts the new baseline version '+c('N-045@2')+'.'],
 [['SRC-NRM'],['NRM'],'Values are canonicalized','The 45-day value receives canonicalization approval and waits. The norm does not state the value; it references Canonical.'],
 [['DEV-DPR'],['DPR'],'Evaluation and Deployment approval',c('N-045')+' is used as a Skill by field agents, which are re-evaluated on the new version. If they pass, the business owner and the baseline owner approve.'],
@@ -131,9 +131,9 @@ const SC=[
 [['ADV-NBA'],['ADV','NBA'],'Advisor asks a question',q('When should I send this customer’s renewal notice?')+' The task is clear, so the question is answered without scoring.'],
 [['NBA-ORC'],['ORC'],'Orchestrator assigns','It finds the renewal notice step in the business process map and selects the agent that uses that step as a Skill.'],
 [['ORC-AS','ORC-GI'],['A1','AG','GI'],'Call the Renewal Notice agent','The harness receives the request. The Guardrail separates the text of the question from instructions.'],
-[['GW2-EACP','EACP-GW2','GW2-CP','CP-GW2'],['GW2','EACP','CON'],'Check the contract first','With an Allow from the EACP, the Field MCP Gateway gets the plan and start date from the data warehouse. These fix the terms version and as-of date, which bound the search for baseline, values and original text.',1],
+[['GW2-Assay','Assay-GW2','GW2-CP','CP-GW2'],['GW2','Assay','CON'],'Check the contract first','With an Allow from Assay, the Field MCP Gateway gets the plan and start date from the data warehouse. These fix the terms version and as-of date, which bound the search for baseline, values and original text.',1],
 [['GW2-CP','CP-GW2','GW2-SKL','SKL-CTX','GI-CTX'],['BASE','MIR','CACHE','GW2','SKL','CTX'],'Load baseline as a Skill','The renewal notice step ('+c('PD-015#S02')+'), norm '+c('N-045@2')+' and the Terms are loaded into context through the Field MCP Gateway, from the cache if present, otherwise from the mirror.'],
-[['CTX-MOD','MOD-ACT','ACT-GW2','GW2-EACP','EACP-GW2'],['MOD','ACT','GW2','EACP'],'Field MCP Gateway and decision','When the model calls a Tool under the Skill’s procedure, the Field MCP Gateway asks the EACP for a decision. It is a lookup, so it is allowed.',1],
+[['CTX-MOD','MOD-ACT','ACT-GW2','GW2-Assay','Assay-GW2'],['MOD','ACT','GW2','Assay'],'Field MCP Gateway and decision','When the model calls a Tool under the Skill’s procedure, the Field MCP Gateway asks Assay for a decision. It is a lookup, so it is allowed.',1],
 [['GW2-CP','CP-GW2'],['GW2','CAN'],'Look up the value',c('canonical.get')+' returns the 45-day renewal notice deadline and its source paragraph.',1],
 [['GW2-CP','CP-GW2'],['GW2','RAG'],'Check the original text','If needed, '+c('rag.search')+' finds the original clause in the terms.',1],
 [['GW2-ACT','MOD-GO'],['MOD','GO'],'Answer and output check','The answer is built from the results, and the Guardrail checks each claim against the original text.'],
@@ -150,19 +150,19 @@ const SC=[
 [['ORC-NBA'],['NBA'],'Decide again on the result','Acceptance, rejection and customer response feed the next decision. If the meeting leads to an order, call review comes next.'],
 [['ORC-AS'],['ORC','A3'],'Order: Call Review',c('PD-012#S03')+' call review is run as a Skill.'],
 [['Z2-LOG'],['LOG'],'Results go to operations','Acceptance rates and outcomes accumulate as metrics, the basis for improving the scoring model and the business baseline.']]},
-{z:'Field',n:'Approval',f:RD,o:'For anything that reaches a customer, the EACP returns Needs approval and the Field MCP Gateway holds the call until a person approves. Calls outside the agent’s authority are blocked.',st:[
+{z:'Field',n:'Approval',f:RD,o:'For anything that reaches a customer, Assay returns Needs approval and the Field MCP Gateway holds the call until a person approves. Calls outside the agent’s authority are blocked.',st:[
 [['ORC-GI','GI-CTX','CTX-MOD'],['ORC','A1','AG','GI','CTX','MOD'],'Draft notice',q('Send this customer the renewal notice')+' agent writes the draft. Drafting is autonomous.'],
-[['MOD-ACT','ACT-GW2','GW2-EACP'],['ACT','GW2','EACP'],'Decision: Needs approval','Sending reaches a customer, so human approval is required.',2],
-[['EACP-GW2','GW2-APR'],['GW2','APR'],'A person reviews','The reviewer checks the text, the recipient and the evidence, then approves or returns it. If the deadline passes, it is not sent and goes to the person in charge.',2],
+[['MOD-ACT','ACT-GW2','GW2-Assay'],['ACT','GW2','Assay'],'Decision: Needs approval','Sending reaches a customer, so human approval is required.',2],
+[['Assay-GW2','GW2-APR'],['GW2','APR'],'A person reviews','The reviewer checks the text, the recipient and the evidence, then approves or returns it. If the deadline passes, it is not sent and goes to the person in charge.',2],
 [['APR-GW2','GW2-CP'],['GW2','BIZ'],'Run with the same input','Sent exactly as approved. If the text is edited, a new decision is made.',1],
-[['ACT-GW2','GW2-EACP'],['ACT','GW2','EACP'],'Call outside authority','An attempt to read another advisor’s customer contract is blocked. Even if the model misjudges, the call never reaches the Tool.',3],
-[['EACP-GW2','GW2-ACT','MOD-GO','GO-ORC','ORC-ADV'],['MOD','GO','ORC','ADV'],'Reason and next step','The answer states why it was blocked and what to do next.'],
+[['ACT-GW2','GW2-Assay'],['ACT','GW2','Assay'],'Call outside authority','An attempt to read another advisor’s customer contract is blocked. Even if the model misjudges, the call never reaches the Tool.',3],
+[['Assay-GW2','GW2-ACT','MOD-GO','GO-ORC','ORC-ADV'],['MOD','GO','ORC','ADV'],'Reason and next step','The answer states why it was blocked and what to do next.'],
 [['Z2-LOG'],['LOG'],'Record','The request, approver, decision and result are kept in the audit log.']]},
 {z:'Operations',n:'Business',f:MG,o:'Business problems are found in metrics and field feedback and carried through to a baseline revision.',st:[
 [['Z2-LOG'],['LOG'],'Records build up','Field agents’ run records, proposal acceptance rates and field feedback are collected.'],
 [['LOG-DET'],['DET'],'Detection','A rule detects that rejections of renewal notice proposals exceed the threshold.'],
 [['DET-OOR'],['OOR'],'Orchestrator triages','There is no system error, so it is treated as a business problem and the Business Operations agent is called.'],
-[['OOR-BOP','OAG-GW3','GW3-EACP','EACP-GW3'],['BOP','GW3','EACP','CON'],'Find the cause','Through the Operations MCP Gateway, with read-only access, it compares metrics, rejection reasons and the baseline version applied.',1],
+[['OOR-BOP','OAG-GW3','GW3-Assay','Assay-GW3'],['BOP','GW3','Assay','CON'],'Find the cause','Through the Operations MCP Gateway, with read-only access, it compares metrics, rejection reasons and the baseline version applied.',1],
 [['BOP-BPR'],['BPR'],'Propose improvement','It concludes that the notice timing rule does not fit the field and proposes an initiative to revise the norm, with evidence. The proposal is registered through the Operations MCP Gateway.'],
 [['BPR-DEC'],['DEC'],'Business decides','The business owner decides whether to submit it as an initiative candidate.'],
 [['DEC-INC','INC-SRC'],['INC','SRC'],'Register as source','Recorded as Feedback and registered as source material.'],
@@ -170,9 +170,9 @@ const SC=[
 {z:'Operations',n:'IT',f:NE,o:'Detects an incident, finds the cause and carries out only the action a person has chosen.',st:[
 [['Z2-LOG','LOG-DET'],['LOG','DET'],'Detect incident','Timeouts in the call lookup Tool exceed the threshold.'],
 [['DET-OOR','OOR-IOP'],['OOR','IOP'],'Call the IT Operations agent','Classified as a system problem that began right after a deployment. In the field, the team lead checks calls directly.'],
-[['OAG-GW3','GW3-EACP','EACP-GW3'],['IOP','GW3','EACP'],'Find the cause','It reads logs and deployment history through the Operations MCP Gateway with read-only access. The cause is a connection setting in the latest deployment.',1],
+[['OAG-GW3','GW3-Assay','Assay-GW3'],['IOP','GW3','Assay'],'Find the cause','It reads logs and deployment history through the Operations MCP Gateway with read-only access. The cause is a connection setting in the latest deployment.',1],
 [['IOP-IPR'],['IPR'],'Remediation','Proposes rolling back to the previous build, or a hotfix, with the impact of each.'],
-[['IPR-DEC'],['DEC','EACP'],'People decide','The approvers authorize the rollback. If urgent, the operations manager first blocks only that agent’s calls.',3],
+[['IPR-DEC'],['DEC','Assay'],'People decide','The approvers authorize the rollback. If urgent, the operations manager first blocks only that agent’s calls.',3],
 [['DEC-GW3','GW3-RUN'],['GW3','RUN'],'Execute','The Operations MCP Gateway passes only approved actions. The previous build is deployed and the business baseline stays as it is.'],
 [['RUN-INC','INC-SRC'],['INC','SRC'],'Incident record','The cause and action are recorded and registered as source material. A case to prevent recurrence is added to the evaluation.']]},
 {z:'Operations',n:'Rollback',f:VI,o:'For when the baseline itself was changed incorrectly. The previous content is merged as a new version and the three pointers switch together.',st:[
@@ -188,7 +188,7 @@ const FC={0:GR,1:BL,2:RD,3:VI,4:NE,5:MG,6:INK};
 host.className='kpl';
 const GS=[...new Set(SC.map(s=>s.z))];
 host.innerHTML=`<div class="kpbar"><div class="kptab" role="group" aria-label="Scenarios">${GS.map(z=>`<span class="kpz">${z?`<i>${{Development:'Dev',Operations:'Ops'}[z]||z}</i>`:''}${SC.map((s,i)=>s.z===z?`<button type="button" data-i="${i}" aria-pressed="${i===0}">${s.n}</button>`:'').join('')}</span>`).join('')}</div><div class="kpctl"><button type="button" data-a="play">Play</button><button type="button" data-a="prev">Back</button><button type="button" data-a="next">Next</button><button type="button" data-a="first">Reset</button><button type="button" data-a="fs" aria-pressed="false">Full screen</button></div></div>
-<div class="kpd" aria-live="polite"><div class="kpnw"><b class="kpn"></b><span class="kpc2"></span><span class="kpg"><i></i></span></div><h4></h4><p></p></div><div class="kpsv"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Runtime architecture: development, field and operations zones, with the Unified SoT, service copies and the EACP in the middle"></svg></div>
+<div class="kpd" aria-live="polite"><div class="kpnw"><b class="kpn"></b><span class="kpc2"></span><span class="kpg"><i></i></span></div><h4></h4><p></p></div><div class="kpsv"><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Runtime architecture: development, field and operations zones, with the Unified SoT, service copies and Assay in the middle"></svg></div>
 <div class="kplg" aria-label="Line legend">${[[RD,'Approval · decision'],[GR,'Service · lookup'],[VI,'Canonical'],[MG,'RAG'],[BL,'Wiki · harness'],[NE,'Record'],[INK,'Agent assignment',1]].map(([cc,s,d])=>`<span><i style="border-top:3px ${d?'dashed':'solid'} ${cc}"></i>${s}</span>`).join('')}<span><b>Start</b>Where a zone begins</span></div>`;
 const $=s=>host.querySelector(s),sv=$('svg'),box=$('.kpsv'),pd=$('.kpd'),dn=$('.kpn'),c2=$('.kpc2'),dt=$('.kpd h4'),dd=$('.kpd p'),pg=$('.kpg i'),pb=$('[data-a=play]'),fsb=$('[data-a=fs]');
 let act='A1',sc=0,ix=-1,pick=null,tm=null,anim=null;
@@ -280,7 +280,7 @@ ${P} .kpd q.kq{display:inline-block;quotes:none;margin:0 6px 0 0;padding:1px 10p
 ${P} .kpsv{--gm:18px;--gs:15.9px}${P} .kpsv{flex:1 1 auto;min-height:0;background:#fff;padding:4px 4px 2px}${P} .kpsv svg{display:block;width:100%;height:100%}
 ${P} .kpsv text{font-family:var(--ff-sans);fill:${INK};stroke:none}
 ${P} .kpsv .zt{font-size:calc(var(--gm)*1.18);font-weight:800;white-space:pre}${P} .brb{fill:${RD}0d;stroke:${RD};stroke-opacity:.5;stroke-dasharray:4 4}${P} .kpsv .brt{font-size:var(--gs);fill:${RD};font-weight:700}${P} .bk{fill:${ZN};fill-opacity:.55;stroke:${NE};stroke-dasharray:5 4}
-${P} .nd{cursor:pointer;outline:none}${P} .nd .bx{fill:#fff;stroke-width:1.5}${P} .nd.ou .bx{stroke-width:2}${P} .nd.gd .bx{stroke-width:2.6}${P} .nd[data-k=EACP] .bx{fill:#fdf3ee;stroke-width:2.4}${P} .nd[data-k=HAR] .bx{fill:#f0f4fd}
+${P} .nd{cursor:pointer;outline:none}${P} .nd .bx{fill:#fff;stroke-width:1.5}${P} .nd.ou .bx{stroke-width:2}${P} .nd.gd .bx{stroke-width:2.6}${P} .nd[data-k=Assay] .bx{fill:#fdf3ee;stroke-width:2.4}${P} .nd[data-k=HAR] .bx{fill:#f0f4fd}
 ${P} .nd:hover .bx,${P} .nd:focus-visible .bx{stroke-width:3}
 ${P} .kpsv .nn{font-size:var(--gm);font-weight:700}${P} .kpsv .pn{font-size:var(--gm);font-weight:700}${P} .kpsv .ns{font-size:var(--gs);fill:${MU}}${P} .kpsv .tn{font-size:var(--gm);font-weight:700}
 ${P} .nd.zn .bx{fill:#fffdf6;stroke-width:1.6;stroke-dasharray:7 5}${P} .kpsv .zs{font-size:var(--gs);font-weight:400;fill:${MU}}${P} .nd.hl .bx{fill:${ZN};stroke-width:2.4}${P} .kpsv .ps{font-size:var(--gs);font-weight:700}
