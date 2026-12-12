@@ -1,0 +1,61 @@
+/* Stewart, "How it works": one change walks the three zones. Type from type.css, colour from color.css. No new sizes. */
+.no-js [data-stewart-how] { display: none; }
+.nw-mode button { white-space: nowrap; }
+.sw { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 20px; padding: 84px 32px 28px; box-sizing: border-box; }
+.sw p, .sw h3, .sw ul, .sw dl, .sw dd { margin: 0; padding: 0; }
+.sw-row { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.sw-map { position: relative; flex: 1 1 auto; display: grid; grid-template-columns: 1fr 1.2fr 1fr; grid-template-rows: auto auto; gap: 48px; width: min(100%, 920px); margin: 0 auto; align-content: center; }
+.sw-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.sw-wires path { fill: none; stroke: var(--line-2); stroke-width: 1.25px; transition: stroke .3s ease; }
+.sw-wires path.on { stroke: var(--accent); }
+.sw-wires circle { fill: var(--accent); }
+.sw-zone { position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.sw-zone > .t-label { color: var(--text-3); margin-bottom: 4px; }
+.sw-zone.ops { grid-column: 1 / -1; }
+.sw-zone.ops .sw-row { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 0 48px; }
+.sw-node { position: relative; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px; box-sizing: border-box; border: 1px solid var(--line-2); background: var(--bg); color: var(--text-3); transition: color .3s ease, border-color .3s ease, background-color .3s ease; }
+.sw-node.on { color: var(--text-1); border-color: var(--text-2); background: var(--surface); }
+.sw-node.gate { border-style: dashed; }
+.sw-node.gate::before { content: ""; flex: none; width: 8px; height: 8px; transform: rotate(45deg); border: 1.5px solid var(--text-3); box-sizing: border-box; transition: background-color .3s ease, border-color .3s ease; }
+.sw-node.gate.on { border-color: var(--accent); }
+.sw-node.gate.on::before, .sw-node.gate.done::before { background: var(--accent); border-color: var(--accent); }
+.sw-truth { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 20px; border: 1px solid var(--line-2); background: var(--bg); transition: border-color .3s ease, background-color .3s ease; }
+.sw-truth.on { border-color: var(--accent); background: var(--surface); }
+.sw-truth .t-label { color: var(--text-3); }
+.sw-rule { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sw-rule .t-label { color: var(--accent); }
+.sw-truth dl { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line-1); padding-top: 12px; }
+.sw-truth dl > div { display: grid; grid-template-columns: 76px 1fr; gap: 10px; align-items: baseline; }
+.sw-truth dd { color: var(--text-2); min-height: 42px; }
+.sw-cap { flex: none; width: min(100%, 920px); margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 8px 32px; align-items: start; border-top: 1px solid var(--line-1); padding-top: 18px; }
+.sw-cap h3 { color: var(--text-1); }
+.sw-cap .t-label { color: var(--accent); margin-bottom: 8px; }
+.sw-say { min-height: 98px; }
+.sw-say p:last-child { color: var(--text-2); max-width: 56ch; margin-top: 6px; text-wrap: pretty; }
+.sw-ctl { display: flex; gap: 4px; }
+.sw-ctl button { appearance: none; background: none; border: 0; border-bottom: 1px solid var(--line-2); color: var(--text-1); cursor: pointer; min-height: 44px; min-width: 44px; padding: 0 10px; font-family: Inter, system-ui, sans-serif; }
+.sw-ctl button[data-a="play"] { min-width: 64px; }
+.sw-ctl button:hover { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 860px) {
+  .tm-sheet.nw-interface.sw-open { grid-template-rows: minmax(300px, 84vh) minmax(0, 1fr); }
+}
+@container (max-width: 640px) {
+  .sw { padding: 72px 20px 8px; gap: 12px; }
+  .sw-map { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 12px; flex: none; }
+  .sw-wires { display: none; }
+  .sw-zone { gap: 8px; }
+  .sw-zone.ops { grid-column: auto; order: 1; }
+  .sw-zone.field { order: 2; }
+  .sw-zone.dev { grid-column: 1 / -1; order: 3; }
+  .sw-zone.mid { grid-column: 1 / -1; order: 4; }
+  .sw-zone.ops .sw-row { display: block; }
+  .sw-zone.dev .sw-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+  .sw-node { padding: 6px 10px; line-height: 1.3; }
+  .sw-truth { gap: 10px; padding: 14px 14px 16px; }
+  .sw-truth dl { gap: 4px; }
+  .sw-truth dl > div:last-child { display: none; }
+  .sw-truth dd { min-height: 21px; }
+  .sw-cap { grid-template-columns: 1fr; gap: 4px; padding-top: 12px; }
+  .sw-say { min-height: 98px; }
+}
+@media (prefers-reduced-motion: reduce) { .sw-node, .sw-truth, .sw-wires path { transition: none; } }
