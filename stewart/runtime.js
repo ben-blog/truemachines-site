@@ -222,7 +222,7 @@ function stopDot(){if(anim)cancelAnimationFrame(anim);anim=null;const d=sv.query
 const ZM=1.4,VW=W/ZM,VH=H/ZM,HOME={Development:[0,0],Field:[W-VW,0],Operations:[W-VW,H-VH]};let vb=[0,0,W,H],va=null,zs=-1,zp=null;
 function bound(cur){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const add=(a,b,c2,d)=>{x0=Math.min(x0,a);y0=Math.min(y0,b);x1=Math.max(x1,c2);y1=Math.max(y1,d)};
 cur[1].forEach(k=>{const n=N[k];if(n.t!=='z')add(n.x-n.w/2,n.y-n.h/2-(n.o||n.st?16:0),n.x+n.w/2,n.y+n.h/2)});
-cur[0].forEach(k=>{const r=sv.querySelector(`.ed[data-k="${k}"]`).getBBox();add(r.x,r.y,r.x+r.width,r.y+r.height)});return[x0-6,y0-3,x1+6,y1+3]}
+cur[0].forEach(k=>{const p=sv.querySelector(`.ed[data-k="${k}"]`);if(!p)return;let r;try{r=p.getBBox()}catch(e){return}if(r&&r.width+r.height)add(r.x,r.y,r.x+r.width,r.y+r.height)});if(x1<x0)return[0,0,W,H];return[x0-6,y0-3,x1+6,y1+3]}
 function view(S,cur){if(!S.z||innerWidth<961){zs=-1;return[0,0,W,H]}
 if(zs!==sc||!cur){zs=sc;zp=[...HOME[S.z]]}
 if(cur){const[a,b,c2,d]=bound(cur);if(c2-a>VW||d-b>VH)return[0,0,W,H];
@@ -259,13 +259,16 @@ const fsOn=()=>document.fullscreenElement===host;
 function fsToggle(){if(fsOn()){document.exitFullscreen().catch(()=>{});return}if(host.requestFullscreen)host.requestFullscreen().catch(()=>{})}
 document.addEventListener('fullscreenchange',()=>{const on=fsOn();host.classList.toggle('kfs',on);fsb.textContent=on?'Exit full screen':'Full screen';fsb.setAttribute('aria-pressed',on);fit()});
 addEventListener('keydown',e=>{if(!fsOn())return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();stop();go(ix+(e.key==='ArrowLeft'?-1:1))}else if(e.key===' '&&!e.target.closest('button,.nd')){e.preventDefault();e.stopImmediatePropagation();play()}},true);
-function fit(){host.style.height='';if(fsOn()||innerWidth<961||!host.offsetParent)return;
-const r=host.parentElement.getBoundingClientRect(),z=r.width/host.parentElement.offsetWidth||1,zz=Math.abs(z-1)>.01?z:(parseFloat(host.parentElement.style.zoom)||1);
-const top=host.getBoundingClientRect().top+scrollY;let h=Math.max(380,Math.floor((innerHeight-top-16)/zz));host.style.height=h+'px';
-for(let t=0;t<3;t++){const of=document.documentElement.scrollHeight-innerHeight;if(of<=0||h<=380)break;h=Math.max(380,Math.floor(h-(of+2)/zz));host.style.height=h+'px'}}
-const prev=window.__onSec;window.__onSec=(v,k)=>{if(prev)prev(v,k);if(v==='runtime'&&host.offsetParent)fit();else stop()};
-let rt;addEventListener('resize',()=>{host.style.height='';clearTimeout(rt);rt=setTimeout(()=>{fit();cam(view(SC[sc],ix<0?null:SC[sc].st[ix]))},200)});
-const P='.rtm',css=`${P} .kpl{display:flex;flex-direction:column;height:380px;background:#fff;border:1.5px solid ${INK};border-radius:14px;box-shadow:4px 4px 0 ${INK};overflow:hidden}
+function viewH(){const vv=window.visualViewport;return vv&&vv.height?vv.height:innerHeight}
+function fit(){if(fsOn()){host.style.height='';return}
+if(!host.offsetParent||innerWidth<961){host.style.height='';return}
+const top=host.getBoundingClientRect().top,room=Math.floor(viewH()-Math.max(top,0)-12);
+const h=room>280?room:Math.max(320,Math.floor(viewH()-24));
+host.style.height=h+'px'}
+const prevOn=window.__onSec;window.__onSec=(v,k)=>{if(prevOn)prevOn(v,k);if(v==='runtime')requestAnimationFrame(fit);else stop()};
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{fit();if(host.offsetParent)cam(view(SC[sc],ix<0?null:SC[sc].st[ix]))},80)});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,80)});
+const P='.rtm',css=`${P} .kpl{display:flex;flex-direction:column;height:min(720px,calc(100dvh - 48px));min-height:320px;max-height:calc(100dvh - 12px);background:#fff;border:1.5px solid ${INK};border-radius:14px;box-shadow:4px 4px 0 ${INK};overflow:hidden}
 ${P} .kpbar{flex:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 10px;padding:7px 10px;border-bottom:1.5px solid ${INK};background:${ZN}}
 ${P} .kptab,${P} .kpctl{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
 ${P} .kpbar button{font:inherit;font-size:var(--t-sm);font-weight:700;min-height:32px;padding:0 9.5px;border-radius:16px;border:1.5px solid ${INK};background:#fff;color:${INK};cursor:pointer;white-space:nowrap}
@@ -277,7 +280,7 @@ ${P} .kpg{display:block;width:66px;height:5px;border-radius:3px;background:${INK
 ${P} .kpd h4{margin:0;font-size:var(--t-md);font-weight:700;line-height:1.3}${P} .kpd p{margin:0;font-size:var(--t-sm);line-height:1.5}${P} .kpd .kpk{font-weight:700;color:var(--kf)}
 ${P} .kpd code{font-family:var(--ff-mono);font-size:var(--t-xs);background:rgba(20,18,16,.06);border-radius:4px;padding:0 4px}
 ${P} .kpd q.kq{display:inline-block;quotes:none;margin:0 6px 0 0;padding:1px 10px;border-left:4px solid ${MG};background:${ZN};border-radius:0 8px 8px 0;font-weight:700}
-${P} .kpsv{--gm:18px;--gs:15.9px}${P} .kpsv{flex:1 1 auto;min-height:0;background:#fff;padding:4px 4px 2px}${P} .kpsv svg{display:block;width:100%;height:100%}
+${P} .kpsv{--gm:18px;--gs:15.9px}${P} .kpsv{flex:1 1 auto;min-height:200px;background:#fff;padding:4px 4px 2px}${P} .kpsv svg{display:block;width:100%;height:100%}
 ${P} .kpsv text{font-family:var(--ff-sans);fill:${INK};stroke:none}
 ${P} .kpsv .zt{font-size:calc(var(--gm)*1.18);font-weight:800;white-space:pre}${P} .brb{fill:${RD}0d;stroke:${RD};stroke-opacity:.5;stroke-dasharray:4 4}${P} .kpsv .brt{font-size:var(--gs);fill:${RD};font-weight:700}${P} .bk{fill:${ZN};fill-opacity:.55;stroke:${NE};stroke-dasharray:5 4}
 ${P} .nd{cursor:pointer;outline:none}${P} .nd .bx{fill:#fff;stroke-width:1.5}${P} .nd.ou .bx{stroke-width:2}${P} .nd.gd .bx{stroke-width:2.6}${P} .nd[data-k=Assay] .bx{fill:#fdf3ee;stroke-width:2.4}${P} .nd[data-k=HAR] .bx{fill:#f0f4fd}
@@ -296,7 +299,8 @@ ${P} .run .nd.lit:not(.ou):not(.zn) .bx{fill:${ZN}}${P} .nd.now .bx,${P} .nd.pk 
 ${P} .dot{fill:${MG};stroke:#fff;stroke-width:2;pointer-events:none}
 ${P} .kpl.kfs{border:0;border-radius:0;box-shadow:none;width:100vw;height:100vh}
 @media(prefers-reduced-motion:reduce){${P} .run .ed.cur{animation:none}${P} .kpd.fl{animation:none}}
-@media(max-width:960px){${P} .kpl{height:auto}${P} .kpd{height:auto;grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 14px}${P} .kpnw{flex-direction:row;align-items:center;gap:10px}${P} .kpsv{overflow-x:auto}${P} .kpsv svg{width:1300px;height:auto}}`;
+@media(max-width:1200px){${P} .kpd{height:auto;grid-template-columns:72px minmax(0,1fr)}${P} .kpd p{grid-column:1 / -1}}
+@media(max-width:960px){${P} .kpl{height:auto;max-height:none;min-height:0}${P} .kpd{height:auto;grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 14px}${P} .kpnw{flex-direction:row;align-items:center;gap:10px}${P} .kpsv{overflow-x:auto;min-height:0}${P} .kpsv svg{width:1300px;height:auto}}`;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-draw();show();
+draw();show();requestAnimationFrame(()=>{fit();requestAnimationFrame(fit)});
 })();

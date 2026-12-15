@@ -1047,7 +1047,7 @@ const sv=document.getElementById('meta');sv.setAttribute('viewBox',`0 0 1500 ${8
 </script>
 
 <script src="state.js?v=03e4da5d"></script>
-<script src="runtime.js?v=20261215a"></script>
+<script src="runtime.js?v=20261215b"></script>
 <script src="../assets/three.min.js"></script><script src="stewart3d.js?v=7d175227"></script>
 <script>
 (function(){
@@ -1165,8 +1165,8 @@ function fitNow(){const v=view();if(!v)return;
  const els=S?S[k].els:[...v.children].filter(c=>!c.matches(KEEP));
  els.forEach(e=>{e.style.zoom='';e.removeAttribute('data-fz')});
  const vis=els.filter(e=>e.offsetParent);if(!vis.length)return;
- if(innerWidth>=961){const f=scale();vis.forEach(e=>{e.style.zoom=f.toFixed(3);e.setAttribute('data-fz','')});
- let fz=f;for(let it=0;it<4;it++){const over=document.documentElement.scrollHeight-innerHeight;if(over<=0||fz<=f*.83)break;const top=vis[0].getBoundingClientRect().top;fz=Math.max(f*.83,fz*(innerHeight-top)/(innerHeight-top+over)-.005);vis.forEach(e=>{e.style.zoom=fz.toFixed(3)})}}
+ if(innerWidth>=961){const f=scale();const zoomed=vis.filter(e=>!e.classList.contains('rtm'));zoomed.forEach(e=>{e.style.zoom=f.toFixed(3);e.setAttribute('data-fz','')});
+ let fz=f;for(let it=0;it<4;it++){const over=document.documentElement.scrollHeight-innerHeight;if(over<=0||fz<=f*.83||!zoomed.length)break;const top=zoomed[0].getBoundingClientRect().top;const room=innerHeight-top;if(!(room>0))break;const next=fz*room/(room+over)-.005;if(!Number.isFinite(next))break;fz=Math.max(f*.83,next);zoomed.forEach(e=>{e.style.zoom=fz.toFixed(3)})}}
  if(els.some(e=>e.querySelector&&e.querySelector('#metabox,#opsbox,.intro'))||els.some(e=>e.matches('#metabox,#opsbox,.intro'))){if(window.__fit)window.__fit()}}
 function slFade(){const sl=bar2&&bar2.querySelector('.sl');if(!sl)return;const u=()=>{sl.classList.toggle('over',sl.scrollLeft+sl.clientWidth<sl.scrollWidth-2);sl.classList.toggle('st',sl.scrollLeft>2)};u();sl.onscroll=u}
 function after(){const vv=view();if(vv)vv.classList.toggle('k0',k===0);setTimeout(slFade,350);(document.hidden?(f=>setTimeout(f,16)):requestAnimationFrame)(()=>{alignMkt();fitNow();alignMkt();reveal();onScroll();arrows();if(window.__onSec)window.__onSec(vid,k)})}
