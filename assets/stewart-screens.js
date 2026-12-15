@@ -8,8 +8,8 @@
   // every screen: the menu it belongs to, and a line about it
   const screens = {
     definition: [0, 'The shift Stewart is built for: software made on the premise that AI does much of the work.'],
-    market: [0, 'Who is building what, from a survey of 33 U.S. companies.'],
-    trends: [0, 'Five trends, and what each one means for the design.'],
+    market: [0, 'Our assessment of 33 U.S. companies, as of 11 December 2026.'],
+    trends: [0, 'What that market implies for the design. Our assessment.'],
     what: [1, 'Two loops, one core. Pick a step on the right to follow it around the band.'],
     operating: [1, 'From strategy to operations and back, with the source of truth in the middle.'],
     positioning: [1, 'Where Stewart stands on the same map, and what sets it apart.'],
