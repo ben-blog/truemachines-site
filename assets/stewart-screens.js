@@ -51,6 +51,7 @@
       box.style.width = W * k + 'px'; box.style.height = H * k + 'px';
       tabs.style.width = foot.style.width = Math.max(W * k, Math.min(inner, 320)) + 'px';
       frame.style.transform = 'scale(' + k + ')';
+      try { if (frame.contentWindow) frame.contentWindow.dispatchEvent(new Event('resize')); } catch (err) {}
     }
     function heard(e) {
       if (e.source !== frame.contentWindow || !e.data || !e.data.stewart) return;
