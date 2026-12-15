@@ -2,9 +2,12 @@
 .no-js [data-stewart-how] { display: none; }
 .nw-mode button { white-space: nowrap; }
 .sw { flex: 1 1 auto; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 20px; padding: 84px 32px 28px; box-sizing: border-box; }
+/* The view switch sits over the pane. Drop the how view below it so a long page does not scroll underneath. */
+.tm-sheet.sw-open [data-nw-root="how"] { top: 76px; }
+.tm-sheet.sw-open [data-nw-root="how"] .sw { padding-top: 20px; }
 .sw p, .sw h3, .sw ul, .sw dl, .sw dd { margin: 0; padding: 0; }
 .sw-row { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-.sw-map { position: relative; flex: 1 1 auto; display: grid; grid-template-columns: 1fr 1.2fr 1fr; grid-template-rows: auto auto; gap: 48px; width: min(100%, 920px); margin: 0 auto; align-content: center; }
+.sw-map { position: relative; flex: 0 0 auto; display: grid; grid-template-columns: 1fr 1.2fr 1fr; grid-template-rows: auto auto; gap: 48px; width: min(100%, 920px); margin: 0 auto; align-content: start; }
 .sw-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .sw-wires path { fill: none; stroke: var(--line-2); stroke-width: 1.25px; transition: stroke .3s ease; }
 .sw-wires path.on { stroke: var(--accent); }
@@ -36,11 +39,32 @@
 .sw-ctl button { appearance: none; background: none; border: 0; border-bottom: 1px solid var(--line-2); color: var(--text-1); cursor: pointer; min-height: 44px; min-width: 44px; padding: 0 10px; font-family: Inter, system-ui, sans-serif; }
 .sw-ctl button[data-a="play"] { min-width: 64px; }
 .sw-ctl button:hover { color: var(--accent); border-color: var(--accent); }
+.sw-more { width: min(100%, 920px); margin: 8px auto 0; display: flex; flex-direction: column; gap: 8px; }
+.sw-block { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line-1); padding-top: 18px; }
+.sw-block h3 { color: var(--text-1); }
+.sw-block > .t-label { color: var(--accent); }
+.sw-more p, .sw-more li { color: var(--text-2); }
+.sw-more .sw-strong { color: var(--text-1); }
+.sw-more a { color: var(--accent); text-underline-offset: 2px; }
+.sw-more a:hover { color: var(--text-1); }
+.sw-quad, .sw-grades, .sw-cond, .sw-points { list-style: none; margin: 0; padding: 0; }
+.sw-quad { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line-1); border: 1px solid var(--line-1); }
+.sw-quad li { display: flex; flex-direction: column; gap: 6px; background: var(--bg); padding: 12px 14px; }
+.sw-quad li.gap { background: var(--surface); }
+.sw-quad .t-label, .sw-points .t-label, .sw-grades li { color: var(--text-1); }
+.sw-points { display: flex; flex-direction: column; gap: 12px; }
+.sw-points li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: baseline; }
+.sw-points li p + p { margin-top: 2px; }
+.sw-cond { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+.sw-cond li { padding-left: 14px; position: relative; }
+.sw-cond li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; background: var(--accent); }
+.sw-grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sw-grades li { border: 1px solid var(--line-2); padding: 10px 12px; background: var(--bg); }
 @media (max-width: 860px) {
   .tm-sheet.nw-interface.sw-open { grid-template-rows: minmax(300px, 84vh) minmax(0, 1fr); }
 }
 @container (max-width: 640px) {
-  .sw { padding: 72px 20px 8px; gap: 12px; }
+  .sw { padding: 16px 20px 8px; gap: 12px; }
   .sw-map { grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 12px; flex: none; }
   .sw-wires { display: none; }
   .sw-zone { gap: 8px; }
@@ -57,5 +81,7 @@
   .sw-truth dd { min-height: 21px; }
   .sw-cap { grid-template-columns: 1fr; gap: 4px; padding-top: 12px; }
   .sw-say { min-height: 98px; }
+  .sw-map { gap: 12px; }
+  .sw-quad, .sw-cond, .sw-grades { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .sw-node, .sw-truth, .sw-wires path { transition: none; } }
