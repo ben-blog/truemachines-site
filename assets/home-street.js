@@ -39,13 +39,16 @@ function town(y){const u=(y-2026)/9,t=ease(u),o=[];
    for(let i=0;i<13;i++){const x=c-78+i*13;o.push(man(x+((i*5)%4),G,22+(i*7)%9))}
    o.push(L(`M${c-3} ${G}V${lerp(196,186,t)}H${c+3}V${G}`,2),man(c,lerp(196,186,t),30))}
   /* fitting floor */
-  {const f=p(.3),dx=f*112,dy=-Math.sin(f*Math.PI)*24+f*44;
+  {const f=p(.3);
    o.push(L(`M838 ${G}V112H1000V${G}M830 112H1008M838 126H1000`,2.5));
    for(const x of [866,919,972])o.push(L(`M${x-5} 126V134H${x+5}V126`,1.6),`<path d="M${x-3} 134L${919-34+(x-919)*.2} 218H${919+34+(x-919)*.2}L${x+3} 134Z" fill="${INK}" fill-opacity=".09" stroke="none"/>`);
    o.push(L(`M889 ${G}V218H949V${G}`,2),man(856,G,30),man(870,G,26),man(983,G,30));
-   const fr=`M899 218V160H939V218M899 160L919 144L939 160M899 189L939 160M899 160L939 189`;
-   o.push(L(fr,1.2,.75*f,'stroke-dasharray="3 4"'),`<g transform="translate(${dx} ${dy})">${L(fr,2.6,1,`stroke="${LILAC}"`)}</g>`);
-   if(f>.6)o.push(man(1005,G,32),man(1058,G,32))}
+   /* the frame on stage is a pair of glasses; its buyer walks out wearing it */
+   const lens='M548 262C552 246 566 240 590 240H672C694 240 704 250 702 272C699 306 676 326 638 326C596 326 552 312 548 262ZM892 262C888 246 874 240 850 240H768C746 240 736 250 738 272C741 306 764 326 802 326C844 326 888 312 892 262ZM702 268C710 254 730 254 738 268',
+     put=(x,y,k,w,c,o=1,e='')=>`<g transform="translate(${x} ${y}) scale(${k}) translate(-720 -283)" opacity="${o}"><path d="${lens}" stroke="${c}" stroke-width="${w/k}" ${e}/></g>`;
+   o.push(put(919,196,.17,1.3,INK,.8*f,'stroke-dasharray="14 18"'));
+   if(f>.6)o.push(man(1040,G,46));
+   o.push(put(lerp(919,1040,f),lerp(196,221,f)-Math.sin(f*Math.PI)*26,lerp(.17,.045,f),lerp(2.8,1.5,f),f>.8?DEEP:LILAC))}
   /* next lot */
   {const d=L(`M1078 ${G+4}V230M1152 ${G+4}V230`,2.5)+L(`M1078 238H1152`,1.2);o.push(d,L(`M1082 226V138H1148V226Z`,1.3,.2+.65*t,'stroke-dasharray="5 6"'))}
   $('town-art').innerHTML=`<g fill="none" stroke="${INK}" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 40)">${o.join('')}</g>`;$('yn').textContent=Math.floor(y+.001)}
