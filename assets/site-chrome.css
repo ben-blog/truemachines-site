@@ -6,11 +6,12 @@
   font-display: swap;
 }
 
-/* Reading text for the whole site; kept here because every page loads this file. */
+/* The one typeface for headings and reading text; kept here because every page loads this file.
+   It carries an optical size axis, so small text is drawn sturdier than large text. */
 @font-face {
-  font-family: 'Instrument Sans';
-  src: url("fonts/instrument-sans.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: 'Newsreader';
+  src: url("fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
   font-display: swap;
 }
 
@@ -24,7 +25,7 @@ button { font-family: inherit; }
   gap: 12px;
   min-height: 44px;
   color: var(--text-1, #eceaf0);
-  font: 500 18px/1.2 'True Machines Wordmark', 'Instrument Sans',system-ui, sans-serif;
+  font: 500 18px/1.2 'True Machines Wordmark',system-ui, sans-serif;
   letter-spacing: -.01em;
   text-decoration: none;
   white-space: nowrap;
@@ -69,7 +70,7 @@ html.tm-pointer .site-header :focus { outline: none; }
   flex-wrap: wrap;
   align-items: center;
   gap: 4px clamp(12px, 3vw, 28px);
-  font: 400 14px/1.5 'Instrument Sans',system-ui, sans-serif;
+  font: 400 14px/1.5 'Newsreader',Georgia,'Times New Roman',serif;
 }
 
 .tm-primary-links a {
