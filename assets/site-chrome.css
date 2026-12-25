@@ -14,6 +14,8 @@
   font-display: swap;
 }
 
+button { font-family: inherit; }
+
 :root { --tm-gutter: clamp(14px, 4vw, 40px); --tm-content-width: 1120px; }
 .tm-brand {
   display: inline-flex;
