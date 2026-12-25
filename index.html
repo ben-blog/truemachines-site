@@ -7,7 +7,7 @@
 <meta name="description" content="True Machines is a studio for machine intelligence. We publish Turing Post Korea, a weekly AI newsletter, and long-range foresight, build platforms for companies that run on AI agents, make original media with generative tools, and work alongside companies putting AI to use.">
 <meta property="og:title" content="True Machines · A studio for machine intelligence">
 <meta property="og:description" content="True Machines is a studio for machine intelligence. We publish Turing Post Korea, a weekly AI newsletter, and long-range foresight, build platforms for companies that run on AI agents, make original media with generative tools, and work alongside companies putting AI to use.">
-<meta name="theme-color" content="#0b0a0f">
+<meta name="theme-color" content="#edeae3">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://truemachines.ai/">
 <meta property="og:type" content="website">
@@ -22,762 +22,85 @@
 <meta name="twitter:description" content="True Machines is a studio for machine intelligence. We publish Turing Post Korea, a weekly AI newsletter, and long-range foresight, build platforms for companies that run on AI agents, make original media with generative tools, and work alongside companies putting AI to use.">
 <meta name="twitter:image" content="https://truemachines.ai/assets/og.png">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "@id": "https://truemachines.ai/#org", "name": "True Machines", "url": "https://truemachines.ai/", "logo": "https://truemachines.ai/assets/logo.png", "image": "https://truemachines.ai/assets/og.png", "description": "True Machines is a studio for machine intelligence, working from Seoul, Montreal and San Francisco: a weekly AI newsletter in Korean (Turing Post Korea), a publication in Japanese (Yomisuji) and Future Insight, a foresight series on plausible futures of everyday places; instruments for building and running AI agents, for companies and for people; original media made with generative AI; and work alongside companies putting AI to use.", "location": [{"@type": "Place", "name": "Seoul, South Korea"}, {"@type": "Place", "name": "Montreal, Canada"}, {"@type": "Place", "name": "San Francisco, United States"}], "knowsAbout": ["AI agents", "Agentic operations", "Enterprise ontology", "AI governance", "AI foresight", "AI newsletter", "AI publication in Japanese", "Generative media", "AI consulting"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "True Machines", "url": "https://truemachines.ai/", "publisher": {"@id": "https://truemachines.ai/#org"}}]</script>
+<link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/color.css">
-<script>window.tmc=function(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()};</script>
 <link rel="stylesheet" href="assets/type.css">
 <link rel="stylesheet" href="assets/site-chrome.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/input-mode.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&amp;family=Inter:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap">
-<style>
-body{margin:0;background:var(--bg)}
-a{color:var(--text-1)}a:hover{color:var(--accent)}
-::selection{background:var(--accent);color:var(--bg)}
-html{scroll-behavior:smooth}
-a,button{transition:color .2s ease,background-color .2s ease,border-color .2s ease}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:2px}
-.tm-skip{position:absolute;left:16px;top:-80px;z-index:20;padding:12px 18px;background:var(--text-1);color:var(--bg);font:500 15px Inter,system-ui,sans-serif;text-decoration:none}
-.tm-skip:focus{top:16px;color:var(--bg)}
-.tm-ghost{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;color:var(--text-1);font:500 16px/1.4 Inter,system-ui,sans-serif;text-decoration:none;border-bottom:1px solid var(--line-2)}
-.tm-ghost:hover{color:var(--accent);border-color:var(--accent)}
-.tm-card{display:flex;flex-direction:column;gap:14px;padding:28px;min-height:200px;box-sizing:border-box;border:1px solid var(--line-1);text-decoration:none;color:var(--text-1)}
-.tm-card:hover{border-color:var(--accent)}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}a,button{transition:none}}
-
-.tm-verb{appearance:none;background:none;border:0;padding:0;margin:0;font:inherit;color:var(--text-1);cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-decoration-color:var(--text-4);text-underline-offset:4px}
-.tm-verb:hover,.tm-verb.on{color:var(--accent);text-decoration-color:var(--accent)}
-.tm-steps button{appearance:none;border:0;padding:12px 0;background:none;cursor:pointer;flex:1;display:flex;align-items:center}
-.tm-steps button span{display:block;width:100%;height:2px;transition:background .6s ease}
-@view-transition{navigation:auto}
-</style>
-<script src="assets/three.min.js"></script>
 </head>
 <body>
-<div style="background: var(--bg); color: var(--text-1); font-family: Inter, system-ui, -apple-system, sans-serif; overflow-x: clip; position: relative">
-
-<a class="tm-skip" href="#main">Skip to content</a>
-<header style="position: absolute; top: 0; left: 0; right: 0; z-index: 5">
-<nav class="tm-primary tm-primary--overlay" aria-label="Primary">
-<a class="tm-brand" href="./" aria-label="True Machines, home">true machines</a>
-<div class="tm-primary-links">
-<a href="projects.html">Work</a>
-<a href="about.html">About</a>
-</div>
-</nav>
-</header>
-
+<a class="tm-skip t-body" href="#main">Skip to content</a>
 <main id="main">
-<section style="position: relative; min-height: max(640px, 100svh); display: flex; flex-direction: column; justify-content: flex-end">
-<canvas data-tm="hero" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
-<div style="position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 40px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-<p class="t-label" style="margin: 0; color: var(--text-3)">A studio for machine intelligence</p>
-<h1 class="t-display" style="margin: 0; max-width: 9.5em; text-wrap: balance">Make the machine true.</h1>
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
-<p class="t-subhead" style="margin: 0; max-width: 540px; color: var(--text-2); text-wrap: pretty">We <button type="button" class="tm-verb" data-verb="read">sense</button> where intelligence is going, <button type="button" class="tm-verb" data-verb="build">build</button> what it runs on, and <button type="button" class="tm-verb" data-verb="make">tend</button> what we make with it. Some of it we publish. Some of it we ship. Some of it stays inside the companies we work with.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
-<a class="tm-ghost" href="projects.html">See the work</a>
-</div>
-</div>
-</div>
+
+<section class="hero paper">
+<canvas id="wheel" role="img" aria-label="A spoked wheel that wobbles as it turns. Each turn of a spoke pulls it closer to a true circle."></canvas>
+<noscript><svg viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="110" cy="110" r="75"/><path d="M0 110h220"/></svg></noscript>
+<header><nav class="tm-primary tm-primary--overlay" aria-label="Primary">
+<a class="tm-brand" href="./" aria-label="True Machines, home">true machines</a>
+<div class="tm-primary-links"><a href="projects.html">Work</a><a href="research/">Future Insight</a><a href="about.html">About</a></div>
+</nav></header>
+<div class="hero-title"><div class="wrap"><h1 class="t-display">Make the machine true.</h1></div></div>
+<div class="hero-text"><div class="wrap">
+<p class="t-subhead">We <a href="projects.html#signals-intro">sense</a> where intelligence is going, <a href="projects.html#instruments-intro">build</a> what it runs on, and <a href="projects.html#worlds-intro">tend</a> what we make with it. Some of it we publish. Some of it we ship. Some of it stays inside the companies we work with.</p>
+<div class="hero-act"><button type="button" id="fix">Turn a spoke</button><p class="t-body"><span id="say" role="status"></span> <span id="tended"></span></p></div>
+</div></div>
 </section>
 
-<section id="movements" data-tm="section" style="position: relative; height: 2000px">
-<div data-tm="sticky" style="position: sticky; top: 0; height: min(100svh, 920px); min-height: 600px; overflow: hidden">
-<canvas data-tm="morph" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
-<div style="position: relative; z-index: 2; height: 100%; max-width: 1200px; margin: 0 auto; padding: 96px 40px 80px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
-<div class="t-label" style="display: flex; justify-content: space-between; gap: 24px; color: var(--text-3)">
-<p style="margin: 0">Three movements</p>
-<p data-bind="counter" style="margin: 0">01 / 03</p>
+<section class="street" id="future-insight" aria-labelledby="street-h">
+<div class="wrap">
+<div class="street-head"><h2 class="t-section" id="street-h">Five places we have already visited in 2035</h2>
+<p class="t-subhead">Future Insight looks at how somewhere ordinary might change when intelligence moves in. Drag the year, then step inside.</p></div>
+<div class="year"><output class="t-title" id="yn" for="y">2035</output><input id="y" type="range" min="2026" max="2035" step="0.01" value="2035" aria-label="Year"></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 40px; max-width: 460px">
-<div style="display: flex; flex-direction: column; gap: 10px; transition: opacity 0.6s ease; opacity: 1" data-bind="op0">
-<div style="display: flex; align-items: baseline; gap: 16px"><span class="t-label" style="color: var(--accent)">01</span><h3 class="t-heading" style="margin: 0">Clarity</h3></div>
-<p class="t-body" style="margin: 0; color: var(--text-2)">Before anything is made, the question gets smaller and sharper, until it is one we can actually answer.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px; transition: opacity 0.6s ease; opacity: 0.42" data-bind="op1">
-<div style="display: flex; align-items: baseline; gap: 16px"><span class="t-label" style="color: var(--accent)">02</span><h3 class="t-heading" style="margin: 0">Form</h3></div>
-<p class="t-body" style="margin: 0; color: var(--text-2)">Ideas take on mass. A sketch becomes something with edges, weight and a use: a reading, a system, a world.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 10px; transition: opacity 0.6s ease; opacity: 0.42" data-bind="op2">
-<div style="display: flex; align-items: baseline; gap: 16px"><span class="t-label" style="color: var(--accent)">03</span><h3 class="t-heading" style="margin: 0">Continuity</h3></div>
-<p class="t-body" style="margin: 0; color: var(--text-2)">What we make keeps moving: learning, correcting, running. A launch is the middle, not the end.</p>
-</div>
-</div>
-<div class="tm-steps" style="display: flex; gap: 8px; width: 240px">
-<button type="button" data-step="0" aria-label="Clarity"><span style="background: var(--accent)" data-bind="seg0"></span></button>
-<button type="button" data-step="1" aria-label="Form"><span style="background: var(--line-2)" data-bind="seg1"></span></button>
-<button type="button" data-step="2" aria-label="Continuity"><span style="background: var(--line-2)" data-bind="seg2"></span></button>
-</div>
-</div>
-</div>
+<div class="scene" tabindex="0" role="region" aria-label="The street of 2035"><div>
+<svg id="town" viewBox="0 98 1160 232" role="img" aria-label="A street drawn in section: a home with a room sliding out, a schoolyard whose ground has risen, a library footnote opened into a room, a crowd under layered arcs, a show floor whose stage object has been carried off, and one empty lot."><defs><pattern id="earth" patternUnits="userSpaceOnUse" x="-60" y="302" width="9" height="24"><path d="M9 0L-4 24M18 0L5 24M0 0L-13 24" stroke="#eceaf0" stroke-width=".8" stroke-opacity=".5"/></pattern></defs><g fill="url(#earth)"><path d="M-2000 302H-60V326H-2000ZM1220 302H3200V326H1220Z"/><path d="M-2000 302H-60M1220 302H3200" fill="none" stroke="#eceaf0" stroke-width="3.5"/></g><g id="town-art"><g fill="none" stroke="#eceaf0" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 40)"><path d="M-60 262.0l-13 24.0M-51 262.0l-13 24.0M-42 262.0l-13 24.0M-33 262.0l-13 24.0M-24 262.0l-13 24.0M-15 262.0l-13 24.0M-6 262.0l-13 24.0M3 262.0l-13 24.0M12 262.0l-13 24.0M21 262.0l-13 24.0M30 262.0l-13 24.0M39 262.0l-13 24.0M48 262.0l-13 24.0M57 262.0l-13 24.0M66 262.0l-13 24.0M75 262.0l-13 24.0M84 262.0l-13 24.0M93 262.0l-13 24.0M102 262.0l-13 24.0M111 262.0l-13 24.0M120 262.0l-13 24.0M129 262.0l-13 24.0M138 262.0l-13 24.0M147 262.0l-13 24.0M156 262.0l-13 24.0M165 262.0l-13 24.0M174 262.0l-13 24.0M183 262.0l-13 24.0M192 262.0l-13 24.0M201 262.0l-13 24.0M210 262.0l-13 24.0M219 261.9l-13 24.1M228 261.6l-13 24.4M237 260.2l-13 25.8M246 256.3l-13 29.7M255 248.0l-13 38.0M264 235.4l-13 50.6M273 222.7l-13 63.3M282 216.5l-13 69.5M291 220.8l-13 65.2M300 232.8l-13 53.2M309 245.8l-13 40.2M318 254.9l-13 31.1M327 259.2l-13 26.8M336 258.3l-13 27.7M345 250.9l-13 35.1M354 243.7l-13 42.3M363 247.9l-13 38.1M372 257.1l-13 28.9M381 261.3l-13 24.7M390 262.0l-13 24.0M399 262.0l-13 24.0M408 262.0l-13 24.0M417 262.0l-13 24.0M426 262.0l-13 24.0M435 262.0l-13 24.0M444 262.0l-13 24.0M453 262.0l-13 24.0M462 262.0l-13 24.0M471 262.0l-13 24.0M480 262.0l-13 24.0M489 262.0l-13 24.0M498 262.0l-13 24.0M507 262.0l-13 24.0M516 262.0l-13 24.0M525 262.0l-13 24.0M534 262.0l-13 24.0M543 262.0l-13 24.0M552 262.0l-13 24.0M561 262.0l-13 24.0M570 262.0l-13 24.0M579 262.0l-13 24.0M588 262.0l-13 24.0M597 262.0l-13 24.0M606 262.0l-13 24.0M615 262.0l-13 24.0M624 262.0l-13 24.0M633 262.0l-13 24.0M642 262.0l-13 24.0M651 262.0l-13 24.0M660 262.0l-13 24.0M669 262.0l-13 24.0M678 262.0l-13 24.0M687 262.0l-13 24.0M696 262.0l-13 24.0M705 262.0l-13 24.0M714 262.0l-13 24.0M723 262.0l-13 24.0M732 262.0l-13 24.0M741 262.0l-13 24.0M750 262.0l-13 24.0M759 262.0l-13 24.0M768 262.0l-13 24.0M777 262.0l-13 24.0M786 262.0l-13 24.0M795 262.0l-13 24.0M804 262.0l-13 24.0M813 262.0l-13 24.0M822 262.0l-13 24.0M831 262.0l-13 24.0M840 262.0l-13 24.0M849 262.0l-13 24.0M858 262.0l-13 24.0M867 262.0l-13 24.0M876 262.0l-13 24.0M885 262.0l-13 24.0M894 262.0l-13 24.0M903 262.0l-13 24.0M912 262.0l-13 24.0M921 262.0l-13 24.0M930 262.0l-13 24.0M939 262.0l-13 24.0M948 262.0l-13 24.0M957 262.0l-13 24.0M966 262.0l-13 24.0M975 262.0l-13 24.0M984 262.0l-13 24.0M993 262.0l-13 24.0M1002 262.0l-13 24.0M1011 262.0l-13 24.0M1020 262.0l-13 24.0M1029 262.0l-13 24.0M1038 262.0l-13 24.0M1047 262.0l-13 24.0M1056 262.0l-13 24.0M1065 262.0l-13 24.0M1074 262.0l-13 24.0M1083 262.0l-13 24.0M1092 262.0l-13 24.0M1101 262.0l-13 24.0M1110 262.0l-13 24.0M1119 262.0l-13 24.0M1128 262.0l-13 24.0M1137 262.0l-13 24.0M1146 262.0l-13 24.0M1155 262.0l-13 24.0M1164 262.0l-13 24.0M1173 262.0l-13 24.0M1182 262.0l-13 24.0M1191 262.0l-13 24.0M1200 262.0l-13 24.0M1209 262.0l-13 24.0M1218 262.0l-13 24.0" stroke-width="0.8" opacity="0.5"></path><path d="M-60 262H212L212 262.0L216 262.0L220 261.9L224 261.8L228 261.6L232 261.1L236 260.4L240 259.3L244 257.4L248 254.8L252 251.3L256 246.8L260 241.4L264 235.4L268 229.4L272 223.9L276 219.6L280 217.0L284 216.6L288 218.3L292 221.9L296 226.9L300 232.8L304 238.8L308 244.5L312 249.4L316 253.3L320 256.3L324 258.3L328 259.4L332 259.4L336 258.3L340 255.7L344 251.9L348 247.8L352 244.5L356 243.5L360 245.2L364 249.0L368 253.3L372 257.1L376 259.7L380 261.1L384 261.8L388 262.0H1220" stroke-width="3.5" opacity="1"></path><path d="M12 262V100H152V262M12 180H152M6 100H158" stroke-width="2.5" opacity="1"></path><path d="M64 180V262" stroke-width="2" opacity="1"></path><path d="M118 100V180" stroke-width="2" opacity="1"></path><g transform="translate(44 0)"><path d="M112 116H150V172H112Z" fill="#c2a0ee" fill-opacity="0.72" stroke-width="2"></path><g transform="translate(131 172) rotate(0) scale(1.1538461538461537)" fill="#452173" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g></g><path d="M152 182L193.8 176M152 210L194 177" stroke-width="1.5" opacity="1"></path><path d="M22 172H62V160H22ZM22 160V148" stroke-width="1.5" opacity="1"></path><path d="M78 262V238H122V262M86 238V226H100V238" stroke-width="1.5" opacity="1"></path><g transform="translate(30 262) rotate(0) scale(1.3076923076923077)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(44 262) rotate(0) scale(0.8461538461538461)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><path d="M24 112H56V136H24ZM40 112V136M24 196H50V222H24Z" stroke-width="1.1" opacity="0.8"></path><path d="M196 262V204H226V262M190 204L234 196" stroke-width="2" opacity="1"></path><path d="M202 214H220V232H202Z" stroke-width="1.1" opacity="0.8"></path><g transform="translate(381 261.3317064401185) scale(1)"><path d="M0 0V-34M0-16L-9-27M0-21L8-31" stroke-width="1.5"></path><path d="M-4-30C-20-28-22-46-10-50C-10-64 12-66 13-52C26-48 22-30 6-31" stroke-width="1.5"></path></g><g transform="translate(250 253.19035784793058) rotate(-14.56108438403076) scale(1.0769230769230769)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(283 216.47242143676937) rotate(0.40890826974512545) scale(1.1538461538461537)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(318 254.9294948116233) rotate(12.794655868394404) scale(1.0769230769230769)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(346 249.82381669987302) rotate(-15.791154754193908) scale(1)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><path d="M222 258.9L226 258.7L230 258.4L234 257.8L238 256.9L242 255.4L246 253.3L250 250.2L254 246.2L258 241.2L262 235.5L266 229.4L270 223.5L274 218.6L278 215.1L282 213.5L286 214.1L290 216.9L294 221.3L298 226.8L302 232.8L306 238.7L310 244.0L314 248.5L318 251.9L322 254.4L326 256.0L330 256.6L334 256.0L338 254.2L342 251.0L346 246.8L350 242.9L354 240.7L358 241.1L362 243.9" stroke-width="4" opacity="1" stroke="#c2a0ee"></path><path d="M222 262H372" stroke-width="1.2" opacity="0.75" stroke-dasharray="4 5"></path><path d="M410 262V150H576V262M402 150L493 122L584 150Z" stroke-width="2.5" opacity="1"></path><path d="M422 184H470M425 184v-12M430 184v-12M435 184v-12M440 184v-12M445 184v-12M450 184v-12M455 184v-12M460 184v-12M465 184v-12" stroke-width="1.4" opacity="1"></path><path d="M422 210H470M425 210v-17M430 210v-17M435 210v-17M440 210v-17M445 210v-17M450 210v-17M455 210v-17M460 210v-17M465 210v-17" stroke-width="1.4" opacity="1"></path><path d="M422 236H470M425 236v-15M430 236v-15M435 236v-15M440 236v-15M445 236v-15M450 236v-15M455 236v-15M460 236v-15M465 236v-15" stroke-width="1.4" opacity="1"></path><path d="M488 238H562M494 238V262M556 238V262" stroke-width="2" opacity="1"></path><g transform="translate(482 262) rotate(0) scale(1.3076923076923077)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><path d="M508 236L520 232L532 236" stroke-width="1.5" opacity="1"></path><circle cx="528" cy="134" r="62" fill="#452173" stroke="#c2a0ee" stroke-width="2.5"></circle><g opacity="1"><path d="M473 161Q504 146 528 159T583 160" stroke-width="2" opacity="1" stroke="#c2a0ee"></path><path d="M482 172Q518 162 572 172" stroke-width="1.3" opacity="0.8" stroke="#c2a0ee"></path><g stroke="#c2a0ee"><g transform="translate(504 153) scale(0.85)"><path d="M0 0V-34M0-16L-9-27M0-21L8-31" stroke-width="1.5"></path><path d="M-4-30C-20-28-22-46-10-50C-10-64 12-66 13-52C26-48 22-30 6-31" stroke-width="1.5"></path></g></g><g transform="translate(538 156) rotate(0) scale(1.1538461538461537)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(554 156) rotate(0) scale(0.7692307692307693)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g></g><path d="M520 232L518 195M526 232L536 195" stroke-width="1.3" opacity="1" stroke="#c2a0ee"></path><path d="M657.98 236A52.02 63.75 0 0 1 762.02 236" stroke="#c2a0ee" stroke-width="2.5" pathLength="100" opacity="1"></path><path d="M644.72 236A65.28 80 0 0 1 775.28 236" stroke="#eceaf0" stroke-width="1.2" stroke-dasharray="2 5" pathLength="100" opacity="1"></path><path d="M631.46 236A78.54 96.25 0 0 1 788.54 236" stroke="#c2a0ee" stroke-width="2.5" pathLength="100" opacity="1"></path><path d="M618.2 236A91.8 112.5 0 0 1 801.8 236" stroke="#eceaf0" stroke-width="1.2" stroke-dasharray="2 5" pathLength="100" opacity="1"></path><path d="M604.94 236A105.06 128.75 0 0 1 815.06 236" stroke="#c2a0ee" stroke-width="2.5" pathLength="100" opacity="1"></path><path d="M591.68 236A118.32000000000001 145 0 0 1 828.32 236" stroke="#eceaf0" stroke-width="1.2" stroke-dasharray="2 5" pathLength="100" opacity="1"></path><g transform="translate(632 262) rotate(0) scale(0.8461538461538461)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(646 262) rotate(0) scale(1.1153846153846154)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(660 262) rotate(0) scale(1.0384615384615385)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(674 262) rotate(0) scale(0.9615384615384616)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(684 262) rotate(0) scale(0.8846153846153846)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(698 262) rotate(0) scale(1.1538461538461537)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(712 262) rotate(0) scale(1.0769230769230769)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(726 262) rotate(0) scale(1)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(736 262) rotate(0) scale(0.9230769230769231)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(750 262) rotate(0) scale(0.8461538461538461)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(764 262) rotate(0) scale(1.1153846153846154)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(778 262) rotate(0) scale(1.0384615384615385)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(788 262) rotate(0) scale(0.9615384615384616)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><path d="M707 262V186H713V262" stroke-width="2" opacity="1"></path><g transform="translate(710 186) rotate(0) scale(1.1538461538461537)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><path d="M838 262V112H1000V262M830 112H1008M838 126H1000" stroke-width="2.5" opacity="1"></path><path d="M861 126V134H871V126" stroke-width="1.6" opacity="1"></path><path d="M863 134L874.4 218H942.4L869 134Z" fill="#eceaf0" fill-opacity=".09" stroke="none"></path><path d="M914 126V134H924V126" stroke-width="1.6" opacity="1"></path><path d="M916 134L885 218H953L922 134Z" fill="#eceaf0" fill-opacity=".09" stroke="none"></path><path d="M967 126V134H977V126" stroke-width="1.6" opacity="1"></path><path d="M969 134L895.6 218H963.6L975 134Z" fill="#eceaf0" fill-opacity=".09" stroke="none"></path><path d="M889 262V218H949V262" stroke-width="2" opacity="1"></path><g transform="translate(856 262) rotate(0) scale(1.1538461538461537)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(870 262) rotate(0) scale(1)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(983 262) rotate(0) scale(1.1538461538461537)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><path d="M899 218V160H939V218M899 160L919 144L939 160M899 189L939 160M899 160L939 189" stroke-width="1.2" opacity="0.75" stroke-dasharray="3 4"></path><g transform="translate(112 44)"><path d="M899 218V160H939V218M899 160L919 144L939 160M899 189L939 160M899 160L939 189" stroke-width="2.6" opacity="1" stroke="#c2a0ee"></path></g><g transform="translate(1005 262) rotate(0) scale(1.2307692307692308)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><g transform="translate(1058 262) rotate(0) scale(1.2307692307692308)" fill="#eceaf0" stroke="none"><circle cy="-23.2" r="3"></circle><path d="M-3.6-18.6Q0-20.6 3.6-18.6L3.1-9.5 2.6 0H.6L0-8.5-.6 0H-2.6L-3.1-9.5Z"></path></g><path d="M1078 266V230M1152 266V230" stroke-width="2.5" opacity="1"></path><path d="M1078 238H1152" stroke-width="1.2" opacity="1"></path><path d="M1082 226V138H1148V226Z" stroke-width="1.3" opacity="0.8500000000000001" stroke-dasharray="5 6"></path></g></g><g><rect class="hit" data-to="research/home-2035/" x="0" y="98" width="192" height="232" fill="transparent"/><rect class="hit" data-to="research/schoolyard-2035/" x="192" y="98" width="200" height="232" fill="transparent"/><rect class="hit" data-to="research/library-2035/" x="392" y="98" width="200" height="232" fill="transparent"/><rect class="hit" data-to="research/gathering-2035/" x="592" y="98" width="220" height="232" fill="transparent"/><rect class="hit" data-to="research/fitting-floor-2035/" x="812" y="98" width="255" height="232" fill="transparent"/></g></svg>
+<ul class="lots">
+<li><a href="research/home-2035/"><span class="t-heading">Home</span> <span class="t-small">What changes when a home can be recomposed?</span></a></li>
+<li><a href="research/schoolyard-2035/"><span class="t-heading">Schoolyard</span> <span class="t-small">What changes when pupils can reshape the ground?</span></a></li>
+<li><a href="research/library-2035/"><span class="t-heading">Library</span> <span class="t-small">What happens when a footnote becomes a place?</span></a></li>
+<li><a href="research/gathering-2035/"><span class="t-heading">Gathering</span> <span class="t-small">Who gets to shape the layer over a shared place?</span></a></li>
+<li><a href="research/fitting-floor-2035/"><span class="t-heading">Fitting Floor</span> <span class="t-small">What happens to a show when someone buys the object on stage?</span></a></li>
+<li><div><span class="t-heading">Next lot</span> <span class="t-small">Staked out, not yet surveyed.</span></div></li>
+</ul>
+</div></div>
+<div class="wrap street-more"><a class="t-body" href="research/">All Future Insight reports</a></div>
 </section>
 
-<section style="position: relative; min-height: 820px; display: flex; align-items: center">
-<canvas data-tm="field" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block"></canvas>
-<div style="position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; padding: 88px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 36px">
-<h2 class="t-title" style="margin: 0; max-width: 1100px; text-wrap: balance"><span style="display: block; color: var(--text-4)">Intelligence is easy to demo.</span><span style="display: block">It is hard to keep true.</span></h2>
-<p class="t-label" style="margin: 0; color: var(--text-3)">We work on the second part.</p>
+<section class="work" id="work" aria-labelledby="work-h"><div class="wrap">
+<h2 class="t-section" id="work-h">Work</h2>
+<div class="shelves">
+<div><h3 class="t-subhead">Signals</h3><p class="t-body">Reading where intelligence is going, in public.</p><ul>
+<li><a class="t-heading" href="projects.html#turingpost-korea">Turing Post Korea</a></li>
+<li><a class="t-heading" href="projects.html#yomisuji">Yomisuji</a></li>
+<li><a class="t-heading" href="research/">Future Insight</a></li>
+<li><a class="t-heading" href="projects.html#parrots-to-murmuration">From Parrots to Murmuration</a></li>
+</ul></div>
+<div><h3 class="t-subhead">Instruments</h3><p class="t-body">Systems for building and running AI agents.</p><ul>
+<li><a class="t-heading" href="projects.html#stewart">Stewart</a></li>
+<li><a class="t-heading" href="projects.html#tessera">Tessera</a></li>
+<li><a class="t-heading" href="projects.html#assay">Assay</a></li>
+<li><a class="t-heading" href="projects.html#nemawashi">Nemawashi</a></li>
+</ul></div>
+<div><h3 class="t-subhead">Worlds</h3><p class="t-body">Original characters and stories made with generative tools.</p><ul>
+<li><a class="t-heading" href="projects.html#kinxdred">KIN × DRED</a></li>
+</ul></div>
 </div>
-</section>
+</div></section>
+
+<section class="close"><div class="wrap">
+<h2 class="t-title"><span>Intelligence is easy to demo.</span><span>It is hard to keep true.</span></h2>
+<p class="t-subhead">We work on the second part.</p>
+</div></section>
 </main>
 
-<footer style="border-top: 1px solid var(--line-1)">
-<div style="max-width: 1200px; margin: 0 auto; padding: 36px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<footer class="foot"><div class="wrap">
 <a class="tm-brand tm-brand--footer" href="./" aria-label="True Machines, home">true machines</a>
-<div class="t-small" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px">
-<a href="projects.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Work</a>
-<a href="about.html" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">About</a>
-</div>
-<div class="t-label" style="flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--text-3)"><span>© 2026 True Machines. All rights reserved.</span><span>Seoul · Montreal · San Francisco</span></div>
-</div>
-</footer>
-
-</div>
-<script>
-class DCLogic {
-  constructor() { this.props = { accent: (window.tmc && tmc('--accent')) || '#c2a0ee', motion: 1 }; this.state = {}; }
-  setState(s) { Object.assign(this.state, s); if (window.__tmApply) window.__tmApply(); }
-}
-</script>
-<script>
-
-class Component extends DCLogic {
-  renderVals() {
-    if (!this._tm) this._setup();
-    const active = (this.state && this.state.active) || 0;
-    const accent = this.props.accent ?? '#c2a0ee';
-    const off = 'var(--line-2)';
-    const still = !!this._tm.reduced;
-    return {
-      accent: accent,
-      heroRef: this._tm.refs.hero,
-      morphRef: this._tm.refs.morph,
-      fieldRef: this._tm.refs.field,
-      sectionRef: this._tm.refs.section,
-      counter: '0' + (active + 1) + ' / 03',
-      op0: still || active === 0 ? 1 : 0.42,
-      op1: still || active === 1 ? 1 : 0.42,
-      op2: still || active === 2 ? 1 : 0.42,
-      seg0: active === 0 ? accent : off,
-      seg1: active === 1 ? accent : off,
-      seg2: active === 2 ? accent : off
-    };
-  }
-
-  _setup() {
-    const tm = { els: {}, scenes: [], raf: 0, dead: false, active: 0, px: -9999, py: -9999, time: 0 };
-    tm.refs = {
-      hero: (el) => { if (el) tm.els.hero = el; },
-      morph: (el) => { if (el) tm.els.morph = el; },
-      field: (el) => { if (el) tm.els.field = el; },
-      section: (el) => { if (el) tm.els.section = el; }
-    };
-    tm.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    this._tm = tm;
-  }
-
-  componentDidMount() {
-    if (!this._tm) this._setup();
-    this._tries = 0;
-    this._boot();
-  }
-
-  componentWillUnmount() {
-    const tm = this._tm;
-    if (!tm) return;
-    tm.dead = true;
-    clearTimeout(tm.bootTimer);
-    cancelAnimationFrame(tm.raf);
-    if (tm.onMove) window.removeEventListener('pointermove', tm.onMove);
-    if (tm.io) tm.io.disconnect();
-    tm.scenes.forEach((s) => { try { s.dispose && s.dispose(); s.renderer.dispose(); s.renderer.forceContextLoss(); } catch (e) {} });
-  }
-
-  _q(k) {
-    return this._tm.els[k] || document.querySelector('[data-tm="' + k + '"]');
-  }
-
-  _rgb(hex) {
-    const h = String(hex || '#c2a0ee').replace('#', '');
-    const f = h.length === 3 ? h.split('').map((c) => c + c).join('') : h.slice(0, 6);
-    const n = parseInt(f, 16) || 0;
-    return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
-  }
-
-  _noise() {
-    return `
-vec3 mod289(vec3 x){ return x - floor(x * (1.0 / 289.0)) * 289.0; }
-vec4 mod289(vec4 x){ return x - floor(x * (1.0 / 289.0)) * 289.0; }
-vec4 permute(vec4 x){ return mod289(((x * 34.0) + 1.0) * x); }
-vec4 taylorInvSqrt(vec4 r){ return 1.79284291400159 - 0.85373472095314 * r; }
-float snoise(vec3 v){
-  const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
-  const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
-  vec3 i = floor(v + dot(v, C.yyy));
-  vec3 x0 = v - i + dot(i, C.xxx);
-  vec3 g = step(x0.yzx, x0.xyz);
-  vec3 l = 1.0 - g;
-  vec3 i1 = min(g.xyz, l.zxy);
-  vec3 i2 = max(g.xyz, l.zxy);
-  vec3 x1 = x0 - i1 + C.xxx;
-  vec3 x2 = x0 - i2 + C.yyy;
-  vec3 x3 = x0 - D.yyy;
-  i = mod289(i);
-  vec4 p = permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));
-  float n_ = 0.142857142857;
-  vec3 ns = n_ * D.wyz - D.xzx;
-  vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
-  vec4 x_ = floor(j * ns.z);
-  vec4 y_ = floor(j - 7.0 * x_);
-  vec4 x = x_ * ns.x + ns.yyyy;
-  vec4 y = y_ * ns.x + ns.yyyy;
-  vec4 h = 1.0 - abs(x) - abs(y);
-  vec4 b0 = vec4(x.xy, y.xy);
-  vec4 b1 = vec4(x.zw, y.zw);
-  vec4 s0 = floor(b0) * 2.0 + 1.0;
-  vec4 s1 = floor(b1) * 2.0 + 1.0;
-  vec4 sh = -step(h, vec4(0.0));
-  vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
-  vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
-  vec3 p0 = vec3(a0.xy, h.x);
-  vec3 p1 = vec3(a0.zw, h.y);
-  vec3 p2 = vec3(a1.xy, h.z);
-  vec3 p3 = vec3(a1.zw, h.w);
-  vec4 norm = taylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
-  p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
-  vec4 m = max(0.6 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
-  m = m * m;
-  return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
-}
-`;
-  }
-
-  _boot() {
-    const tm = this._tm;
-    if (!tm || tm.dead) return;
-    const hero = this._q('hero'), morph = this._q('morph'), field = this._q('field'), section = this._q('section'), sticky = this._q('sticky');
-    if (!window.THREE || !hero || !morph || !field || !section) {
-      if (this._tries++ < 120) tm.bootTimer = setTimeout(() => this._boot(), 80);
-      return;
-    }
-    tm.section = section;
-    tm.sticky = sticky;
-    tm.reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    try {
-      tm.scenes.push(this._heroScene(hero));
-      tm.scenes.push(this._morphScene(morph));
-      tm.scenes.push(this._fieldScene(field));
-    } catch (e) {
-      console.warn('[truemachines] WebGL unavailable', e);
-      return;
-    }
-    tm.onMove = (e) => { tm.px = e.clientX; tm.py = e.clientY; tm.moved = performance.now(); };
-    window.addEventListener('pointermove', tm.onMove, { passive: true });
-    if ('IntersectionObserver' in window) {
-      tm.io = new IntersectionObserver((entries) => {
-        entries.forEach((en) => { const s = tm.scenes.find((x) => x.canvas === en.target); if (s) s.visible = en.isIntersecting; });
-      }, { rootMargin: '200px' });
-      tm.scenes.forEach((s) => tm.io.observe(s.canvas));
-    }
-    let last = performance.now();
-    const loop = (now) => {
-      if (tm.dead) return;
-      tm.raf = requestAnimationFrame(loop);
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      const speed = (this.props.motion ?? 1) * (tm.reduced ? 0.2 : 1);
-      tm.time += dt * speed;
-      tm.accent = this._rgb(this.props.accent ?? '#c2a0ee');
-      for (const s of tm.scenes) {
-        if (s.visible === false) continue;
-        const c = s.canvas;
-        const w = c.clientWidth, h = c.clientHeight;
-        if (!w || !h) continue;
-        if (w !== s.w || h !== s.h) { s.w = w; s.h = h; s.renderer.setSize(w, h, false); s.resize(w, h); }
-        const r = c.getBoundingClientRect();
-        const nx = ((tm.px - r.left) / r.width) * 2 - 1;
-        const ny = -(((tm.py - r.top) / r.height) * 2 - 1);
-        const inside = Math.abs(nx) <= 1 && Math.abs(ny) <= 1;
-        s.update({ t: tm.time, dt: dt, nx: nx, ny: ny, inside: inside, rect: r, lx: tm.px - r.left, ly: tm.py - r.top });
-        s.renderer.render(s.scene, s.camera);
-      }
-    };
-    tm.raf = requestAnimationFrame(loop);
-  }
-
-  _k(dt, rate) {
-    return 1 - Math.exp(-rate * (dt || 0.016));
-  }
-
-  _renderer(canvas, maxPR) {
-    const T = window.THREE;
-    const r = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPR));
-    r.setClearColor(new window.THREE.Color((window.tmc && tmc('--bg')) || '#0b0a0f'), 1);
-    return r;
-  }
-
-  _heroScene(canvas) {
-    const T = window.THREE;
-    const tm = this._tm;
-    const renderer = this._renderer(canvas, 1.5);
-    const scene = new T.Scene();
-    const camera = new T.PerspectiveCamera(32, 1, 0.1, 100);
-    camera.position.set(0, 0, 8.8);
-
-    const uniforms = {
-      uTime: { value: 0 },
-      uMouse: { value: new T.Vector3(0, 0, 1) },
-      uPull: { value: 0.12 },
-      uAccent: { value: new T.Vector3(1, 0.42, 0.17) },
-      uRead: { value: 0 }, uMake: { value: 0 }, uBuild: { value: 0 }
-    };
-    const geo = new T.IcosahedronGeometry(1, 72);
-    const mat = new T.ShaderMaterial({
-      uniforms: uniforms,
-      vertexShader: this._noise() + `
-uniform float uTime;
-uniform vec3 uMouse;
-uniform float uPull;
-uniform float uRead;
-uniform float uBuild;
-varying vec3 vN;
-varying vec3 vPos;
-varying float vD;
-float disp(vec3 n){
-  float t = uTime;
-  float d = snoise(n * 1.05 + vec3(0.0, t * 0.16, t * 0.09)) * 0.30;
-  d += snoise(n * 2.6 - vec3(t * 0.2)) * 0.075;
-  d += snoise(n * 6.0 + vec3(t * 0.35)) * 0.012;
-  float m = max(dot(n, normalize(uMouse)), 0.0);
-  d += pow(m, 5.0) * uPull;
-  return d;
-}
-vec3 shape(vec3 n){
-  float d = disp(n) * (1.0 - 0.55 * uRead) * (1.0 - 0.8 * uBuild);
-  vec3 cube = n / max(max(abs(n.x), abs(n.y)), abs(n.z)) * 0.82;
-  return mix(n * (1.0 + d), cube * (1.0 + d * 0.5), uBuild);
-}
-void main(){
-  vec3 n = normalize(position);
-  vec3 tt = normalize(cross(n, abs(n.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
-  vec3 bb = normalize(cross(n, tt));
-  float e = 0.012;
-  vec3 p0 = shape(n);
-  vec3 p1 = shape(normalize(n + tt * e));
-  vec3 p2 = shape(normalize(n + bb * e));
-  vec3 nn = normalize(cross(p1 - p0, p2 - p0));
-  if (dot(nn, n) < 0.0) nn = -nn;
-  vN = normalize(normalMatrix * nn);
-  vec4 mv = modelViewMatrix * vec4(p0, 1.0);
-  vPos = mv.xyz;
-  vD = disp(n);
-  gl_Position = projectionMatrix * mv;
-}
-`,
-      fragmentShader: `
-uniform vec3 uAccent;
-uniform float uMake;
-varying vec3 vN;
-varying vec3 vPos;
-varying float vD;
-vec3 env(vec3 r){
-  float y = r.y;
-  vec3 col = mix(vec3(0.012, 0.013, 0.016), vec3(0.42, 0.44, 0.48), smoothstep(-0.05, 0.95, y));
-  float band = smoothstep(0.0, 0.18, abs(y + 0.04));
-  col *= mix(0.15, 1.0, band);
-  float a = atan(r.z, r.x);
-  float box1 = smoothstep(0.09, 0.0, abs(y - 0.55)) * smoothstep(0.7, 0.25, abs(a - 1.35));
-  float box2 = smoothstep(0.05, 0.0, abs(r.x - 0.62)) * smoothstep(0.55, 0.3, abs(y - 0.1));
-  float box3 = smoothstep(0.03, 0.0, abs(r.x + 0.78)) * smoothstep(0.4, 0.2, abs(y - 0.25));
-  col += vec3(1.0) * box1 * 2.2 + vec3(0.88, 0.93, 1.0) * box2 * 1.5 + vec3(1.0) * box3 * 0.8;
-  vec3 acc = pow(uAccent, vec3(2.2));
-  col += acc * smoothstep(0.35, 1.0, dot(r, normalize(vec3(-0.85, -0.35, 0.35)))) * 2.4;
-  return col;
-}
-void main(){
-  vec3 n = normalize(vN);
-  vec3 v = normalize(-vPos);
-  vec3 r = reflect(-v, n);
-  float f = pow(1.0 - max(dot(n, v), 0.0), 3.0);
-  vec3 c = env(r) * (0.55 + 0.45 * f) + env(n) * 0.08;
-  vec3 film = 0.5 + 0.5 * cos(6.28318 * (vec3(0.0, 0.33, 0.67) + f * 1.3 + vD * 1.8));
-  c = mix(c, c * film * 1.5, 0.22);
-  c += f * 0.18 * vec3(0.85, 0.9, 1.0);
-  vec3 kin = pow(vec3(0.95, 0.89, 0.23), vec3(2.2)), dred = pow(vec3(0.42, 0.36, 0.84), vec3(2.2));
-  vec3 mk = mix(kin, dred, smoothstep(-0.25, 0.25, n.x + vD * 0.6)) * (0.35 + 1.6 * f + 0.5 * max(dot(n, vec3(0.0, 0.7, 0.7)), 0.0));
-  c = mix(c, mk, uMake * 0.85);
-  c = c / (1.0 + c);
-  c = pow(c, vec3(1.0 / 2.2));
-  gl_FragColor = vec4(c, 1.0);
-}
-`
-    });
-    const mesh = new T.Mesh(geo, mat);
-    mesh.scale.set(0.74, 0.95, 0.74);
-    scene.add(mesh);
-
-    const N = 5200;
-    const pos = new Float32Array(N * 3);
-    const seed = new Float32Array(N);
-    for (let i = 0; i < N; i++) {
-      const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2;
-      const rad = 1.9 + Math.pow(Math.random(), 1.6) * 3.2;
-      const s = Math.sqrt(1 - u * u);
-      pos[i * 3] = Math.cos(th) * s * rad;
-      pos[i * 3 + 1] = u * rad * 0.7;
-      pos[i * 3 + 2] = Math.sin(th) * s * rad;
-      seed[i] = Math.random();
-    }
-    const pg = new T.BufferGeometry();
-    pg.setAttribute('position', new T.BufferAttribute(pos, 3));
-    pg.setAttribute('aSeed', new T.BufferAttribute(seed, 1));
-    const pu = { uTime: { value: 0 }, uPR: { value: renderer.getPixelRatio() }, uAccent: uniforms.uAccent, uRead: uniforms.uRead };
-    const pm = new T.ShaderMaterial({
-      uniforms: pu, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
-      vertexShader: `
-attribute float aSeed;
-uniform float uTime;
-uniform float uPR;
-uniform float uRead;
-varying float vA;
-varying float vAcc;
-void main(){
-  vec3 p = position;
-  float lane = (floor(p.y * 1.4) + 0.5) / 1.4;
-  p.y = mix(p.y, lane, uRead);
-  p.z = mix(p.z, p.z * 0.25, uRead);
-  float a = uTime * 0.06 * (0.4 + aSeed);
-  float c = cos(a), s = sin(a);
-  p.xz = mat2(c, -s, s, c) * p.xz;
-  p.y += sin(uTime * 0.4 + aSeed * 40.0) * 0.06;
-  vec4 mv = modelViewMatrix * vec4(p, 1.0);
-  gl_PointSize = (1.0 + aSeed * 2.0) * uPR * (6.5 / -mv.z);
-  gl_Position = projectionMatrix * mv;
-  vA = (0.18 + 0.45 * aSeed) * (1.0 + 1.4 * uRead);
-  vAcc = step(0.94, fract(aSeed * 91.7));
-}
-`,
-      fragmentShader: `
-uniform vec3 uAccent;
-varying float vA;
-varying float vAcc;
-void main(){
-  float d = length(gl_PointCoord - 0.5);
-  float a = smoothstep(0.5, 0.05, d) * vA;
-  vec3 col = mix(vec3(0.93, 0.92, 0.9), uAccent, vAcc);
-  gl_FragColor = vec4(col, a);
-}
-`
-    });
-    const dust = new T.Points(pg, pm);
-    scene.add(dust);
-
-    const st = { mx: 0, my: 0, hover: 0, x: 0, y: 0 };
-    return {
-      canvas: canvas, renderer: renderer, scene: scene, camera: camera, visible: true,
-      resize: (w, h) => {
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        const wide = camera.aspect > 1.15;
-        st.x = wide ? Math.min(1.75, camera.aspect * 0.95) : 0;
-        st.y = wide ? 0.15 : 1.0;
-        const k = wide ? 1 : 0.68; mesh.scale.set(0.74 * k, 0.95 * k, 0.74 * k); dust.scale.setScalar(k);
-        pu.uPR.value = renderer.getPixelRatio();
-      },
-      update: (f) => {
-        const k = this._k(f.dt, 10);
-        st.mx += ((f.inside ? f.nx : 0) - st.mx) * k;
-        st.my += ((f.inside ? f.ny : 0) - st.my) * k;
-        st.hover += ((f.inside ? 1 : 0) - st.hover) * this._k(f.dt, 6);
-        uniforms.uTime.value = f.t;
-        pu.uTime.value = f.t;
-        const ac = tm.accent || [1, 0.42, 0.17];
-        uniforms.uAccent.value.set(ac[0], ac[1], ac[2]);
-        const lift = Math.max(0, -f.rect.top) / Math.max(1, f.rect.height);
-        mesh.position.set(st.x + st.mx * 0.15, st.y + st.my * 0.1 + lift * 1.6, 0);
-        mesh.rotation.set(-st.my * 0.25 + Math.sin(f.t * 0.2) * 0.06, f.t * 0.12 + st.mx * 0.45, 0);
-        dust.position.copy(mesh.position);
-        dust.rotation.y = st.mx * 0.2;
-        const dir = new T.Vector3(st.mx * 1.4, st.my * 1.4, 1.0).normalize();
-        const q = mesh.quaternion.clone().invert();
-        dir.applyQuaternion(q);
-        uniforms.uMouse.value.copy(dir);
-        uniforms.uPull.value = 0.1 + 0.3 * st.hover;
-        const vk = this._k(f.dt, 4), vb = tm.verb || '';
-        uniforms.uRead.value += ((vb === 'read' ? 1 : 0) - uniforms.uRead.value) * vk;
-        uniforms.uMake.value += ((vb === 'make' ? 1 : 0) - uniforms.uMake.value) * vk;
-        uniforms.uBuild.value += ((vb === 'build' ? 1 : 0) - uniforms.uBuild.value) * vk;
-      },
-      dispose: () => { geo.dispose(); mat.dispose(); pg.dispose(); pm.dispose(); }
-    };
-  }
-
-  _morphScene(canvas) {
-    const T = window.THREE;
-    const tm = this._tm;
-    const renderer = this._renderer(canvas, 1.5);
-    const scene = new T.Scene();
-    const camera = new T.PerspectiveCamera(35, 1, 0.1, 100);
-    camera.position.set(0, 0, 9.8);
-    const group = new T.Group();
-    scene.add(group);
-
-    const G = 148, N = G * G;
-    const a0 = new Float32Array(N * 3), a1 = new Float32Array(N * 3), a2 = new Float32Array(N * 3), sd = new Float32Array(N * 4);
-    const L = [-1.35, -0.45, 0.45, 1.35];
-    const tilt = -0.95, ct = Math.cos(tilt), stl = Math.sin(tilt);
-    for (let i = 0; i < N; i++) {
-      const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, s = Math.sqrt(1 - u * u);
-      const rad = 2.2 + Math.random() * 3.6;
-      a0[i * 3] = Math.cos(th) * s * rad;
-      a0[i * 3 + 1] = u * rad;
-      a0[i * 3 + 2] = Math.sin(th) * s * rad;
-      const gx = i % G, gy = Math.floor(i / G);
-      const px = (gx / (G - 1) - 0.5) * 4.4, pz = (gy / (G - 1) - 0.5) * 4.4;
-      a1[i * 3] = px;
-      a1[i * 3 + 1] = -pz * stl;
-      a1[i * 3 + 2] = pz * ct;
-      const ax = i % 3;
-      const c1 = L[(Math.random() * 4) | 0], c2 = L[(Math.random() * 4) | 0], tt = Math.random() * 2.7 - 1.35;
-      const v = ax === 0 ? [tt, c1, c2] : ax === 1 ? [c1, tt, c2] : [c1, c2, tt];
-      a2[i * 3] = v[0]; a2[i * 3 + 1] = v[1]; a2[i * 3 + 2] = v[2];
-      sd[i * 4] = Math.random(); sd[i * 4 + 1] = Math.random(); sd[i * 4 + 2] = Math.random(); sd[i * 4 + 3] = Math.random();
-    }
-    const geo = new T.BufferGeometry();
-    geo.setAttribute('position', new T.BufferAttribute(a0, 3));
-    geo.setAttribute('aP1', new T.BufferAttribute(a1, 3));
-    geo.setAttribute('aP2', new T.BufferAttribute(a2, 3));
-    geo.setAttribute('aSeed', new T.BufferAttribute(sd, 4));
-    const uniforms = {
-      uTime: { value: 0 }, uP: { value: 0 }, uPR: { value: renderer.getPixelRatio() },
-      uPointer: { value: new T.Vector3(99, 99, 0) }, uHover: { value: 0 },
-      uAccent: { value: new T.Vector3(1, 0.42, 0.17) }
-    };
-    const mat = new T.ShaderMaterial({
-      uniforms: uniforms, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
-      vertexShader: this._noise() + `
-attribute vec3 aP1;
-attribute vec3 aP2;
-attribute vec4 aSeed;
-uniform float uTime;
-uniform float uP;
-uniform float uPR;
-uniform vec3 uPointer;
-uniform float uHover;
-varying float vA;
-varying float vAcc;
-vec3 torusP(vec4 s){
-  float u = s.y * 6.28318 + uTime * 0.22 * (0.5 + s.x);
-  float v = s.z * 6.28318 + u * 3.0;
-  float R = 1.75;
-  float r = 0.28 + 0.26 * s.x;
-  vec3 p = vec3((R + r * cos(v)) * cos(u), r * sin(v), (R + r * cos(v)) * sin(u));
-  float c = cos(0.55), sn = sin(0.55);
-  p.yz = mat2(c, -sn, sn, c) * p.yz;
-  return p;
-}
-vec3 stateP(float k){
-  if (k < 0.5) return position;
-  if (k < 1.5) return aP1;
-  if (k < 2.5) return aP2;
-  return torusP(aSeed);
-}
-void main(){
-  float t = clamp(uP + (aSeed.w - 0.5) * 0.4, 0.0, 3.0);
-  float k = min(floor(t), 2.0);
-  float f = smoothstep(0.2, 0.8, t - k);
-  vec3 p = mix(stateP(k), stateP(k + 1.0), f);
-  float mid = sin(f * 3.14159);
-  float turb = mid * 0.85 + (1.0 - smoothstep(0.0, 1.0, t)) * 0.4 + 0.012;
-  vec3 q = p * 0.7 + vec3(uTime * 0.15);
-  p += vec3(snoise(q), snoise(q + 17.1), snoise(q + 31.7)) * turb;
-  vec3 d = p - uPointer;
-  float l = length(d);
-  p += normalize(d + 1e-4) * exp(-l * l * 2.5) * 0.55 * uHover;
-  vec4 mv = modelViewMatrix * vec4(p, 1.0);
-  gl_PointSize = (1.0 + aSeed.x * 1.5) * uPR * (7.5 / -mv.z);
-  gl_Position = projectionMatrix * mv;
-  vA = (0.22 + 0.5 * aSeed.y) * (1.0 - 0.45 * mid);
-  vAcc = step(0.93, fract(aSeed.x * 53.7));
-}
-`,
-      fragmentShader: `
-uniform vec3 uAccent;
-varying float vA;
-varying float vAcc;
-void main(){
-  float d = length(gl_PointCoord - 0.5);
-  float a = smoothstep(0.5, 0.1, d) * vA;
-  vec3 col = mix(vec3(0.93, 0.92, 0.9), uAccent, vAcc);
-  gl_FragColor = vec4(col, a * (1.0 + vAcc * 0.6));
-}
-`
-    });
-    const pts = new T.Points(geo, mat);
-    pts.frustumCulled = false;
-    group.add(pts);
-
-    const st = { p: 0.4, mx: 0, my: 0, hover: 0, x: 0 };
-    const ray = new T.Vector3();
-    return {
-      canvas: canvas, renderer: renderer, scene: scene, camera: camera, visible: true,
-      resize: (w, h) => {
-        camera.aspect = w / h;
-        camera.updateProjectionMatrix();
-        st.x = camera.aspect > 1.15 ? Math.min(2.1, camera.aspect * 1.05) : 0;
-        uniforms.uPR.value = renderer.getPixelRatio();
-      },
-      update: (f) => {
-        const sec = tm.section;
-        const sr = sec.getBoundingClientRect();
-        const stickH = tm.sticky ? tm.sticky.clientHeight : 860;
-        const span = sr.height - stickH;
-        const scrollable = window.innerHeight < sr.height * 0.6;
-        let target;
-        if (scrollable && span > 0) {
-          const pr = Math.min(1, Math.max(0, -sr.top / span));
-          target = Math.min(3, Math.max(0, pr * 3.2 + 0.35));
-        } else {
-          target = 0.6 + (1 - Math.cos(f.t * 0.3)) * 1.2;
-        }
-        st.p += (target - st.p) * this._k(f.dt, 7);
-        uniforms.uP.value = st.p;
-        uniforms.uTime.value = f.t;
-        const active = st.p < 1.5 ? 0 : st.p < 2.5 ? 1 : 2;
-        if (active !== tm.active) { tm.active = active; this.setState({ active: active }); }
-        const ac = tm.accent || [1, 0.42, 0.17];
-        uniforms.uAccent.value.set(ac[0], ac[1], ac[2]);
-        st.mx += ((f.inside ? f.nx : 0) - st.mx) * this._k(f.dt, 10);
-        st.my += ((f.inside ? f.ny : 0) - st.my) * this._k(f.dt, 10);
-        st.hover += ((f.inside ? 1 : 0) - st.hover) * this._k(f.dt, 6);
-        group.position.set(st.x, 0, 0);
-        group.rotation.set(0.18 - st.my * 0.2, f.t * 0.07 + st.mx * 0.4, 0);
-        group.updateMatrixWorld();
-        ray.set(f.nx, f.ny, 0.5).unproject(camera).sub(camera.position).normalize();
-        const dist = -camera.position.z / ray.z;
-        const hit = camera.position.clone().add(ray.multiplyScalar(dist));
-        group.worldToLocal(hit);
-        uniforms.uPointer.value.copy(hit);
-        uniforms.uHover.value = st.hover;
-      },
-      dispose: () => { geo.dispose(); mat.dispose(); }
-    };
-  }
-
-  _fieldScene(canvas) {
-    const T = window.THREE;
-    const tm = this._tm;
-    const renderer = this._renderer(canvas, 1.25);
-    const scene = new T.Scene();
-    const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    const uniforms = {
-      uTime: { value: 0 }, uRes: { value: new T.Vector2(1, 1) }, uMouse: { value: new T.Vector2(0, 0) },
-      uAccent: { value: new T.Vector3(1, 0.42, 0.17) }
-    };
-    const geo = new T.PlaneGeometry(2, 2);
-    const mat = new T.ShaderMaterial({
-      uniforms: uniforms, depthTest: false, depthWrite: false,
-      vertexShader: `void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }`,
-      fragmentShader: this._noise() + `
-uniform float uTime;
-uniform vec2 uRes;
-uniform vec2 uMouse;
-uniform vec3 uAccent;
-float fbm(vec3 p){
-  float a = 0.5, s = 0.0;
-  for (int i = 0; i < 4; i++) { s += a * snoise(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= 0.5; }
-  return s;
-}
-void main(){
-  vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-  vec2 m = (uMouse - 0.5 * uRes) / uRes.y;
-  float t = uTime * 0.05;
-  vec2 q = vec2(snoise(vec3(p * 1.1, t)), snoise(vec3(p * 1.1 + 5.2, -t)));
-  float dm = length(p - m);
-  vec2 pull = (p - m) * exp(-dm * dm * 9.0) * 0.9;
-  float f = fbm(vec3(p * 1.15 + q * 0.55 + pull, t * 1.6));
-  float h = f * 10.0;
-  float w = fwidth(h);
-  float d = abs(fract(h + 0.5) - 0.5);
-  float line = 1.0 - smoothstep(0.0, w * 1.25, d);
-  float h5 = h / 5.0;
-  float w5 = fwidth(h5);
-  float major = 1.0 - smoothstep(0.0, w5 * 1.6, abs(fract(h5 + 0.5) - 0.5));
-  float glow = exp(-dm * dm * 7.0);
-  vec3 bg = vec3(10.0, 11.0, 13.0) / 255.0;
-  vec3 col = bg;
-  col += vec3(0.93, 0.92, 0.9) * (line * 0.07 + major * 0.09) * (1.0 - glow * 0.5);
-  col += uAccent * (line * 0.55 + major * 0.5) * glow;
-  vec2 uv = gl_FragCoord.xy / uRes;
-  col *= 0.75 + 0.25 * smoothstep(0.0, 0.25, uv.y) * smoothstep(1.0, 0.75, uv.y);
-  gl_FragColor = vec4(col, 1.0);
-}
-`
-    });
-    const quad = new T.Mesh(geo, mat);
-    quad.frustumCulled = false;
-    scene.add(quad);
-    const st = { x: 0, y: 0, init: false };
-    return {
-      canvas: canvas, renderer: renderer, scene: scene, camera: camera, visible: true,
-      resize: (w, h) => {
-        const pr = renderer.getPixelRatio();
-        uniforms.uRes.value.set(w * pr, h * pr);
-      },
-      update: (f) => {
-        const pr = renderer.getPixelRatio();
-        const W = f.rect.width, H = f.rect.height;
-        let tx, ty;
-        const recent = tm.moved && performance.now() - tm.moved < 2500;
-        if (f.inside && recent) { tx = f.lx; ty = H - f.ly; }
-        else { tx = W * (0.64 + 0.2 * Math.sin(f.t * 0.23)); ty = H * (0.5 + 0.24 * Math.sin(f.t * 0.17 + 1.0)); }
-        if (!st.init) { st.x = tx; st.y = ty; st.init = true; }
-        st.x += (tx - st.x) * this._k(f.dt, 12);
-        st.y += (ty - st.y) * this._k(f.dt, 12);
-        uniforms.uMouse.value.set(st.x * pr, st.y * pr);
-        uniforms.uTime.value = f.t;
-        const ac = tm.accent || [1, 0.42, 0.17];
-        uniforms.uAccent.value.set(ac[0], ac[1], ac[2]);
-      },
-      dispose: () => { geo.dispose(); mat.dispose(); }
-    };
-  }
-}
-
-const tm = new Component();
-window.__tmApply = () => {
-  const v = tm.renderVals();
-  document.querySelector('[data-bind="counter"]').textContent = v.counter;
-  for (let i = 0; i < 3; i++) {
-    document.querySelector('[data-bind="op' + i + '"]').style.opacity = v['op' + i];
-    document.querySelector('[data-bind="seg' + i + '"]').style.background = v['seg' + i];
-  }
-};
-tm.renderVals();
-tm.componentDidMount();
-(function () {
-  var verbs = document.querySelectorAll('.tm-verb');
-  function set(v) { tm._tm.verb = v; verbs.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-verb') === v); }); }
-  verbs.forEach(function (b) {
-    var v = b.getAttribute('data-verb');
-    b.addEventListener('mouseenter', function () { set(v); });
-    b.addEventListener('focus', function () { set(v); });
-    b.addEventListener('mouseleave', function () { set(''); });
-    b.addEventListener('blur', function () { set(''); });
-    b.addEventListener('click', function () { set(tm._tm.verb === v ? '' : v); });
-  });
-  var sec = document.getElementById('movements'), sticky = sec.querySelector('[data-tm="sticky"]');
-  document.querySelectorAll('.tm-steps [data-step]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var k = +b.getAttribute('data-step');
-      var span = sec.offsetHeight - sticky.offsetHeight;
-      var pr = Math.min(1, Math.max(0, (k + 0.6 - 0.35) / 3.2));
-      window.scrollTo({ top: sec.offsetTop + pr * span, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    });
-  });
-})();
-</script>
+<nav class="t-small" aria-label="Footer"><a href="projects.html">Work</a><a href="research/">Future Insight</a><a href="about.html">About</a></nav>
+<div class="t-small line"><span>© 2026 True Machines. All rights reserved.</span><span>Seoul · Montreal · San Francisco</span></div>
+</div></footer>
+<script src="assets/home-wheel.js"></script>
+<script src="assets/home-street.js"></script>
 </body>
 </html>

@@ -70,5 +70,11 @@ html.tm-pointer .site-header :focus { outline: none; }
   text-decoration: none;
 }
 
+@media (max-width: 430px) {
+  .tm-primary { column-gap: 8px; }
+  .tm-primary .tm-brand { gap: 8px; }
+  .tm-primary-links { column-gap: 10px; }
+}
+
 .tm-primary-links a:hover { color: var(--accent, #c2a0ee); }
 .tm-primary-links a[aria-current="page"] { color: var(--accent, #c2a0ee); }
