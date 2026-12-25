@@ -1,6 +1,6 @@
 /* Home: the wheel (paper), the street of 2035 (deep violet), the work (dark). Colours and sizes come from color.css and type.css. */
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text-1);font-family:Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text-1);font-family:'Newsreader',Georgia,'Times New Roman',serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
 a{color:inherit}a:hover{color:var(--accent)}
 a,button{transition:color .2s,background-color .2s}
@@ -27,7 +27,7 @@ html{scroll-behavior:smooth}
 .hero-text .t-subhead a{color:var(--text-1);text-decoration-color:var(--text-4);text-underline-offset:5px;text-decoration-thickness:1px}
 .hero-text .t-subhead a:hover{color:var(--accent)}
 .hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}
-.hero-act button{min-height:48px;padding:0 22px;border:0;background:var(--accent-deep);color:var(--on-accent-deep);font:500 16px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.hero-act button{min-height:48px;padding:0 22px;border:0;background:var(--accent-deep);color:var(--on-accent-deep);font:500 16px/1 'Newsreader',Georgia,'Times New Roman',serif;cursor:pointer}
 html:not(.no-hover) .hero-act button:hover{background:var(--text-1)}
 .hero-act span{display:block}
 .hero-act p{line-height:1.5;color:var(--text-3);font-variant-numeric:tabular-nums}
