@@ -1,0 +1,92 @@
+/* Work: one screen per piece, turned sideways. Without JavaScript the screens and the details simply follow each other down the page. */
+.pg{position:relative;background:var(--bg);color:var(--text-1)}
+.pg .g{padding-inline:max(var(--tm-gutter),calc((100% - 1440px)/2 + var(--tm-gutter)))}
+.dark{background:#0b0a0f;color:#eceaf0;--accent:#c2a0ee;--text-2:#c8c5d0;--text-3:#9c99a8}
+.kind{color:var(--accent)}
+#bar{display:none}
+.js body.pages{height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.js .pages .site-top{position:relative;inset:auto;background:var(--top,var(--bg));transition:background .45s}
+.js .pages .tm-primary{padding-block:clamp(8px,1.6svh,18px)}
+.js .pages .site-top.on-dark{color:#eceaf0;--text-1:#eceaf0;--accent:#c2a0ee}
+.js .pages .site-top.on-dark .tm-brand::before{background-image:url("brand-mark.svg")}
+.js .pages .site-top.links-light .tm-primary-links{--text-1:#eceaf0;--accent:#c2a0ee}
+.js #turn{display:flex;min-height:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.js #turn::-webkit-scrollbar{display:none}.js #turn:focus-visible{outline-offset:-4px}
+.js .leaf{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;view-timeline:--leaf inline}
+.js .pg{height:100%;overflow-y:auto;overscroll-behavior-y:contain}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.js .pg{animation:under linear both;animation-timeline:--leaf}}}
+@keyframes under{0%,50%{transform:none;filter:none}100%{transform:translateX(72%);filter:brightness(.45)}}
+.js #bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;background:#0b0a0f;color:#eceaf0;padding-inline:var(--tm-gutter);position:relative;z-index:5;border-top:1px solid rgba(236,234,240,.18)}
+#bar button,#bar a{min-height:52px;display:inline-flex;align-items:center;white-space:nowrap;background:none;border:0;padding:0;color:inherit;cursor:pointer;text-decoration:none}
+#bar button:hover,#bar a:hover{color:#c2a0ee}#bar :focus-visible{outline-color:#c2a0ee}#bar>:last-child{justify-self:end}
+#ticks{display:flex;gap:6px}#ticks button{width:30px;display:grid;place-items:center}#ticks i{display:block;width:100%;height:2px;background:#6a6773;transition:height .25s,background-color .25s}#ticks [aria-current] i{height:6px;background:#c2a0ee}
+
+/* opening: the three kinds of work */
+.first{display:grid;grid-template-rows:auto minmax(200px,1fr);gap:clamp(20px,3.6svh,44px);min-height:100%;padding-block:clamp(8px,2svh,28px) clamp(24px,4svh,44px)}
+.first-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 6vw;align-items:end}.first-head p{max-width:27em;color:var(--text-2)}
+.kinds{display:grid;grid-template-columns:5fr 4fr 2.6fr;gap:clamp(18px,2.4vw,40px)}
+.kinds>div{display:grid;grid-template-rows:minmax(120px,1fr) auto}
+.kinds .pic{display:block;position:relative;overflow:hidden;background:#fff;min-height:0}.kinds .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.kinds .pic:hover img{transform:scale(1.03)}
+.kinds .two img:first-child{width:50%}.kinds .two img:last-child{left:50%;width:50%}
+.kinds h2{margin-top:14px}.kinds h2 a{text-decoration:none}.kinds p{color:var(--text-3)}
+.kinds ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 18px}.kinds li a{display:inline-block;padding-block:5px;text-underline-offset:5px;text-decoration-thickness:1px}
+
+/* Fitting Floor: picture and words side by side */
+.half{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);min-height:100%}
+.half figure{margin:0;background:#fff;display:grid;align-content:center;padding:clamp(10px,2vw,32px)}.half figure img{display:block;width:100%;height:auto}
+.half .tx{padding:clamp(20px,5svh,60px) max(var(--tm-gutter),calc((100vw - 1440px)/2 + var(--tm-gutter))) 36px clamp(24px,3.6vw,64px);display:flex;flex-direction:column;align-items:flex-start}
+.half .tx>*{max-width:27em}.half .t-display{margin-block:10px 18px}.half .t-subhead{color:var(--text-2)}
+.half .link,.over .link{margin-top:18px}
+.also{margin-top:auto;padding-top:28px;width:100%}.also ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.also a{display:block;text-decoration:none}.also img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#fff;margin-bottom:8px}.also a:hover span{text-decoration:underline;text-underline-offset:4px}
+
+/* Library: the picture fills the screen, the words sit in its white space */
+.over{position:relative;min-height:100%;background:#fff;display:grid;align-content:space-between;padding-block:clamp(16px,4svh,52px) clamp(24px,5svh,56px)}
+.over>img{position:absolute;right:0;bottom:0;width:min(86%,calc((100dvh - 120px)*1.5));height:auto;mix-blend-mode:multiply}
+.over>div{position:relative}.over p{max-width:15em}
+
+/* Parrots to Murmuration */
+.flock{position:relative;min-height:100%;display:grid;grid-template-rows:minmax(24svh,1fr) auto}
+.flock>img{position:absolute;inset:0 0 auto;width:100%;height:max(60svh,400px);object-fit:cover;object-position:50% 45%}
+.flock>div{position:relative;grid-row:2;padding-bottom:clamp(28px,5svh,56px)}
+.flock h2{font-size:clamp(50px,8.4vw,128px);line-height:.86;letter-spacing:-.03em}
+.flock .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px 5vw;margin-top:clamp(20px,3.4svh,40px)}.flock .cols p{max-width:30em}.flock .q{color:#c2a0ee;font-style:italic}
+
+/* Turing Post Korea and Yomisuji share a spread, half each */
+.pair{display:grid;grid-template-columns:1fr 1fr;min-height:100%}
+.pair>div{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding-block:clamp(16px,4svh,52px) clamp(28px,5svh,56px)}
+.pair .ko{background:#f8f6f1;padding-left:max(var(--tm-gutter),calc((100vw - 1440px)/2 + var(--tm-gutter)));padding-right:3vw}.pair .ja{background:#17324f;color:#edeae3;--accent:#c2a0ee;padding-right:max(var(--tm-gutter),calc((100vw - 1440px)/2 + var(--tm-gutter)));padding-left:4vw}
+.pair p{max-width:24em}.pair .en{margin-top:10px;opacity:.78}
+.pair .ja h2{align-self:flex-end;writing-mode:vertical-rl;font-weight:500;font-size:min(12vw,18svh,176px);line-height:1.28;letter-spacing:.03em}
+
+/* Instruments: four scenes on one dark ground */
+.bench{min-height:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(230px,1.2fr) minmax(200px,1fr)}
+.bench .hd{grid-column:span 5;padding:clamp(16px,4svh,52px) 0 0 max(var(--tm-gutter),calc((100vw - 1440px)/2 + var(--tm-gutter)));position:relative;z-index:1}.bench .hd p{margin-top:14px;max-width:20em;color:var(--text-2)}
+.bench a{position:relative;overflow:hidden;text-decoration:none;color:inherit;grid-column:span 4;min-height:0}.bench .big{grid-column:span 7}
+.bench img{position:absolute;inset:0;width:100%;height:calc(100% - 76px);object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.bench a:hover img{transform:scale(1.04)}
+.bench .cap{position:absolute;left:0;right:12px;bottom:clamp(14px,2.6svh,30px);padding-left:clamp(16px,2vw,28px)}.bench a:nth-of-type(2) .cap{padding-left:max(var(--tm-gutter),calc((100vw - 1440px)/2 + var(--tm-gutter)))}
+.bench .cap .t-body{display:block;color:var(--text-2)}.bench a:hover .t-heading{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+
+/* KIN x DRED: the brand's own colours, edge to edge */
+.kd{display:grid;grid-template-columns:1fr 1fr;min-height:100%;background:#000}
+.kd a{position:relative;overflow:hidden;min-height:max(420px,56svh);background:#000;color:#fff;text-decoration:none;display:block}
+.kd img{position:absolute;inset:0 0 auto;width:100%;height:calc(100% - min(11vw,19svh));object-fit:cover;object-position:50% 20%;transform-origin:50% 0;transition:transform .8s}.kd a:hover img{transform:scale(1.04)}
+.kd h2,.kd .h2{position:absolute;inset:auto 0 0;margin:0;padding:.06em .1em .14em;background:#000;font:500 min(10.5vw,18svh,200px)/.8 'Space Grotesk',sans-serif;letter-spacing:-.06em;color:var(--kin)}.kd .d .h2{text-align:right;color:#8f84ff}
+.kd p{position:absolute;z-index:1;top:16px;left:var(--tm-gutter);max-width:8.4em}.kd .d p{left:auto;right:var(--tm-gutter);text-align:right}
+
+/* what is not shown */
+.not-shown{border-top:1px solid var(--line-1);padding-block:56px}
+
+/* detail sheet: words on paper, picture side stays dark */
+.tm-sheet-vis{--bg:#0b0a0f;--surface:#16131c;--scrim:rgba(11,10,15,.85);--text-1:#eceaf0;--text-2:#c8c5d0;--text-3:#9c99a8;--text-4:#8a8796;--line-1:rgba(236,234,240,.12);--line-2:rgba(236,234,240,.24);--accent:#c2a0ee;color:var(--text-1);color-scheme:dark}
+html:not(.js) .pages .site-top{position:relative}html:not(.js) .over{min-height:62vw}html:not(.js) .kinds>div{grid-template-rows:20vw auto}
+
+@media(max-width:820px){
+  #ticks{gap:3px}#ticks button{width:18px}#nx .name{display:none}.js #bar{gap:12px}
+  .first-head,.half,.pair,.kinds,.flock .cols{grid-template-columns:minmax(0,1fr)}
+  .kinds>div{grid-template-rows:42vw auto}.kinds{gap:32px}
+  .over{align-content:start;gap:24px;padding-bottom:36px}.over>img{position:relative;order:1;width:122%;max-width:none;margin-left:-11%}.over>div:last-child{order:2}.over p{max-width:none}.over{overflow-x:clip}
+  .bench{display:block}.bench .hd{padding-right:var(--tm-gutter);padding-bottom:12px}.bench a{display:block;height:58vw}.bench .cap,.bench a:nth-of-type(2) .cap{padding-left:var(--tm-gutter)}
+  .pair .ja,.pair .ko{padding-inline:var(--tm-gutter)}.pair .ja h2{font-size:21vw}
+  .kd p{font-size:16px;line-height:1.3;max-width:9em;top:10px}.kd img{top:84px;height:calc(100% - 84px - min(11vw,19svh))}.also ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
