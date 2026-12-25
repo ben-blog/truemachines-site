@@ -24,9 +24,11 @@
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "@id": "https://truemachines.ai/#org", "name": "True Machines", "url": "https://truemachines.ai/", "logo": "https://truemachines.ai/assets/logo.png", "image": "https://truemachines.ai/assets/og.png?v=2", "description": "True Machines is a studio for machine intelligence, working from Seoul, Montreal and San Francisco: a weekly AI newsletter in Korean (Turing Post Korea), a publication in Japanese (Yomisuji) and Future Insight, a foresight series on plausible futures of everyday places; instruments for building and running AI agents, for companies and for people; original media made with generative AI; and work alongside companies putting AI to use.", "location": [{"@type": "Place", "name": "Seoul, South Korea"}, {"@type": "Place", "name": "Montreal, Canada"}, {"@type": "Place", "name": "San Francisco, United States"}], "knowsAbout": ["AI agents", "Agentic operations", "Enterprise ontology", "AI governance", "AI foresight", "AI newsletter", "AI publication in Japanese", "Generative media", "AI consulting"]}, {"@context": "https://schema.org", "@type": "WebSite", "name": "True Machines", "url": "https://truemachines.ai/", "publisher": {"@id": "https://truemachines.ai/#org"}}]</script>
 <link rel="stylesheet" href="assets/fonts.css?v=2">
 <link rel="stylesheet" href="assets/color.css">
-<link rel="stylesheet" href="assets/type.css?v=2">
+<link rel="stylesheet" href="assets/type.css?v=3">
 <link rel="stylesheet" href="assets/site-chrome.css">
-<link rel="stylesheet" href="assets/home.css?v=2">
+<link rel="stylesheet" href="assets/pages.css">
+<link rel="stylesheet" href="assets/home.css?v=3">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/input-mode.js"></script>
 </head>
@@ -36,7 +38,7 @@
 
 <section class="hero paper">
 <canvas role="img" aria-label="Sketches from three Future Insight reports: a hand opening a book onto a library, a show floor under hanging sculptures, and a schoolyard path over raised ground."></canvas>
-<header><nav class="tm-primary tm-primary--overlay" aria-label="Primary">
+<header class="site-top"><nav class="tm-primary tm-primary--overlay" aria-label="Primary">
 <a class="tm-brand" href="./" aria-label="True Machines, home">true machines</a>
 <div class="tm-primary-links"><a href="projects.html">Work</a><a href="research/">Future Insight</a><a href="about.html">About</a></div>
 </nav></header>
@@ -53,7 +55,7 @@
 
 <section class="street" id="future-insight" aria-labelledby="street-h">
 <div class="wrap">
-<div class="street-head"><h2 class="t-section" id="street-h">Five places we have already visited in 2035</h2>
+<div class="street-head"><h2 class="t-display slip" id="street-h">Five places we have already visited in 2035</h2>
 <p class="t-subhead">Future Insight looks at how somewhere ordinary might change when intelligence moves in. Drag the year, then step inside.</p></div>
 <div class="year"><output class="t-title" id="yn" for="y">2035</output><input id="y" type="range" min="2026" max="2035" step="0.01" value="2035" aria-label="Year"></div>
 </div>
@@ -71,29 +73,26 @@
 <div class="wrap street-more"><a class="t-body" href="research/">All Future Insight reports</a></div>
 </section>
 
-<section class="work" id="work" aria-labelledby="work-h"><div class="wrap">
-<h2 class="t-section" id="work-h">Work</h2>
+<section class="work paper" id="work" aria-labelledby="work-h">
+<div class="wrap work-head"><h2 class="t-display slip" id="work-h">Work</h2>
 <div class="shelves">
-<div><h3 class="t-subhead">Signals</h3><p class="t-body">Reading where intelligence is going, in public.</p><ul>
-<li><a class="t-heading" href="projects.html#turingpost-korea">Turing Post Korea</a></li>
-<li><a class="t-heading" href="projects.html#yomisuji">Yomisuji</a></li>
-<li><a class="t-heading" href="research/">Future Insight</a></li>
-<li><a class="t-heading" href="projects.html#parrots-to-murmuration">From Parrots to Murmuration</a></li>
-</ul></div>
-<div><h3 class="t-subhead">Instruments</h3><p class="t-body">Systems for building and running AI agents.</p><ul>
-<li><a class="t-heading" href="projects.html#stewart">Stewart</a></li>
-<li><a class="t-heading" href="projects.html#tessera">Tessera</a></li>
-<li><a class="t-heading" href="projects.html#assay">Assay</a></li>
-<li><a class="t-heading" href="projects.html#nemawashi">Nemawashi</a></li>
-</ul></div>
-<div><h3 class="t-subhead">Worlds</h3><p class="t-body">Original characters and stories made with generative tools.</p><ul>
-<li><a class="t-heading" href="projects.html#kinxdred">KIN × DRED</a></li>
-</ul></div>
-</div>
+<a href="projects.html#signals-intro"><h3 class="t-heading">Signals</h3><p class="t-body">Reading where intelligence is going, in public.</p></a>
+<a href="projects.html#instruments-intro"><h3 class="t-heading">Instruments</h3><p class="t-body">Systems for building and running AI agents.</p></a>
+<a href="projects.html#worlds-intro"><h3 class="t-heading">Worlds</h3><p class="t-body">Original characters and stories made with generative tools.</p></a>
+</div></div>
+<div class="wall">
+<a class="w7" href="projects.html#parrots-to-murmuration"><img src="assets/work/murmuration.webp" width="1600" height="1032" loading="lazy" alt=""><span class="name t-heading">From Parrots to Murmuration</span></a>
+<a class="w5" href="projects.html#stewart"><img src="assets/work/stewart-large.webp" width="1311" height="600" loading="lazy" alt=""><span class="name t-heading">Stewart</span></a>
+<a class="w4 tpk" href="projects.html#turingpost-korea"><span class="t-title">Turing Post Korea</span><span class="name t-body">The AI field, read every week in Korean</span></a>
+<a class="w2 yomi" href="projects.html#yomisuji" aria-label="Yomisuji"><b lang="ja">読み筋</b></a>
+<a class="w6 kd" href="projects.html#kinxdred"><img src="assets/work/kin.webp" width="660" height="660" loading="lazy" alt=""><img src="assets/work/dred.webp" width="660" height="660" loading="lazy" alt=""><span class="name t-heading">KIN × DRED</span></a>
+<a class="w5" href="projects.html#tessera"><img src="assets/work/tessera-large.webp" width="1400" height="900" loading="lazy" alt=""><span class="name t-heading">Tessera</span></a>
+<a class="w3" href="projects.html#assay"><img src="assets/work/assay-large.webp" width="1400" height="900" loading="lazy" alt=""><span class="name t-heading">Assay</span></a>
+<a class="w4" href="projects.html#nemawashi"><img src="assets/work/nemawashi-large.webp" width="1400" height="900" loading="lazy" alt=""><span class="name t-heading">Nemawashi</span></a>
 </div></section>
 
 <section class="close"><div class="wrap">
-<h2 class="t-title"><span>Intelligence is easy to demo.</span><span>It is hard to keep true.</span></h2>
+<h2 class="t-display"><span>Intelligence is easy to demo.</span><span class="slip">It is hard to keep true.</span></h2>
 <p class="t-subhead">We work on the second part.</p>
 </div></section>
 </main>
@@ -101,8 +100,9 @@
 <footer class="foot"><div class="wrap">
 <a class="tm-brand tm-brand--footer" href="./" aria-label="True Machines, home">true machines</a>
 <nav class="t-small" aria-label="Footer"><a href="projects.html">Work</a><a href="research/">Future Insight</a><a href="about.html">About</a></nav>
-<div class="t-small line"><span>© 2026 True Machines. All rights reserved.</span><span>Seoul · Montreal · San Francisco</span></div>
+<div class="t-small line-end"><span>© 2026 True Machines. All rights reserved.</span><span>Seoul · Montreal · San Francisco</span></div>
 </div></footer>
+<script src="assets/register.js"></script>
 <script src="assets/home-register.js"></script>
 <script src="assets/home-street.js?v=2"></script>
 </body>

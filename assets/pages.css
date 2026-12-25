@@ -1,0 +1,35 @@
+/* Shared by Home, Work, Future Insight and About. Colours and sizes come from color.css and type.css. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text-1);font-family:'Newsreader',Georgia,'Times New Roman',serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:inherit}a:hover{color:var(--accent)}
+a,button{transition:color .2s,background-color .2s}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:2px}
+::selection{background:var(--accent);color:var(--bg)}
+html{scroll-behavior:smooth}
+@view-transition{navigation:auto}
+.tm-skip{position:absolute;left:16px;top:-80px;z-index:20;padding:12px 18px;background:var(--text-1);color:var(--bg);text-decoration:none}
+.tm-skip:focus{top:16px;color:var(--bg)}
+.wrap{width:100%;max-width:1440px;margin-inline:auto;padding-inline:var(--tm-gutter)}
+.paper{background:var(--bg);color:var(--text-1)}
+.paper .tm-brand::before{background-image:url("brand-mark-paper.svg")}
+.tm-primary{max-width:1440px}
+.site-top{position:absolute;inset:0 0 auto;z-index:5}
+
+/* Out of register: lilac and violet slip out from under the ink. --e goes from 1 to 0; register.js adds .is-true */
+@property --e{syntax:"<number>";inherits:true;initial-value:0}
+@media(prefers-reduced-motion:no-preference){
+  .js .slip{--e:1;text-shadow:calc(var(--e)*-.12em) calc(var(--e)*.066em) 0 #c2a0ee,calc(var(--e)*.085em) calc(var(--e)*-.08em) 0 #8a5fd0;transition:--e 1.7s cubic-bezier(.35,0,.15,1) .45s}
+  .js .slip.is-true{--e:0}
+}
+.link{display:inline-block;padding-block:10px;font-weight:500;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--accent);text-underline-offset:7px}
+.link:hover{color:var(--accent)}
+[lang=ja]{font-family:'Newsreader','Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif}
+[lang=ko]{font-family:'Newsreader','Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+
+.foot{border-top:1px solid var(--line-1);padding-block:36px}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 24px}
+.foot nav{display:flex;gap:28px}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.foot .line-end{flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:var(--text-3)}
+

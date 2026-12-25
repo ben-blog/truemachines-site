@@ -1,9 +1,9 @@
 /* True Machines type system. Fixed: do not add sizes outside this scale.
-   12 label · 14 small · 16 body · 20 lead · 28 heading · 40 section · 60 title · 88 display · poster (home's first screen only)
+   12 label · 14 small · 16 body · 20 lead · 28 heading · 40 section · 60 title · 88 display (title of a full screen) · poster (the opening line of a page)
    One role per size. Logo is the only exception (18). Art inside panels and scenes is not text.
    Faces: Newsreader for headings and reading text, IBM Plex Mono for labels. Instrument Sans only inside product screens shown on the Work page. The wordmark keeps Space Grotesk. */
 .t-display,.t-title,.t-section,.t-heading,.t-subhead,.t-poster{font-family:'Newsreader',Georgia,'Times New Roman',serif;font-weight:500;font-optical-sizing:auto}
-.t-display{font-size:clamp(44px,6.2vw,88px);line-height:.96;letter-spacing:-.025em}
+.t-display{font-size:clamp(46px,6.2vw,88px);line-height:.92;letter-spacing:-.025em}
 .t-poster{font-size:min(9.6vw,19svh,148px);line-height:.86;letter-spacing:-.03em}
 @media(max-width:1000px){.t-poster{font-size:13.4vw}}
 .t-title{font-size:clamp(36px,4.4vw,60px);line-height:1;letter-spacing:-.02em}
