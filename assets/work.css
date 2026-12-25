@@ -64,6 +64,7 @@
 .bench .hd{grid-column:span 5;padding:clamp(16px,4svh,52px) 0 0 max(var(--tm-gutter),calc((100vw - 1440px)/2 + var(--tm-gutter)));position:relative;z-index:1}.bench .hd p{margin-top:14px;max-width:20em;color:var(--text-2)}
 .bench a{position:relative;overflow:hidden;text-decoration:none;color:inherit;grid-column:span 4;min-height:0}.bench .big{grid-column:span 7}
 .bench img{position:absolute;inset:0;width:100%;height:calc(100% - 76px);object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.bench a:hover img{transform:scale(1.04)}
+.bench .big img{object-fit:contain}
 .bench .cap{position:absolute;left:0;right:12px;bottom:clamp(14px,2.6svh,30px);padding-left:clamp(16px,2vw,28px)}.bench a:nth-of-type(2) .cap{padding-left:max(var(--tm-gutter),calc((100vw - 1440px)/2 + var(--tm-gutter)))}
 .bench .cap .t-body{display:block;color:var(--text-2)}.bench a:hover .t-heading{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 
